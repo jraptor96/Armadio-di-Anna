@@ -81,7 +81,7 @@ fieldset input{width:auto;margin:0}
 </form></dialog>
 
 <dialog id="backup">
-  <p class="nota">I dati restano solo su questo telefono. Esporta spesso una copia e non caricarla mai su GitHub. Versione 3.</p>
+  <p class="nota">I dati restano solo su questo telefono. Esporta spesso una copia e non caricarla mai su GitHub. Versione 4.</p>
   <div class="riga"><button class="primary" id="esporta">Esporta</button></div>
   <label>Importa un file<input type="file" id="importa" accept=".json,application/json"></label>
   <div class="riga"><button id="chiudiBackup">Chiudi</button></div>
@@ -96,7 +96,8 @@ let db,capi=[],filtro='Tutti',corrente=null,immagine='';
 
 const apri=()=>new Promise((ok,ko)=>{const r=indexedDB.open('armadio',2);
   r.onupgradeneeded=()=>{for(const n of ['capi','dati'])if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:'id'})};
-  r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+  r.onblocked=()=>alert("L'app è aperta anche altrove. Chiudi tutte le altre schede e finestre dell'Armadio, poi premi OK.");
+  r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();location.reload()};ok(r.result)};r.onerror=()=>ko(r.error)});
 const tx=(modo,azione,nome='capi')=>new Promise((ok,ko)=>{const t=db.transaction(nome,modo),r=azione(t.objectStore(nome));
   t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)});
 
@@ -155,10 +156,11 @@ $('importa').onchange=async e=>{const f=e.target.files[0];if(!f)return;
     fase='controllo dei capi';
     if(!Array.isArray(d.capi)||!d.capi.every(c=>c&&typeof c.id==='string'&&typeof c.nome==='string'))throw new Error('elenco dei capi mancante o incompleto');
     fase='salvataggio';
+    if(!db)throw new Error("archivio non aperto: chiudi tutte le schede dell'app e riaprila");
     await tx('readwrite',s=>{d.capi.forEach(c=>s.put(norm(c)))});
     if(d.stato)await tx('readwrite',s=>s.put({...vuotoStato(),...d.stato,id:'stato'}),'dati');
     fase='visualizzazione';await carica();$('backup').close();alert('Importati '+d.capi.length+' capi')}
-  catch(err){alert('Importazione fallita (v3)\nFase: '+fase+'\n'+(err&&err.name)+': '+(err&&err.message)+'\n'+info)}
+  catch(err){alert('Importazione fallita (v4)\nFase: '+fase+'\n'+(err&&err.name)+': '+(err&&err.message)+'\n'+info)}
   e.target.value=''};
 
 // --- Outfit ---
