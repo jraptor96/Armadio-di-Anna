@@ -22,7 +22,10 @@ button,.btn{border:1px solid #d8cfc4;background:#fff;border-radius:12px;padding:
 .capo{padding:8px;text-align:left}
 .capo img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 #barra{position:fixed;left:0;right:0;bottom:0;background:#f7f3ee;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
-#barra button{flex:1;padding:11px 4px;font-size:14px}
+#barra button{flex:1 1 auto;padding:11px 2px;font-size:12px}
+.spunta{display:flex;gap:10px;align-items:center;margin:8px 0}
+.spunta input{width:22px;height:22px;margin:0;flex:none}
+.spunta img{width:44px;height:44px;object-fit:contain;background:#fff}
 #versione{position:fixed;top:calc(4px + env(safe-area-inset-top));right:8px;font-size:11px;opacity:.35;pointer-events:none}
 .pallino{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #999;flex:none}
 .abbina{display:flex;gap:8px;align-items:center;width:100%;margin-bottom:6px}
@@ -61,6 +64,17 @@ fieldset input{width:auto;margin:0}
   <div id="outfit"></div>
   <div class="riga" id="azioni"><button id="cuore"></button><button id="no">👎</button><button id="indosso">Indosso oggi</button><button class="primary" id="altra">Altra proposta</button></div>
 </section>
+<section id="vValigia" hidden>
+  <h3>Quanti giorni per ogni occasione?</h3>
+  <div id="occasioni"></div>
+  <label>Stagione a destinazione<select id="vStagione"><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
+  <label>Ogni top si indossa al massimo<select id="vTop"><option value="1">1 volta</option><option value="2">2 volte</option></select></label>
+  <label>Ogni bottom si indossa al massimo<select id="vBottom"><option value="1">1 volta</option><option value="2">2 volte</option><option value="3" selected>3 volte</option><option value="5">5 volte</option></select></label>
+  <label><input type="checkbox" id="vGiacca" style="width:auto"> Con giacca</label>
+  <details><summary>Capi che voglio portare per forza</summary><div id="obbligati"></div></details>
+  <div class="riga"><button class="primary" id="prepara">Prepara la valigia</button></div>
+  <div id="valigia"></div>
+</section>
 <section id="vPreferiti" hidden><div id="preferiti"></div></section>
 <section id="vImpostazioni" hidden>
   <h3>Abbinamento colori</h3>
@@ -74,7 +88,7 @@ fieldset input{width:auto;margin:0}
   <label>Importa un file<input type="file" id="importa" accept=".json,application/json"></label>
 </section>
 <div id="barra">
-  <button data-v="vArmadio">Armadio</button><button data-v="vOutfit">Outfit</button><button data-v="vPreferiti">♥ Preferiti</button><button data-v="vImpostazioni">Impostazioni</button>
+  <button data-v="vArmadio">Armadio</button><button data-v="vOutfit">Outfit</button><button data-v="vValigia">Valigia</button><button data-v="vPreferiti">Preferiti</button><button data-v="vImpostazioni">Impostazioni</button>
 </div>
 
 <dialog id="scheda"><form id="form">
@@ -103,7 +117,7 @@ fieldset input{width:auto;margin:0}
 <script>
 const CATEGORIE=['Top','Bottom','Giacca','Scarpe','Calze','Altro'];
 const STILI=['Casual','Smart casual','Ufficio','Elegante','Sport'];
-const VERSIONE='0.5';
+const VERSIONE='0.6';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -128,7 +142,7 @@ const tx=(modo,azione,nome='capi')=>new Promise((ok,ko)=>{const t=db.transaction
   t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)});
 
 const norm=c=>{const {stile,...x}=c;x.colore=colore(c.colore);x.stili=Array.isArray(c.stili)?c.stili:stile?[stile]:[];return x};
-const vuotoStato=()=>({id:'stato',preferiti:[],coppie:{},indossati:{},bocciati:[],ultimo:'',colori:{}});
+const vuotoStato=()=>({id:'stato',preferiti:[],coppie:{},indossati:{},bocciati:[],ultimo:'',colori:{},valigia:null});
 let stato=vuotoStato();
 const salvaStato=()=>tx('readwrite',s=>s.put(stato),'dati').catch(()=>alert('Salvataggio non riuscito'));
 async function carica(){capi=(await tx('readonly',s=>s.getAll())).map(norm);
@@ -267,7 +281,7 @@ function disegnaPreferiti(){
     return b}));
 }
 function mostraVista(v){
-  vista=v;for(const s of ['vArmadio','vOutfit','vPreferiti','vImpostazioni'])$(s).hidden=s!==v;
+  vista=v;for(const s of ['vArmadio','vOutfit','vValigia','vPreferiti','vImpostazioni'])$(s).hidden=s!==v;
   for(const b of $('barra').children)b.className=b.dataset.v===v?'primary':'';
   if(v==='vOutfit'){
     // scarta outfit e blocchi con capi modificati o eliminati
@@ -276,6 +290,7 @@ function mostraVista(v){
       for(const cat in outfit)outfit[cat]=capi.find(x=>x.id===outfit[cat].id);disegnaOutfit()}
     else rigenera()}
   if(v==='vPreferiti')disegnaPreferiti();
+  if(v==='vValigia')apriValigia();
   if(v==='vImpostazioni')disegnaColori();
 }
 function disegnaColori(){
@@ -289,6 +304,77 @@ $('base').onchange=disegnaColori;
 $('ripristina').onclick=()=>{if(!confirm('Ripristinare la tabella colori?'))return;stato.colori={};coda=[];salvaStato();disegnaColori()};
 for(const n of Object.keys(COLORI)){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='colore';i.value=n;l.append(i,pallino(n),n);$('colori').append(l)}
 $('versione').textContent='v'+VERSIONE;
+// --- Valigia ---
+const PESO={Top:1,Bottom:2.5,Giacca:4,Scarpe:5};
+const vaBene=(c,stile,stag)=>c.stili.includes(stile)&&(stag==='Tutte'||c.stagione==='Tutte'||c.stagione===stag);
+function combinazioni(stile,stag,giacca){
+  const slot=['Top','Bottom','Scarpe',...(giacca?['Giacca']:[])].map(cat=>[cat,capi.filter(c=>c.categoria===cat&&vaBene(c,stile,stag))]);
+  const totale=slot.reduce((t,[,l])=>t*l.length,1),visti=new Map();
+  for(let n=0;n<Math.min(totale,3000);n++){const o={};let k=n;
+    for(const [cat,l] of slot){o[cat]=l[totale<=3000?k%l.length:Math.floor(Math.random()*l.length)];k=Math.floor(k/l.length)}
+    const id=chiave(o);if(!stato.bocciati.includes(id))visti.set(id,{o,id,p:punti(o)})}
+  return [...visti.values()];
+}
+// sceglie giorno per giorno l'outfit che aggiunge meno roba; ripete più volte e tiene il risultato migliore
+function pianifica(occasioni,max,obbligati,pool){
+  let migliore=null;
+  for(let prova=0;prova<40;prova++){
+    const usi={},dentro=new Set(obbligati),messi=new Set(obbligati),visti=new Set(),giorni=occasioni.map(stile=>({stile,o:null}));
+    const ordine=giorni.map((g,i)=>i).sort(()=>Math.random()-.5);let costo=0,vuoti=0;
+    for(const i of ordine){let scelta=null,min=Infinity;
+      for(const x of pool[giorni[i].stile]){const l=Object.values(x.o);
+        if(l.some(c=>(usi[c.id]||0)>=(max[c.categoria]||99)))continue;
+        let v=(visti.has(x.id)?4:0)-x.p*.3+Math.random();
+        for(const c of l){if(!dentro.has(c.id))v+=PESO[c.categoria];else if(messi.has(c.id)&&!usi[c.id])v-=3}
+        if(v<min){min=v;scelta=x}}
+      if(!scelta){vuoti++;continue}
+      giorni[i].o=scelta.o;visti.add(scelta.id);
+      for(const c of Object.values(scelta.o)){usi[c.id]=(usi[c.id]||0)+1;if(!dentro.has(c.id)){dentro.add(c.id);costo+=PESO[c.categoria]}}
+      costo-=scelta.p*.05}
+    costo+=vuoti*1000+[...messi].filter(id=>!usi[id]).length*3;
+    if(!migliore||costo<migliore.costo)migliore={costo,giorni};
+  }
+  return migliore.giorni;
+}
+function prepara(){
+  const occasioni=STILI.flatMap(st=>Array(Math.min(30,Math.max(0,parseInt($('occ-'+st).value)||0))).fill(st));
+  if(!occasioni.length){alert('Indica almeno un giorno');return}
+  const stag=$('vStagione').value,pool={};
+  for(const st of new Set(occasioni))pool[st]=combinazioni(st,stag,$('vGiacca').checked);
+  const obbligati=[...$('obbligati').querySelectorAll('input:checked')].map(i=>i.value);
+  const giorni=pianifica(occasioni,{Top:+$('vTop').value,Bottom:+$('vBottom').value},obbligati,pool);
+  // calze: un paio al giorno, ruotando tra quelle adatte
+  giorni.forEach((g,i)=>{const l=capi.filter(c=>c.categoria==='Calze'&&vaBene(c,g.stile,stag));
+    g.ids=g.o?Object.values(g.o).map(c=>c.id):[];if(g.o&&l.length)g.ids.push(l[i%l.length].id)});
+  stato.valigia={giorni:giorni.map(({stile,ids})=>({stile,ids})),obbligati,spunte:[]};
+  salvaStato();disegnaValigia();
+}
+const miniatura=c=>{const i=document.createElement('img');i.src=c.immagine||'icon.png';i.alt=c.nome;return i};
+const elemento=(tag,testo)=>{const e=document.createElement(tag);e.textContent=testo;return e};
+function disegnaValigia(){
+  const v=stato.valigia,box=$('valigia');if(!v){box.replaceChildren();return}
+  const trova=id=>capi.find(c=>c.id===id),conta={};
+  v.giorni.forEach(g=>g.ids.forEach(id=>conta[id]=(conta[id]||0)+1));
+  v.obbligati.forEach(id=>conta[id]=conta[id]||0);
+  const lista=Object.keys(conta).map(trova).filter(Boolean).sort((a,b)=>CATEGORIE.indexOf(a.categoria)-CATEGORIE.indexOf(b.categoria));
+  const nodi=[elemento('h3','Da mettere in valigia ('+lista.length+' capi)')];
+  for(const c of lista){const l=document.createElement('label'),i=document.createElement('input');l.className='spunta';i.type='checkbox';i.checked=v.spunte.includes(c.id);
+    i.onchange=()=>{v.spunte=i.checked?[...v.spunte,c.id]:v.spunte.filter(x=>x!==c.id);salvaStato()};
+    l.append(i,miniatura(c),c.nome+(c.categoria==='Calze'&&conta[c.id]>1?' × '+conta[c.id]+' paia':''));nodi.push(l)}
+  nodi.push(elemento('h3','Outfit giorno per giorno'));
+  v.giorni.forEach((g,n)=>{const l=g.ids.map(trova).filter(Boolean);
+    nodi.push(elemento('p','Giorno '+(n+1)+' · '+g.stile+(l.length?'':': nessun outfit possibile (mancano capi adatti, o hai raggiunto il limite di utilizzi)')));
+    if(l.length){const d=document.createElement('div');d.className='mini';d.append(...l.map(miniatura));nodi.push(d)}});
+  box.replaceChildren(...nodi);
+}
+function apriValigia(){
+  const scelti=new Set(stato.valigia?stato.valigia.obbligati:[]);
+  $('obbligati').replaceChildren(...capi.filter(c=>c.categoria in PESO).map(c=>{const l=document.createElement('label'),i=document.createElement('input');l.className='spunta';i.type='checkbox';i.value=c.id;i.checked=scelti.has(c.id);l.append(i,miniatura(c),c.nome);return l}));
+  disegnaValigia();
+}
+for(const st of STILI){const l=elemento('label',st),i=document.createElement('input');i.type='number';i.min=0;i.max=30;i.inputMode='numeric';i.id='occ-'+st;i.placeholder='0';l.append(i);$('occasioni').append(l)}
+$('vStagione').value=$('fStagione').value;
+$('prepara').onclick=prepara;
 for(const b of $('barra').children)b.onclick=()=>mostraVista(b.dataset.v);
 for(const s of STILI){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=s;l.append(i,s);$('stili').append(l)}
 $('fStile').append(...['Qualsiasi',...STILI].map(s=>new Option(s)));
