@@ -22,23 +22,43 @@ button,.btn{border:1px solid #d8cfc4;background:#fff;border-radius:12px;padding:
 .capo{padding:8px;text-align:left}
 .capo img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 #barra{position:fixed;left:0;right:0;bottom:0;background:#f7f3ee;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
-#barra .primary{flex:1}
+#barra button{flex:1}
 dialog{border:0;border-radius:18px;width:min(94vw,440px);padding:18px;background:#fff;color:#2b2622}
 label{display:block;margin:10px 0;font-size:14px}
 input,select{width:100%;padding:10px;border:1px solid #d8cfc4;border-radius:10px;background:#fff;margin-top:4px}
 #anteprima{max-width:100%;max-height:220px;display:block;margin:auto}
 .riga{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .nota{font-size:13px;color:#776d63}
+fieldset{border:1px solid #d8cfc4;border-radius:10px;margin:10px 0;font-size:14px}
+fieldset label{display:inline-flex;gap:6px;align-items:center;margin:6px 12px 6px 0}
+fieldset input{width:auto;margin:0}
+.pezzo{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.pezzo .capo{flex:1;background:#fff}
+.pezzo img{aspect-ratio:auto;height:150px}
+.bloccato{border:3px solid #2b2622}
+.mini{display:flex;gap:6px;width:100%;margin-bottom:8px}
+.mini img{flex:1;min-width:0;height:90px;object-fit:contain}
 </style>
 </head>
 <body>
 <h1>L'Armadio di Anna</h1>
+<section id="vArmadio">
 <div id="filtri"></div>
 <div id="griglia"></div>
 <p id="vuoto" class="nota">L'armadio è vuoto. Tocca “Aggiungi capo”.</p>
+<div class="riga"><button class="primary" id="aggiungi">＋ Aggiungi capo</button><button id="menu">Backup</button></div>
+</section>
+<section id="vOutfit" hidden>
+  <label>Stile<select id="fStile"></select></label>
+  <label>Stagione<select id="fStagione"><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
+  <label><input type="checkbox" id="fGiacca" style="width:auto"> Con giacca</label>
+  <p class="nota">Tocca un capo per bloccarlo. ↻ cambia solo quel pezzo.</p>
+  <div id="outfit"></div>
+  <div class="riga" id="azioni"><button id="cuore"></button><button id="no">👎</button><button id="indosso">Indosso oggi</button><button class="primary" id="altra">Altra proposta</button></div>
+</section>
+<section id="vPreferiti" hidden><div id="preferiti"></div></section>
 <div id="barra">
-  <button class="primary" id="aggiungi">＋ Aggiungi capo</button>
-  <button id="menu">Backup</button>
+  <button data-v="vArmadio">Armadio</button><button data-v="vOutfit">Outfit</button><button data-v="vPreferiti">♥ Preferiti</button>
 </div>
 
 <dialog id="scheda"><form id="form">
@@ -52,7 +72,7 @@ input,select{width:100%;padding:10px;border:1px solid #d8cfc4;border-radius:10px
   <label>Categoria<select id="categoria"></select></label>
   <label>Colore<input id="colore"></label>
   <label>Stagione<select id="stagione"><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
-  <label>Stile<select id="stile"><option>Casual</option><option>Smart casual</option><option>Ufficio</option><option>Elegante</option><option>Sport</option></select></label>
+  <fieldset id="stili"><legend>Stile (anche più di uno)</legend></fieldset>
   <div class="riga">
     <button class="primary">Salva</button>
     <button type="button" id="chiudi">Annulla</button>
@@ -69,17 +89,23 @@ input,select{width:100%;padding:10px;border:1px solid #d8cfc4;border-radius:10px
 
 <script>
 const CATEGORIE=['Top','Bottom','Giacca','Scarpe','Calze','Altro'];
+const STILI=['Casual','Smart casual','Ufficio','Elegante','Sport'];
 const PROMPT="Trasforma questa foto in un'immagine da catalogo: solo il capo, visto di fronte, su sfondo bianco, senza pieghe e con luce uniforme. Mantieni identici colore, tessuto, fantasia, cuciture, bottoni e taglio. Non aggiungere e non inventare nulla.";
 const $=id=>document.getElementById(id);
 let db,capi=[],filtro='Tutti',corrente=null,immagine='';
 
-const apri=()=>new Promise((ok,ko)=>{const r=indexedDB.open('armadio',1);
-  r.onupgradeneeded=()=>r.result.createObjectStore('capi',{keyPath:'id'});
+const apri=()=>new Promise((ok,ko)=>{const r=indexedDB.open('armadio',2);
+  r.onupgradeneeded=()=>{for(const n of ['capi','dati'])if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:'id'})};
   r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
-const tx=(modo,azione)=>new Promise((ok,ko)=>{const t=db.transaction('capi',modo),r=azione(t.objectStore('capi'));
+const tx=(modo,azione,nome='capi')=>new Promise((ok,ko)=>{const t=db.transaction(nome,modo),r=azione(t.objectStore(nome));
   t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)});
 
-async function carica(){capi=await tx('readonly',s=>s.getAll());disegna()}
+const norm=c=>{const {stile,...x}=c;x.stili=Array.isArray(c.stili)?c.stili:stile?[stile]:[];return x};
+const vuotoStato=()=>({id:'stato',preferiti:[],coppie:{},indossati:{},bocciati:[],ultimo:''});
+let stato=vuotoStato();
+const salvaStato=()=>tx('readwrite',s=>s.put(stato),'dati').catch(()=>alert('Salvataggio non riuscito'));
+async function carica(){capi=(await tx('readonly',s=>s.getAll())).map(norm);
+  stato={...vuotoStato(),...await tx('readonly',s=>s.get('stato'),'dati')};disegna();outfit=null;mostraVista(vista)}
 function disegna(){
   $('filtri').replaceChildren(...['Tutti',...CATEGORIE].map(c=>{const b=document.createElement('button');
     b.textContent=c;if(c===filtro)b.className='primary';b.onclick=()=>{filtro=c;disegna()};return b}));
@@ -92,7 +118,8 @@ function disegna(){
 function mostra(src){immagine=src;$('anteprima').src=src;$('anteprima').hidden=!src}
 function modifica(c){
   corrente=c;$('form').reset();
-  for(const k of ['nome','categoria','colore','stagione','stile']) if(c&&c[k])$(k).value=c[k];
+  for(const k of ['nome','categoria','colore','stagione']) if(c&&c[k])$(k).value=c[k];
+  for(const i of $('stili').querySelectorAll('input'))i.checked=!!c&&c.stili.includes(i.value);
   mostra(c&&c.immagine||'');$('elimina').hidden=!c;$('copia').textContent='1. Copia prompt';$('scheda').showModal();
 }
 function riduci(file){return new Promise((ok,ko)=>{const url=URL.createObjectURL(file),i=new Image();
@@ -111,18 +138,110 @@ $('copia').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('
 $('foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{mostra(await riduci(f))}catch{alert('Immagine non leggibile')}};
 $('form').onsubmit=async e=>{e.preventDefault();
   const c={id:corrente?corrente.id:Date.now()+'-'+Math.random().toString(36).slice(2),immagine};
-  for(const k of ['nome','categoria','colore','stagione','stile'])c[k]=$(k).value.trim();
+  for(const k of ['nome','categoria','colore','stagione'])c[k]=$(k).value.trim();
+  c.stili=[...$('stili').querySelectorAll('input:checked')].map(i=>i.value);
+  if(!c.stili.length){alert('Scegli almeno uno stile');return}
   try{await tx('readwrite',s=>s.put(c));$('scheda').close();await carica()}catch{alert('Salvataggio non riuscito: spazio esaurito?')}};
 $('elimina').onclick=async()=>{if(!confirm('Eliminare questo capo?'))return;
   await tx('readwrite',s=>s.delete(corrente.id));$('scheda').close();carica()};
 $('esporta').onclick=()=>{const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({capi})],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({capi,stato})],{type:'application/json'}));
   a.download='armadio-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
 $('importa').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{const d=JSON.parse(await f.text());
     if(!Array.isArray(d.capi)||!d.capi.every(c=>c&&typeof c.id==='string'&&typeof c.nome==='string'))throw 0;
-    await tx('readwrite',s=>{d.capi.forEach(c=>s.put(c))});await carica();$('backup').close();alert('Importati '+d.capi.length+' capi')}
+    await tx('readwrite',s=>{d.capi.forEach(c=>s.put(norm(c)))});
+    if(d.stato)await tx('readwrite',s=>s.put({...vuotoStato(),...d.stato,id:'stato'}),'dati');await carica();$('backup').close();alert('Importati '+d.capi.length+' capi')}
   catch{alert('File non valido')}e.target.value=''};
+
+// --- Outfit ---
+let vista='vArmadio',outfit=null,coda=[],blocchi={};
+const ORDINE=['Giacca','Top','Bottom','Calze','Scarpe'];
+const NEUTRI=/bianc|ner[oa]|grigi|blu|navy|beige|crema|panna|marron|cammello|jeans|denim|azzurr/i;
+const oggi=()=>new Date().toLocaleDateString('sv');
+const chiave=o=>Object.values(o).map(c=>c.id).sort().join('+');
+const coppie=o=>{const i=Object.values(o).map(c=>c.id).sort();return i.flatMap((a,n)=>i.slice(n+1).map(b=>a+'|'+b))};
+const premia=(o,p)=>coppie(o).forEach(k=>stato.coppie[k]=(stato.coppie[k]||0)+p);
+function adatti(cat){const st=$('fStile').value,sg=$('fStagione').value;
+  return capi.filter(c=>c.categoria===cat&&(st==='Qualsiasi'||c.stili.includes(st))&&(sg==='Tutte'||c.stagione==='Tutte'||c.stagione===sg))}
+// i capi principali devono avere almeno uno stile in comune (le calze no)
+const coerente=o=>{const p=Object.values(o).filter(c=>c.categoria!=='Calze');return STILI.some(s=>p.every(c=>c.stili.includes(s)))};
+function punti(o){const l=Object.values(o);let p=coppie(o).reduce((t,k)=>t+(stato.coppie[k]||0),0);
+  p-=2*Math.max(0,l.filter(c=>c.colore&&!NEUTRI.test(c.colore)).length-1);
+  p-=2*l.filter(c=>stato.indossati[c.id]&&(Date.now()-new Date(stato.indossati[c.id]))<3*864e5).length;
+  if(stato.preferiti.some(f=>f.id===chiave(o)))p+=1;
+  return p+Math.random()*1.5}
+function genera(){
+  const slot=ORDINE.filter(c=>c!=='Giacca'||$('fGiacca').checked)
+    .map(cat=>[cat,blocchi[cat]?[blocchi[cat]]:adatti(cat)]).filter(([cat,l])=>l.length||cat!=='Calze');
+  const totale=slot.reduce((t,[,l])=>t*l.length,1),visti=new Map();
+  for(let n=0;n<Math.min(totale,3000);n++){const o={};let k=n;
+    for(const [cat,l] of slot){o[cat]=l[totale<=3000?k%l.length:Math.floor(Math.random()*l.length)];k=Math.floor(k/l.length)}
+    const id=chiave(o);if(coerente(o)&&!stato.bocciati.includes(id))visti.set(id,[punti(o),o])}
+  coda=[...visti.values()].sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+}
+function prossima(){
+  const prima=outfit&&chiave(outfit);
+  if(!coda.length)genera();
+  outfit=coda.shift()||null;
+  if(outfit&&chiave(outfit)===prima&&coda.length)outfit=coda.shift();
+  disegnaOutfit();
+}
+function rigenera(){coda=[];outfit=null;prossima()}
+function disegnaOutfit(){
+  $('azioni').hidden=!outfit;
+  if(!outfit){const p=document.createElement('p');p.textContent='Nessun outfit possibile: servono almeno un top, un bottom e un paio di scarpe compatibili (e una giacca, se richiesta). Prova a cambiare stile o stagione.';
+    const b=document.createElement('button');b.textContent='Sblocca tutto';b.onclick=()=>{blocchi={};rigenera()};
+    $('outfit').replaceChildren(p,b);return}
+  $('outfit').replaceChildren(...ORDINE.filter(c=>outfit[c]).map(cat=>{const c=outfit[cat],d=document.createElement('div');d.className='pezzo';
+    const b=document.createElement('button');b.className='capo'+(blocchi[cat]?' bloccato':'');
+    if(c.immagine){const i=document.createElement('img');i.src=c.immagine;i.alt='';b.append(i)}
+    b.append((blocchi[cat]?'🔒 ':'')+c.nome);b.onclick=()=>{if(blocchi[cat])delete blocchi[cat];else blocchi[cat]=c;coda=[];disegnaOutfit()};
+    const x=document.createElement('button');x.textContent='↻';x.setAttribute('aria-label','Cambia '+cat);x.onclick=()=>cambia(cat);
+    d.append(b,x);return d}));
+  $('cuore').textContent=stato.preferiti.some(f=>f.id===chiave(outfit))?'♥ Preferito':'♡ Preferito';
+}
+function cambia(cat){
+  const l=adatti(cat),da=l.findIndex(c=>c.id===outfit[cat].id);
+  for(let n=1;n<=l.length;n++){const o={...outfit,[cat]:l[(da+n)%l.length]};
+    if(o[cat].id!==outfit[cat].id&&coerente(o)){outfit=o;if(blocchi[cat])blocchi[cat]=o[cat];coda=[];disegnaOutfit();return}}
+  alert('Nessuna alternativa compatibile');
+}
+function disegnaPreferiti(){
+  const lista=stato.preferiti.map(f=>[f,f.ids.map(id=>capi.find(c=>c.id===id))]).filter(([,l])=>l.every(Boolean));
+  if(!lista.length){$('preferiti').textContent='Nessun preferito. Tocca ♡ su un outfit.';return}
+  $('preferiti').replaceChildren(...lista.map(([f,l])=>{const b=document.createElement('button');b.className='mini';
+    l.sort((a,b)=>ORDINE.indexOf(a.categoria)-ORDINE.indexOf(b.categoria)).forEach(c=>{const i=document.createElement('img');i.src=c.immagine||'icon.png';i.alt=c.nome;b.append(i)});
+    b.onclick=()=>{outfit=Object.fromEntries(l.map(c=>[c.categoria,c]));blocchi={};coda=[];$('fGiacca').checked=!!outfit.Giacca;$('fStile').value='Qualsiasi';$('fStagione').value='Tutte';mostraVista('vOutfit')};
+    return b}));
+}
+function mostraVista(v){
+  vista=v;for(const s of ['vArmadio','vOutfit','vPreferiti'])$(s).hidden=s!==v;
+  for(const b of $('barra').children)b.className=b.dataset.v===v?'primary':'';
+  if(v==='vOutfit'){
+    // scarta outfit e blocchi con capi modificati o eliminati
+    for(const [cat,c] of Object.entries(blocchi)){const n=capi.find(x=>x.id===c.id);if(n&&n.categoria===cat)blocchi[cat]=n;else delete blocchi[cat]}
+    if(outfit&&Object.entries(outfit).every(([cat,c])=>capi.some(x=>x.id===c.id&&x.categoria===cat))){
+      for(const cat in outfit)outfit[cat]=capi.find(x=>x.id===outfit[cat].id);disegnaOutfit()}
+    else rigenera()}
+  if(v==='vPreferiti')disegnaPreferiti();
+}
+for(const b of $('barra').children)b.onclick=()=>mostraVista(b.dataset.v);
+for(const s of STILI){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=s;l.append(i,s);$('stili').append(l)}
+$('fStile').append(...['Qualsiasi',...STILI].map(s=>new Option(s)));
+$('fStagione').value=[3,4,5,6,7,8].includes(new Date().getMonth())?'Primavera/Estate':'Autunno/Inverno';
+for(const id of ['fStile','fStagione','fGiacca'])$(id).onchange=()=>{blocchi={};rigenera()};
+$('altra').onclick=prossima;
+$('cuore').onclick=()=>{const id=chiave(outfit),n=stato.preferiti.findIndex(f=>f.id===id);
+  if(n<0){stato.preferiti.push({id,ids:Object.values(outfit).map(c=>c.id)});premia(outfit,2);stato.bocciati=stato.bocciati.filter(x=>x!==id)}
+  else{stato.preferiti.splice(n,1);premia(outfit,-2)}
+  salvaStato();disegnaOutfit()};
+$('no').onclick=()=>{const id=chiave(outfit);
+  if(stato.preferiti.some(f=>f.id===id)){alert('È tra i preferiti: togli prima il cuore.');return}
+  premia(outfit,-1);stato.bocciati.push(id);salvaStato();coda=coda.filter(o=>chiave(o)!==id);prossima()};
+$('indosso').onclick=()=>{const k=oggi()+':'+chiave(outfit);
+  if(stato.ultimo!==k){stato.ultimo=k;premia(outfit,1);Object.values(outfit).forEach(c=>stato.indossati[c.id]=oggi());salvaStato()}
+  alert('Segnato ✓')};
 
 apri().then(d=>{db=d;return carica()}).catch(()=>alert("Impossibile aprire l'archivio (navigazione privata?)"));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
