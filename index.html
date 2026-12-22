@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L'Armadio di Anna</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Armadio">
+<meta name="theme-color" content="#f7f3ee">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 -apple-system,Roboto,sans-serif;background:#f7f3ee;color:#2b2622;padding:env(safe-area-inset-top) 16px 110px}
+h1{font:600 26px Georgia,serif;margin:18px 0 12px}
+button,input,select,.btn{font:inherit;color:inherit}
+button,.btn{border:1px solid #d8cfc4;background:#fff;border-radius:12px;padding:11px 14px;text-decoration:none;display:inline-block}
+.primary{background:#2b2622;color:#fff;border-color:#2b2622}
+#filtri{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+#filtri button{white-space:nowrap}
+#griglia{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.capo{padding:8px;text-align:left}
+.capo img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+#barra{position:fixed;left:0;right:0;bottom:0;background:#f7f3ee;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#barra .primary{flex:1}
+dialog{border:0;border-radius:18px;width:min(94vw,440px);padding:18px;background:#fff;color:#2b2622}
+label{display:block;margin:10px 0;font-size:14px}
+input,select{width:100%;padding:10px;border:1px solid #d8cfc4;border-radius:10px;background:#fff;margin-top:4px}
+#anteprima{max-width:100%;max-height:220px;display:block;margin:auto}
+.riga{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nota{font-size:13px;color:#776d63}
+</style>
+</head>
+<body>
+<h1>L'Armadio di Anna</h1>
+<div id="filtri"></div>
+<div id="griglia"></div>
+<p id="vuoto" class="nota">L'armadio è vuoto. Tocca “Aggiungi capo”.</p>
+<div id="barra">
+  <button class="primary" id="aggiungi">＋ Aggiungi capo</button>
+  <button id="menu">Backup</button>
+</div>
+
+<dialog id="scheda"><form id="form">
+  <div class="riga">
+    <button type="button" id="copia">1. Copia prompt</button>
+    <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">2. Apri Gemini</a>
+  </div>
+  <label>3. Immagine del capo<input type="file" id="foto" accept="image/*"></label>
+  <img id="anteprima" alt="" hidden>
+  <label>Nome<input id="nome" required placeholder="Camicia azzurra"></label>
+  <label>Categoria<select id="categoria"></select></label>
+  <label>Colore<input id="colore"></label>
+  <label>Stagione<select id="stagione"><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
+  <label>Stile<select id="stile"><option>Casual</option><option>Smart casual</option><option>Ufficio</option><option>Elegante</option><option>Sport</option></select></label>
+  <div class="riga">
+    <button class="primary">Salva</button>
+    <button type="button" id="chiudi">Annulla</button>
+    <button type="button" id="elimina">Elimina</button>
+  </div>
+</form></dialog>
+
+<dialog id="backup">
+  <p class="nota">I dati restano solo su questo telefono. Esporta spesso una copia e non caricarla mai su GitHub.</p>
+  <div class="riga"><button class="primary" id="esporta">Esporta</button></div>
+  <label>Importa un file<input type="file" id="importa" accept=".json,application/json"></label>
+  <div class="riga"><button id="chiudiBackup">Chiudi</button></div>
+</dialog>
+
+<script>
+const CATEGORIE=['Top','Bottom','Giacca','Scarpe','Calze','Altro'];
+const PROMPT="Trasforma questa foto in un'immagine da catalogo: solo il capo, visto di fronte, su sfondo bianco, senza pieghe e con luce uniforme. Mantieni identici colore, tessuto, fantasia, cuciture, bottoni e taglio. Non aggiungere e non inventare nulla.";
+const $=id=>document.getElementById(id);
+let db,capi=[],filtro='Tutti',corrente=null,immagine='';
+
+const apri=()=>new Promise((ok,ko)=>{const r=indexedDB.open('armadio',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('capi',{keyPath:'id'});
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const tx=(modo,azione)=>new Promise((ok,ko)=>{const t=db.transaction('capi',modo),r=azione(t.objectStore('capi'));
+  t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)});
+
+async function carica(){capi=await tx('readonly',s=>s.getAll());disegna()}
+function disegna(){
+  $('filtri').replaceChildren(...['Tutti',...CATEGORIE].map(c=>{const b=document.createElement('button');
+    b.textContent=c;if(c===filtro)b.className='primary';b.onclick=()=>{filtro=c;disegna()};return b}));
+  const lista=capi.filter(c=>filtro==='Tutti'||c.categoria===filtro);
+  $('griglia').replaceChildren(...lista.map(c=>{const b=document.createElement('button');b.className='capo';
+    if(c.immagine){const i=document.createElement('img');i.src=c.immagine;i.alt='';b.append(i)}
+    b.append(c.nome);b.onclick=()=>modifica(c);return b}));
+  $('vuoto').hidden=capi.length>0;
+}
+function mostra(src){immagine=src;$('anteprima').src=src;$('anteprima').hidden=!src}
+function modifica(c){
+  corrente=c;$('form').reset();
+  for(const k of ['nome','categoria','colore','stagione','stile']) if(c&&c[k])$(k).value=c[k];
+  mostra(c&&c.immagine||'');$('elimina').hidden=!c;$('copia').textContent='1. Copia prompt';$('scheda').showModal();
+}
+function riduci(file){return new Promise((ok,ko)=>{const url=URL.createObjectURL(file),i=new Image();
+  i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');
+    c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.85))};
+  i.onerror=()=>{URL.revokeObjectURL(url);ko()};i.src=url})}
+
+$('categoria').append(...CATEGORIE.map(c=>new Option(c)));
+$('aggiungi').onclick=()=>modifica(null);
+$('chiudi').onclick=()=>$('scheda').close();
+$('menu').onclick=()=>$('backup').showModal();
+$('chiudiBackup').onclick=()=>$('backup').close();
+$('copia').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copia').textContent='Copiato ✓'}catch{prompt('Copia il testo',PROMPT)}};
+$('foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{mostra(await riduci(f))}catch{alert('Immagine non leggibile')}};
+$('form').onsubmit=async e=>{e.preventDefault();
+  const c={id:corrente?corrente.id:Date.now()+'-'+Math.random().toString(36).slice(2),immagine};
+  for(const k of ['nome','categoria','colore','stagione','stile'])c[k]=$(k).value.trim();
+  try{await tx('readwrite',s=>s.put(c));$('scheda').close();await carica()}catch{alert('Salvataggio non riuscito: spazio esaurito?')}};
+$('elimina').onclick=async()=>{if(!confirm('Eliminare questo capo?'))return;
+  await tx('readwrite',s=>s.delete(corrente.id));$('scheda').close();carica()};
+$('esporta').onclick=()=>{const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({capi})],{type:'application/json'}));
+  a.download='armadio-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+$('importa').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());
+    if(!Array.isArray(d.capi)||!d.capi.every(c=>c&&typeof c.id==='string'&&typeof c.nome==='string'))throw 0;
+    await tx('readwrite',s=>{d.capi.forEach(c=>s.put(c))});await carica();$('backup').close();alert('Importati '+d.capi.length+' capi')}
+  catch{alert('File non valido')}e.target.value=''};
+
+apri().then(d=>{db=d;return carica()}).catch(()=>alert("Impossibile aprire l'archivio (navigazione privata?)"));
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
