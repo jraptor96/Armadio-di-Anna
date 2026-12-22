@@ -22,7 +22,11 @@ button,.btn{border:1px solid #d8cfc4;background:#fff;border-radius:12px;padding:
 .capo{padding:8px;text-align:left}
 .capo img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 #barra{position:fixed;left:0;right:0;bottom:0;background:#f7f3ee;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
-#barra button{flex:1}
+#barra button{flex:1;padding:11px 4px;font-size:14px}
+#versione{position:fixed;top:calc(4px + env(safe-area-inset-top));right:8px;font-size:11px;opacity:.35;pointer-events:none}
+.pallino{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #999;flex:none}
+.abbina{display:flex;gap:8px;align-items:center;width:100%;margin-bottom:6px}
+.abbina b{margin-left:auto}
 dialog{border:0;border-radius:18px;width:min(94vw,440px);padding:18px;background:#fff;color:#2b2622}
 label{display:block;margin:10px 0;font-size:14px}
 input,select{width:100%;padding:10px;border:1px solid #d8cfc4;border-radius:10px;background:#fff;margin-top:4px}
@@ -41,12 +45,13 @@ fieldset input{width:auto;margin:0}
 </style>
 </head>
 <body>
+<div id="versione"></div>
 <h1>L'Armadio di Anna</h1>
 <section id="vArmadio">
 <div id="filtri"></div>
 <div id="griglia"></div>
 <p id="vuoto" class="nota">L'armadio è vuoto. Tocca “Aggiungi capo”.</p>
-<div class="riga"><button class="primary" id="aggiungi">＋ Aggiungi capo</button><button id="menu">Backup</button></div>
+<div class="riga"><button class="primary" id="aggiungi">＋ Aggiungi capo</button></div>
 </section>
 <section id="vOutfit" hidden>
   <label>Stile<select id="fStile"></select></label>
@@ -57,8 +62,19 @@ fieldset input{width:auto;margin:0}
   <div class="riga" id="azioni"><button id="cuore"></button><button id="no">👎</button><button id="indosso">Indosso oggi</button><button class="primary" id="altra">Altra proposta</button></div>
 </section>
 <section id="vPreferiti" hidden><div id="preferiti"></div></section>
+<section id="vImpostazioni" hidden>
+  <h3>Abbinamento colori</h3>
+  <label>Colore<select id="base"></select></label>
+  <p class="nota">Tocca un colore per cambiare: Sta bene → Neutro → Evita.</p>
+  <div id="tabella"></div>
+  <button id="ripristina">Ripristina valori iniziali</button>
+  <h3>Backup</h3>
+  <p class="nota">I dati restano solo su questo telefono. Esporta spesso una copia e non caricarla mai su GitHub.</p>
+  <button class="primary" id="esporta">Esporta</button>
+  <label>Importa un file<input type="file" id="importa" accept=".json,application/json"></label>
+</section>
 <div id="barra">
-  <button data-v="vArmadio">Armadio</button><button data-v="vOutfit">Outfit</button><button data-v="vPreferiti">♥ Preferiti</button>
+  <button data-v="vArmadio">Armadio</button><button data-v="vOutfit">Outfit</button><button data-v="vPreferiti">♥ Preferiti</button><button data-v="vImpostazioni">Impostazioni</button>
 </div>
 
 <dialog id="scheda"><form id="form">
@@ -66,30 +82,40 @@ fieldset input{width:auto;margin:0}
     <button type="button" id="copia">1. Copia prompt</button>
     <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">2. Apri Gemini</a>
   </div>
-  <label>3. Immagine del capo<input type="file" id="foto" accept="image/*"></label>
+  <p id="conta" class="nota"></p>
+  <label>3. Immagine del capo (anche più di una)<input type="file" id="foto" accept="image/*" multiple></label>
   <img id="anteprima" alt="" hidden>
   <label>Nome<input id="nome" required placeholder="Camicia azzurra"></label>
   <label>Categoria<select id="categoria"></select></label>
-  <label>Colore<input id="colore"></label>
+  <fieldset id="colori"><legend>Colore principale</legend></fieldset>
   <label>Stagione<select id="stagione"><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
   <fieldset id="stili"><legend>Stile (anche più di uno)</legend></fieldset>
   <div class="riga">
-    <button class="primary">Salva</button>
+    <button class="primary" id="salva">Salva</button>
+    <button type="button" id="salta">Salta</button>
     <button type="button" id="chiudi">Annulla</button>
     <button type="button" id="elimina">Elimina</button>
   </div>
 </form></dialog>
 
-<dialog id="backup">
-  <p class="nota">I dati restano solo su questo telefono. Esporta spesso una copia e non caricarla mai su GitHub. Versione 4.</p>
-  <div class="riga"><button class="primary" id="esporta">Esporta</button></div>
-  <label>Importa un file<input type="file" id="importa" accept=".json,application/json"></label>
-  <div class="riga"><button id="chiudiBackup">Chiudi</button></div>
-</dialog>
+
 
 <script>
 const CATEGORIE=['Top','Bottom','Giacca','Scarpe','Calze','Altro'];
 const STILI=['Casual','Smart casual','Ufficio','Elegante','Sport'];
+const VERSIONE='0.5';
+const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
+// converte i colori scritti a mano nelle versioni precedenti
+const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
+const colore=t=>{if(!t||Object.hasOwn(COLORI,t))return t||'';const p=PAROLE.find(x=>x[1].test(String(t).toLowerCase()));return p?p[0]:t};
+const coppiaColori=(a,b)=>[a,b].sort().join('|');
+const NEUTRI=['Bianco','Nero','Grigio','Blu','Jeans','Beige'];
+const EVITA=['Marrone|Nero','Arancione|Rosso','Rosa|Rosso','Rosso|Verde','Arancione|Rosa','Arancione|Viola','Giallo|Rosa','Bordeaux|Arancione','Fantasia|Fantasia'].map(k=>coppiaColori(...k.split('|')));
+const BENE=['Azzurro|Marrone','Beige|Verde','Marrone|Verde','Rosa|Azzurro','Bordeaux|Azzurro','Giallo|Azzurro','Viola|Rosa'].map(k=>coppiaColori(...k.split('|')));
+const iniziale=(a,b)=>{const k=coppiaColori(a,b);return EVITA.includes(k)?-1:BENE.includes(k)||(a!==b&&(NEUTRI.includes(a)||NEUTRI.includes(b)))?1:0};
+const relazione=(a,b)=>stato.colori[coppiaColori(a,b)]??iniziale(a,b);
+const pallino=n=>{const i=document.createElement('span');i.className='pallino';i.style.background=COLORI[n];return i};
+let daAggiungere=[],totaleFoto=0;
 const PROMPT="Trasforma questa foto in un'immagine da catalogo: solo il capo, visto di fronte, su sfondo bianco, senza pieghe e con luce uniforme. Mantieni identici colore, tessuto, fantasia, cuciture, bottoni e taglio. Non aggiungere e non inventare nulla.";
 const $=id=>document.getElementById(id);
 let db,capi=[],filtro='Tutti',corrente=null,immagine='';
@@ -101,8 +127,8 @@ const apri=()=>new Promise((ok,ko)=>{const r=indexedDB.open('armadio',2);
 const tx=(modo,azione,nome='capi')=>new Promise((ok,ko)=>{const t=db.transaction(nome,modo),r=azione(t.objectStore(nome));
   t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)});
 
-const norm=c=>{const {stile,...x}=c;x.stili=Array.isArray(c.stili)?c.stili:stile?[stile]:[];return x};
-const vuotoStato=()=>({id:'stato',preferiti:[],coppie:{},indossati:{},bocciati:[],ultimo:''});
+const norm=c=>{const {stile,...x}=c;x.colore=colore(c.colore);x.stili=Array.isArray(c.stili)?c.stili:stile?[stile]:[];return x};
+const vuotoStato=()=>({id:'stato',preferiti:[],coppie:{},indossati:{},bocciati:[],ultimo:'',colori:{}});
 let stato=vuotoStato();
 const salvaStato=()=>tx('readwrite',s=>s.put(stato),'dati').catch(()=>alert('Salvataggio non riuscito'));
 async function carica(){capi=(await tx('readonly',s=>s.getAll())).map(norm);
@@ -119,7 +145,9 @@ function disegna(){
 function mostra(src){immagine=src;$('anteprima').src=src;$('anteprima').hidden=!src}
 function modifica(c){
   corrente=c;$('form').reset();
-  for(const k of ['nome','categoria','colore','stagione']) if(c&&c[k])$(k).value=c[k];
+  for(const k of ['nome','categoria','stagione']) if(c&&c[k])$(k).value=c[k];
+  for(const i of $('colori').querySelectorAll('input'))i.checked=!!c&&c.colore===i.value;
+  daAggiungere=[];$('conta').textContent='';$('salta').hidden=true;$('foto').multiple=!c;
   for(const i of $('stili').querySelectorAll('input'))i.checked=!!c&&c.stili.includes(i.value);
   mostra(c&&c.immagine||'');$('elimina').hidden=!c;$('copia').textContent='1. Copia prompt';$('scheda').showModal();
 }
@@ -133,16 +161,31 @@ function riduci(file){return new Promise((ok,ko)=>{const url=URL.createObjectURL
 $('categoria').append(...CATEGORIE.map(c=>new Option(c)));
 $('aggiungi').onclick=()=>modifica(null);
 $('chiudi').onclick=()=>$('scheda').close();
-$('menu').onclick=()=>$('backup').showModal();
-$('chiudiBackup').onclick=()=>$('backup').close();
 $('copia').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copia').textContent='Copiato ✓'}catch{prompt('Copia il testo',PROMPT)}};
-$('foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{mostra(await riduci(f))}catch{alert('Immagine non leggibile')}};
+async function leggi(f){try{mostra(await riduci(f))}catch{mostra('');alert('Immagine non leggibile')}}
+async function successiva(){
+  const f=daAggiungere.shift();if(!f){$('scheda').close();return}
+  const cat=$('categoria').value,stag=$('stagione').value,coda=daAggiungere;
+  $('form').reset();$('categoria').value=cat;$('stagione').value=stag;daAggiungere=coda;
+  $('conta').textContent='Foto '+(totaleFoto-coda.length)+' di '+totaleFoto;
+  $('salva').disabled=true;mostra('');await leggi(f);$('salva').disabled=false;$('scheda').scrollTop=0;
+}
+$('foto').onchange=async e=>{const l=[...e.target.files];if(!l.length)return;
+  if(l.length>1&&!corrente){totaleFoto=l.length;daAggiungere=l;$('salta').hidden=false;await successiva()}
+  else await leggi(l[0])};
+$('salta').onclick=successiva;
+$('scheda').onclose=()=>{daAggiungere=[]};
 $('form').onsubmit=async e=>{e.preventDefault();
   const c={id:corrente?corrente.id:Date.now()+'-'+Math.random().toString(36).slice(2),immagine};
-  for(const k of ['nome','categoria','colore','stagione'])c[k]=$(k).value.trim();
+  for(const k of ['nome','categoria','stagione'])c[k]=$(k).value.trim();
+  const scelto=$('colori').querySelector('input:checked');c.colore=scelto?scelto.value:'';
+  if(!c.colore){alert('Scegli un colore');return}
   c.stili=[...$('stili').querySelectorAll('input:checked')].map(i=>i.value);
   if(!c.stili.length){alert('Scegli almeno uno stile');return}
-  try{await tx('readwrite',s=>s.put(c));$('scheda').close();await carica()}catch{alert('Salvataggio non riuscito: spazio esaurito?')}};
+  $('salva').disabled=true;
+  try{await tx('readwrite',s=>s.put(c));await carica();if(daAggiungere.length)await successiva();else $('scheda').close()}
+  catch{alert('Salvataggio non riuscito: spazio esaurito?')}
+  $('salva').disabled=false};
 $('elimina').onclick=async()=>{if(!confirm('Eliminare questo capo?'))return;
   await tx('readwrite',s=>s.delete(corrente.id));$('scheda').close();carica()};
 $('esporta').onclick=()=>{const a=document.createElement('a');
@@ -159,14 +202,13 @@ $('importa').onchange=async e=>{const f=e.target.files[0];if(!f)return;
     if(!db)throw new Error("archivio non aperto: chiudi tutte le schede dell'app e riaprila");
     await tx('readwrite',s=>{d.capi.forEach(c=>s.put(norm(c)))});
     if(d.stato)await tx('readwrite',s=>s.put({...vuotoStato(),...d.stato,id:'stato'}),'dati');
-    fase='visualizzazione';await carica();$('backup').close();alert('Importati '+d.capi.length+' capi')}
-  catch(err){alert('Importazione fallita (v4)\nFase: '+fase+'\n'+(err&&err.name)+': '+(err&&err.message)+'\n'+info)}
+    fase='visualizzazione';await carica();alert('Importati '+d.capi.length+' capi')}
+  catch(err){alert('Importazione fallita (v'+VERSIONE+')\nFase: '+fase+'\n'+(err&&err.name)+': '+(err&&err.message)+'\n'+info)}
   e.target.value=''};
 
 // --- Outfit ---
 let vista='vArmadio',outfit=null,coda=[],blocchi={};
 const ORDINE=['Giacca','Top','Bottom','Calze','Scarpe'];
-const NEUTRI=/bianc|ner[oa]|grigi|blu|navy|beige|crema|panna|marron|cammello|jeans|denim|azzurr/i;
 const oggi=()=>new Date().toLocaleDateString('sv');
 const chiave=o=>Object.values(o).map(c=>c.id).sort().join('+');
 const coppie=o=>{const i=Object.values(o).map(c=>c.id).sort();return i.flatMap((a,n)=>i.slice(n+1).map(b=>a+'|'+b))};
@@ -176,7 +218,7 @@ function adatti(cat){const st=$('fStile').value,sg=$('fStagione').value;
 // i capi principali devono avere almeno uno stile in comune (le calze no)
 const coerente=o=>{const p=Object.values(o).filter(c=>c.categoria!=='Calze');return STILI.some(s=>p.every(c=>c.stili.includes(s)))};
 function punti(o){const l=Object.values(o);let p=coppie(o).reduce((t,k)=>t+(stato.coppie[k]||0),0);
-  p-=2*Math.max(0,l.filter(c=>c.colore&&!NEUTRI.test(c.colore)).length-1);
+  l.forEach((a,n)=>l.slice(n+1).forEach(b=>{if(Object.hasOwn(COLORI,a.colore)&&Object.hasOwn(COLORI,b.colore)){const v=relazione(a.colore,b.colore);p+=v<0?-2:v*.5}}));
   p-=2*l.filter(c=>stato.indossati[c.id]&&(Date.now()-new Date(stato.indossati[c.id]))<3*864e5).length;
   if(stato.preferiti.some(f=>f.id===chiave(o)))p+=1;
   return p+Math.random()*1.5}
@@ -225,7 +267,7 @@ function disegnaPreferiti(){
     return b}));
 }
 function mostraVista(v){
-  vista=v;for(const s of ['vArmadio','vOutfit','vPreferiti'])$(s).hidden=s!==v;
+  vista=v;for(const s of ['vArmadio','vOutfit','vPreferiti','vImpostazioni'])$(s).hidden=s!==v;
   for(const b of $('barra').children)b.className=b.dataset.v===v?'primary':'';
   if(v==='vOutfit'){
     // scarta outfit e blocchi con capi modificati o eliminati
@@ -234,7 +276,19 @@ function mostraVista(v){
       for(const cat in outfit)outfit[cat]=capi.find(x=>x.id===outfit[cat].id);disegnaOutfit()}
     else rigenera()}
   if(v==='vPreferiti')disegnaPreferiti();
+  if(v==='vImpostazioni')disegnaColori();
 }
+function disegnaColori(){
+  const a=$('base').value;
+  $('tabella').replaceChildren(...Object.keys(COLORI).map(n=>{const b=document.createElement('button');b.className='abbina';
+    const v=relazione(a,n),t=document.createElement('b');t.textContent=v>0?'✓ Sta bene':v<0?'✕ Evita':'– Neutro';
+    b.append(pallino(n),n,t);b.onclick=()=>{stato.colori[coppiaColori(a,n)]=v===1?0:v===0?-1:1;coda=[];salvaStato();disegnaColori()};return b}));
+}
+$('base').append(...Object.keys(COLORI).map(n=>new Option(n)));
+$('base').onchange=disegnaColori;
+$('ripristina').onclick=()=>{if(!confirm('Ripristinare la tabella colori?'))return;stato.colori={};coda=[];salvaStato();disegnaColori()};
+for(const n of Object.keys(COLORI)){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='colore';i.value=n;l.append(i,pallino(n),n);$('colori').append(l)}
+$('versione').textContent='v'+VERSIONE;
 for(const b of $('barra').children)b.onclick=()=>mostraVista(b.dataset.v);
 for(const s of STILI){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=s;l.append(i,s);$('stili').append(l)}
 $('fStile').append(...['Qualsiasi',...STILI].map(s=>new Option(s)));
