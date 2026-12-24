@@ -1,4 +1,4 @@
-const CACHE='armadio-v21';
+const CACHE='armadio-v22';
 const FILE=['./','index.html','manifest.json','icon.png','icon-maskable.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILE))));
 self.addEventListener('fetch',e=>{
