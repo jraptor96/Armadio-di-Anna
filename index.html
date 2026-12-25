@@ -9,279 +9,275 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="L'Armadio di Anna">
-<meta name="theme-color" content="#efe9e1">
+<meta name="theme-color" content="#f8edea">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.4 -apple-system,Roboto,sans-serif;background:#f7f3ee;color:#2b2622;padding:env(safe-area-inset-top) 16px 110px}
-h1{font:600 22px Georgia,serif;margin:10px 0 8px}
-button,input,select,.btn{font:inherit;color:inherit}
-button,.btn{border:1px solid #d8cfc4;background:#fff;border-radius:12px;padding:11px 14px;text-decoration:none;display:inline-block}
-.primary{background:#2b2622;color:#fff;border-color:#2b2622}
-#filtri{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
-#filtri button{white-space:nowrap}
-#griglia{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.capo{padding:8px;text-align:left}
-.capo img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
-#barra{position:fixed;left:0;right:0;bottom:0;background:#f7f3ee;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
-#barra button{flex:1 1 auto;padding:11px 1px;font-size:11px}
-#barra{gap:4px!important;padding-left:8px!important;padding-right:8px!important}
-#giorni{position:relative;overflow-y:auto;height:calc(100vh - 270px);height:calc(100dvh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:300px}
-.giorno{min-height:33.33%;border-top:1px solid #d8cfc4;padding:6px 0}
-.giorno.oggi{background:#fff;border:2px solid #2b2622;border-radius:12px;padding:6px 8px}
-.testa{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.giorno button{padding:5px 10px;font-size:13px}
-.voce .mini{margin:4px 0;border:0;padding:0}
-.voce .mini img{height:64px}
-.voce{margin-bottom:6px}
-.voce .riga{margin-top:0}
-.scelte{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.scelte button{flex:none;width:84px;padding:4px;font-size:11px}
-.scelte img{width:100%;height:70px;object-fit:contain}
-.sotto{display:flex;gap:8px;margin-bottom:10px}
-.sotto button{flex:1;padding:8px}
-.giorno,.tocca{cursor:pointer}
-.viaggio{display:block;width:100%;text-align:left;margin-bottom:8px}
-.viaggio span{display:block;font-size:13px;color:#776d63}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
-.chips button{padding:6px 10px;font-size:13px}
-.striscia{flex-wrap:nowrap;overflow-x:auto}
-.striscia button{flex:none}
-.scheda-outfit{background:#fff;border:1px solid #d8cfc4;border-radius:16px;padding:10px;margin-bottom:12px}
-.pezzi{margin-top:6px}
-.pezzi button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:2px 8px;margin-bottom:4px;border-color:#eee6dc}
-.pezzi img{width:92px;height:68px;object-fit:contain;flex:none}
-.pezzi span{flex:1;font-size:14px}
-.pezzi button.bloccato{border:3px solid #2b2622}
-.scheda-outfit .riga{margin-top:6px}
-.scheda-outfit .riga button{flex:1 1 auto}
-.scheda-outfit .riga .menu{flex:0 0 auto}
-#settimana{display:flex;gap:4px;margin-bottom:6px}
-#settimana button{flex:1;min-width:0;padding:6px 0;font-size:11px;line-height:1.5;white-space:pre-line}
-#grigliaScegli small.no{color:#a3372c}
-.foto{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
-.foto img{height:96px;width:72px;object-fit:cover;border-radius:10px}
-#fotoGrande{display:block;max-width:100%;max-height:70vh;margin:auto}
-#menu button{display:block;width:100%;margin-bottom:8px}
-#quandoBox button{padding:6px}
-#quandoBox{margin-bottom:6px}
-#apriCalendario,#apriFiltri{padding:5px 12px;font-size:13px}
-#oggiBox h3{margin:6px 0 8px;font-size:16px}
-#oggiBox .avviso{margin:0 0 8px;padding:6px 10px;font-size:13px}
-#oggiBox .avviso button{padding:3px 10px}
-details{margin:12px 0}
-summary{cursor:pointer;padding:8px 0}
-.piede{position:sticky;bottom:76px;background:#2b2622;color:#fff;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
-.piede button{color:#2b2622}
-.avviso{background:#fff3d6;border-radius:12px;padding:10px 12px}
-.pezzo-riga{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-.pezzo-riga img{width:56px;height:56px;object-fit:contain}
-.pezzo-riga span{flex:1}
-#scegli{height:90vh;height:90dvh}
-#scegli[open]{display:flex;flex-direction:column}
-#cerca{margin:0}
-#presi{display:flex;gap:6px;overflow-x:auto;flex:none}
-#presi button{flex:none;padding:2px 6px}
-#presi img{width:40px;height:40px;object-fit:contain;vertical-align:middle}
-#grigliaScegli{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;margin:8px 0}
-#grigliaScegli button{padding:4px;font-size:11px}
-#grigliaScegli img{width:100%;height:80px;object-fit:contain;display:block}
-#grigliaScegli small{display:block;color:#3f6b45}
-#scegli>*{flex-shrink:0}
-#grigliaScegli{flex-shrink:1!important}
-.spunta{display:flex;gap:10px;align-items:center;margin:8px 0}
-.spunta input{width:22px;height:22px;margin:0;flex:none}
-.spunta img{width:44px;height:44px;object-fit:contain;background:#fff}
-#versione{position:fixed;top:calc(4px + env(safe-area-inset-top));right:8px;font-size:11px;opacity:.35;pointer-events:none}
-.pallino{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #999;flex:none}
-.abbina{display:flex;gap:8px;align-items:center;width:100%;margin-bottom:6px}
-.abbina b{margin-left:auto}
-dialog{border:0;border-radius:18px;width:min(94vw,440px);padding:18px;background:#fff;color:#2b2622}
-label{display:block;margin:10px 0;font-size:14px}
-input,select{width:100%;padding:10px;border:1px solid #d8cfc4;border-radius:10px;background:#fff;margin-top:4px}
-#anteprima{max-width:100%;max-height:220px;display:block;margin:auto}
-.riga{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.nota{font-size:13px;color:#776d63}
-#toast{position:fixed;left:12px;right:12px;bottom:84px;background:#2b2622;color:#fff;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;z-index:9}
-#toast button{color:#2b2622}
-fieldset{border:1px solid #d8cfc4;border-radius:10px;margin:10px 0;font-size:14px}
-fieldset label{display:inline-flex;gap:6px;align-items:center;margin:6px 12px 6px 0}
-fieldset input{width:auto;margin:0}
-.pezzo{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-.pezzo .capo{flex:1;background:#fff}
-.pezzo img{aspect-ratio:auto;height:150px}
-.bloccato{border:3px solid #2b2622}
-.mini{display:flex;gap:6px;width:100%;margin-bottom:8px}
-.mini img{flex:1;min-width:0;height:90px;object-fit:contain}
-
-/* 0.19: vetro satinato */
-body{background:#efe9e1;color:#1f1b18;padding-bottom:104px;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 0 22%,#e8bcae 0,transparent 46%),radial-gradient(circle at 100% 62%,#bcc6dc 0,transparent 46%),radial-gradient(circle at 8% 100%,#ddcba0 0,transparent 40%)}
-h1{font:500 30px/1.2 Fraunces,Georgia,serif;margin:18px 0 10px}
-button,.btn{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);border-radius:22px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
-button:active{transform:scale(.97)}
-.primary,.chips button.primary,.sotto button.primary{background:#6e2f45;color:#fff;border-color:#6e2f45}
-.vetro,#barra,dialog{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(70,45,35,.1)}
-dialog{background:rgba(250,247,243,.92)}
-dialog::backdrop{background:rgba(31,27,24,.35)}
-.scheda-outfit,.capo{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.9)}
-.pezzi button{background:rgba(255,255,255,.7)}
-.tondo{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;flex:none}
-#ingranaggio{position:absolute;top:calc(20px + env(safe-area-inset-top));right:16px}
-#barra{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:4px!important;border-radius:30px;gap:4px!important}
-#barra button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;border-radius:26px;font-size:11px;padding:6px 0}
-#barra button.primary{background:rgba(255,255,255,.95);color:#6e2f45;box-shadow:none}
-#toast{bottom:96px}
-.piede{bottom:92px}
-#vOutfit:not([hidden]){display:flex;flex-direction:column;gap:8px;height:calc(100vh - 104px);height:calc(100dvh - 104px - env(safe-area-inset-top))}
-.intesta h1{margin:10px 0 0;font-size:26px}
-#meteoRiga{font-size:14px;color:#4f4640;min-height:20px}
-#meteoRiga button{min-height:30px;padding:0 12px;font-size:13px}
-.segmenti{display:flex;padding:3px;border-radius:26px;flex:none}
-.segmenti button{flex:1;border:0;background:transparent;min-height:40px;padding:0;font-size:14px}
-.segmenti button.primary{background:#1f1b18;color:#fff}
-#livelli{display:flex;gap:6px;overflow-x:auto;flex:none}
-#vOutfit{gap:6px!important}
-#livelli button{flex:none;min-height:36px;padding:0 14px;font-size:13px}
-#livelli button.acceso{background:#1f1b18;color:#fff;border-color:#1f1b18}
-#pannello{border-radius:20px;padding:4px 14px;flex:none}
-#oggiBox{display:flex;gap:6px;overflow-x:auto;flex:none}
-#oggiBox:empty{display:none}
-#oggiBox button{flex:none;min-height:32px;padding:0 12px;font-size:12px;background:#fff3d6}
-#outfit{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
-#righe{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;margin:0 -16px}
-.riga-capo{position:relative;flex:1 1 0;min-height:50px;transition:flex-grow .25s}
-.scorri{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14%;height:100%;scrollbar-width:none;overscroll-behavior-x:contain}
-.scorri::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;height:100%;min-height:0;padding:4px;border-radius:20px;display:flex;align-items:center;justify-content:center;position:relative;transition:opacity .2s}
-.slide:active{transform:none}
-.slide img{max-width:100%;height:100%;min-height:0;object-fit:contain}
-.riga-capo.in-prova{flex-grow:3!important;min-height:136px}
-.riga-capo.in-prova .slide{padding-bottom:52px}
-.riga-capo.bloccata .scorri{overflow:hidden}
-.riga-capo.bloccata::after{content:"Fisso";position:absolute;top:6px;left:18%;font-size:11px;background:#1f1b18;color:#fff;border-radius:10px;padding:2px 8px;pointer-events:none}
-.conferma{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px;border-radius:30px;white-space:nowrap;background:rgba(31,27,24,.9);color:#fff}
-.conferma[hidden]{display:none}
-.conferma button{min-height:40px;border:0;background:transparent;color:#fff;font-size:14px;padding:0 16px}
-.conferma button.tieni{background:#fff;color:#1f1b18;font-weight:600}
-.azioni{display:grid;grid-template-columns:48px 1fr 48px 48px;gap:8px;flex:none}
-.azioni button{min-height:48px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:24px}
-#acc{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
-#acc[open]{display:flex;flex-direction:column}
-#accOutfit{display:flex;gap:6px;flex:none}
-#accOutfit img{flex:1;min-width:0;height:76px;object-fit:contain;background:rgba(255,255,255,.7);border-radius:14px}
-#accOutfit img.nuovo{outline:2px solid #6e2f45;outline-offset:-2px}
-#accScorri{flex:1;min-height:0;height:auto}
-#accScorri .slide{flex-basis:100%}
-.slide.preso{outline:3px solid #6e2f45;outline-offset:-3px}
-.slide.preso::after{content:"Aggiunto";position:absolute;top:10px;right:10px;font-size:12px;background:#6e2f45;color:#fff;border-radius:12px;padding:4px 10px}
-#accNome{text-align:center;font-weight:600}
-#anteprima{background:#d9cfc2;border-radius:12px}
-
-/* 0.20 */
+/* L'Armadio di Anna · un solo stile, colori del logo */
+:root{--bordeaux:#5a1f30;--rosa:#a8455c;--cipria:#efd3cc;--fondo:#f8edea;--testo:#2b171d;--muto:#7d656a;--linea:rgba(90,31,48,.14);
+--vetro:rgba(255,255,255,.58);--bordo:rgba(255,255,255,.85);--ombra:0 6px 20px rgba(90,31,48,.10);--r1:12px;--r2:20px;--alt:48px;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-#ingranaggio{top:calc(10px + env(safe-area-inset-top))}
-.barraData label{white-space:nowrap}
-.testata{display:flex;align-items:center;justify-content:space-between;padding-right:52px;margin:10px 0 4px;min-height:44px}
+html,body{overscroll-behavior:none}
+body{margin:0;font:16px/1.4 -apple-system,Roboto,sans-serif;color:var(--testo);background:var(--fondo);padding:env(safe-area-inset-top) 16px 100px;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 55% at 0 0,var(--cipria),transparent 70%),radial-gradient(90% 60% at 100% 100%,var(--cipria),transparent 70%)}
+input,textarea{-webkit-user-select:auto;user-select:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;margin:12px 0 8px}
+h1{font-size:28px}h2,h3{font-size:20px}
+p{margin:8px 0}
+a{color:var(--bordeaux)}
+button,input,select,textarea,.btn{font:inherit;color:inherit}
+button,.btn{min-height:var(--alt);padding:0 18px;border-radius:999px;border:1px solid var(--bordo);background:var(--vetro);box-shadow:0 2px 8px rgba(90,31,48,.07);cursor:pointer;touch-action:manipulation;transition:transform .12s,background .15s,color .15s;text-decoration:none}
+button:active,.btn:active{transform:scale(.96)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:var(--bordeaux);color:#fff;border-color:var(--bordeaux)}
+.pericolo{color:#a3231c}
+.vetro{background:var(--vetro);border:1px solid var(--bordo);box-shadow:var(--ombra);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.tondo{width:var(--alt);height:var(--alt);min-height:var(--alt);padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.tondo.acceso{background:var(--bordeaux);color:#fff}
+.nota{font-size:14px;color:var(--muto)}
+.riga{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.avviso{background:var(--cipria);border-radius:var(--r1);padding:12px 16px}
+
+/* moduli */
+label{display:block;margin:12px 0;font-size:14px;color:var(--muto)}
+input,select,textarea{display:block;width:100%;min-height:var(--alt);margin-top:6px;padding:10px 16px;border:1px solid var(--linea);border-radius:var(--r2);background:rgba(255,255,255,.8);font-size:16px;color:var(--testo)}
+input:focus,textarea:focus{outline:2px solid var(--rosa);outline-offset:-1px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;display:inline-block;width:48px;height:28px;min-height:28px;margin:0;padding:0;border:0;border-radius:999px;background:#d8c5c1;position:relative;flex:none;vertical-align:middle;transition:background .2s}
+input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:translate .2s}
+input[type=checkbox]:checked{background:var(--bordeaux)}
+input[type=checkbox]:checked::after{translate:20px 0}
+.interruttore{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:12px;color:var(--testo);font-size:16px}
+fieldset{border:0;padding:0;margin:12px 0;min-width:0}
+legend{font-size:14px;color:var(--muto);margin-bottom:8px;padding:0}
+fieldset label{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 6px 6px 0;padding:0 16px;border-radius:999px;background:var(--vetro);border:1px solid var(--linea);color:var(--testo)}
+fieldset label input[type]{position:absolute;width:1px;height:1px;min-height:0;margin:0;opacity:0;pointer-events:none}
+fieldset label:has(input:checked){background:var(--bordeaux);border-color:var(--bordeaux);color:#fff}
+.pallino{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #a99;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chips button{min-height:44px;font-size:14px}
+.chips button.primary,.chips button.acceso{background:var(--bordeaux);color:#fff;border-color:var(--bordeaux)}
+.striscia{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.striscia button{flex:none}
+.campo>span{display:block;font-size:14px;color:var(--muto);margin-top:12px}
+
+/* barra in basso e schede: un solo modo di dire "selezionato" */
+#barra{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:4px;border-radius:999px;z-index:2}
+#barra button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:0;border:0;background:transparent;box-shadow:none;font-size:12px}
+#barra button.primary{background:var(--bordeaux);color:#fff}
+.segmenti{display:flex;gap:4px;padding:4px;border-radius:999px;flex:none;height:56px}
+.segmenti button{flex:1;min-height:46px;height:46px;padding:0;border:0;background:transparent;box-shadow:none;font-size:14px}
+.segmenti button.primary{background:var(--bordeaux);color:#fff}
+.linguette{display:flex;gap:6px;margin:8px 0}
+.linguette button{min-height:44px;font-size:14px}
+#versione{position:fixed;right:18px;bottom:env(safe-area-inset-bottom);font-size:10px;opacity:.35;pointer-events:none;z-index:2}
+#ingranaggio{position:absolute;top:calc(10px + env(safe-area-inset-top));right:16px;z-index:2}
+section:not([hidden]){animation:entra .2s ease-out}
+@keyframes entra{from{opacity:0}}
+
+/* Oggi */
+.intesta{height:64px;flex:none;position:relative;padding-right:56px}
+.intesta h1{margin:8px 0 0;font-size:28px;line-height:32px;white-space:nowrap}
+#meteoRiga,.sottotitolo{height:22px;min-height:0;line-height:22px;font-size:14px;color:var(--muto);white-space:nowrap;overflow:hidden}
+#meteoRiga button{min-height:22px;height:22px;padding:0;border:0;background:none;box-shadow:none;font-size:14px;color:var(--bordeaux);text-decoration:underline}
+#oggiBox{position:absolute;right:56px;top:10px;max-width:42%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#oggiBox button{flex:none;min-height:32px;height:32px;padding:0 10px;font-size:12px;background:var(--cipria);color:var(--bordeaux)}
+#vOutfit:not([hidden]),#vCalendario:not([hidden]){display:flex;flex-direction:column;gap:8px;height:calc(100vh - 100px);height:calc(100dvh - 100px - env(safe-area-inset-top));position:relative}
+#livelli{display:flex;gap:6px;flex:none;height:44px}
+#livelli button{width:84px;min-height:44px;height:44px;padding:0;font-size:14px}
+#livelli button.acceso{background:var(--bordeaux);color:#fff;border-color:var(--bordeaux)}
+#livelli #altro{width:44px;margin-left:auto;display:flex;align-items:center;justify-content:center}
+#pannello{position:absolute;left:0;right:0;top:180px;z-index:5;border-radius:var(--r2);padding:4px 16px 8px;background:rgba(253,247,245,.94);animation:scende .18s ease-out}
+@keyframes scende{from{opacity:0;translate:0 -8px}}
+#outfit{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+#righe{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;margin:0 -16px;scrollbar-width:none}
+.riga-capo{position:relative;flex:1 1 0;min-height:64px}
+.scorri{display:flex;gap:10px;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 26%;scrollbar-width:none;overscroll-behavior-x:contain}
+.scorri::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;min-height:0;scroll-snap-align:center;padding:4px;border-radius:var(--r2);border:2px solid #fff;background:#fff;box-shadow:none;display:flex;align-items:center;justify-content:center}
+.slide:active{transform:none}
+.slide img{max-width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+.riga-capo.in-prova .slide{border-color:var(--bordeaux)}
+.riga-capo.bloccata .scorri{overflow:hidden}
+.riga-capo.bloccata::after{content:"Fisso";position:absolute;top:6px;left:29%;font-size:12px;background:var(--bordeaux);color:#fff;border-radius:999px;padding:2px 10px;pointer-events:none}
+.azioni{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;flex:none}
+.azioni button{min-height:52px;height:52px;padding:0;display:flex;align-items:center;justify-content:center}
+.conferma{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.conferma button{min-height:52px;height:52px}
+
+/* Armadio */
+.testata{display:flex;align-items:center;justify-content:space-between;padding-right:56px;height:64px}
 .testata h1{margin:0}
-.gruppo{display:flex;gap:8px}
-.tondo.acceso{background:#1f1b18;color:#fff}
-.linguette{display:flex;gap:22px;border-bottom:1px solid rgba(31,27,24,.12);margin-bottom:10px}
-.linguette button{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;padding:0;color:#6b625a}
-.linguette button.primary{background:transparent;color:#1f1b18;border-bottom-color:#6e2f45;font-weight:600}
-#cercaArmadio{margin:0 0 10px;border-radius:22px;padding:11px 16px}
-#filtri{scrollbar-width:none}
+.gruppo{display:flex;gap:6px}
+#cercaArmadio{margin:0 0 8px}
+#filtri{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+#filtri button{flex:none;min-height:44px;font-size:14px;white-space:nowrap}
 .ripiano-testa{display:flex;justify-content:space-between;align-items:center;margin:8px 0 2px}
-.ripiano-testa h2{font:500 20px Fraunces,Georgia,serif;margin:0}
-.ripiano-testa button{background:transparent;border:0;font-size:13px;color:#6b625a;padding:0}
+.ripiano-testa h2{margin:0}
+.ripiano-testa button{min-height:44px;padding:0;border:0;background:none;box-shadow:none;font-size:14px;color:var(--muto)}
 .ripiano{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x proximity;scroll-padding:16px}
-.ripiano .tessera{flex:0 0 116px;height:140px;scroll-snap-align:start}
-.tessera{position:relative;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;box-shadow:0 4px 14px rgba(70,45,35,.07)}
+.tessera{position:relative;background:#fff;border:1px solid var(--bordo);border-radius:var(--r2);padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--ombra);-webkit-touch-callout:none}
 .tessera img{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .tessera span{font-size:12px;line-height:1.3;margin-top:4px;text-align:center}
-.tessera i{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:4px;background:#6e2f45}
-#griglia{gap:8px}
+.tessera i{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--rosa)}
+.ripiano .tessera{flex:0 0 116px;height:140px;scroll-snap-align:start}
+#griglia{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #griglia .tessera{height:190px}
 #vuoto{text-align:center;padding:30px 0}
-.fluttua{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:0 20px 0 16px;min-height:52px;border-radius:26px;box-shadow:0 8px 20px rgba(31,27,24,.25);z-index:3}
-#vArmadio,#vValigia{padding-bottom:64px}
-#bolla{position:fixed;inset:0;z-index:8;background:rgba(31,27,24,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);touch-action:none;-webkit-user-select:none;user-select:none}
-#bolla[hidden]{display:none}
-#bolla .anteprima{position:absolute;left:50%;transform:translateX(-50%);width:210px;background:#fff;border-radius:28px;padding:14px;text-align:center;box-shadow:0 24px 60px rgba(31,27,24,.35);animation:spunta .18s ease-out}
-#bolla .anteprima img{width:100%;height:150px;object-fit:contain;display:block}
-#bolla .pallina{position:absolute;width:62px;height:62px;border-radius:31px;padding:0;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(31,27,24,.3);animation:spunta .22s cubic-bezier(.3,1.5,.5,1)}
-#bolla .pallina.sopra{transform:scale(1.18);background:#6e2f45;color:#fff}
-#bolla .etichetta{position:absolute;transform:translateX(-50%);background:#1f1b18;color:#fff;border-radius:14px;padding:5px 12px;font-size:13px;white-space:nowrap;pointer-events:none}
-@keyframes spunta{from{opacity:0;scale:.6}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#capoDlg,#scheda{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;margin:0 auto}
-#capoDlg{padding:0;background:#f4efe8}
-#capoDlg[open]{display:flex;flex-direction:column}
-.capo-foto{position:relative;flex:0 0 40%;background:#fff;border-radius:0 0 32px 32px;display:flex;align-items:center;justify-content:center;padding:56px 24px 20px}
-.capo-foto img{max-width:100%;height:100%;min-height:0;object-fit:contain}
-.capo-foto .tondo{position:absolute;top:calc(16px + env(safe-area-inset-top));background:#f4efe8}
-.capo-corpo{flex:1;overflow-y:auto;padding:4px 20px}
-.capo-corpo h2{font:500 28px Fraunces,Georgia,serif;margin:14px 0 8px}
-.etichette{display:flex;flex-wrap:wrap;gap:6px}
-.etichette span{border:1px solid #d9d1c6;border-radius:16px;padding:4px 12px;font-size:13px}
-.escluse{display:flex;gap:8px;flex-wrap:wrap}
-.escluse button{width:72px;height:80px;padding:4px;border-radius:16px}
-.escluse img{width:100%;height:100%;object-fit:contain}
-.capo-piede{display:grid;grid-template-columns:1fr 52px;gap:12px;padding:10px 20px calc(20px + env(safe-area-inset-bottom))}
-.capo-piede button{min-height:52px;border-radius:26px}
-.pericolo{color:#a3281c}
+
+/* schede outfit */
+.scheda-outfit{background:var(--vetro);border:1px solid var(--bordo);border-radius:var(--r2);box-shadow:var(--ombra);padding:12px;margin-bottom:10px}
+.scheda-outfit>b{display:block;font:500 20px var(--serif);margin-bottom:6px}
+.scheda-outfit .riga{margin-top:8px}
+.scheda-outfit .riga button{flex:1 1 auto;display:flex;align-items:center;justify-content:center}
+.scheda-outfit .riga .menu{flex:0 0 var(--alt);padding:0}
 .pezzi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.pezzi button{flex-direction:column;gap:2px;margin:0;padding:6px;text-align:center;border-radius:16px}
-.pezzi img{width:100%;height:88px}
-.pezzi span{font-size:11px;line-height:1.2;flex:none}
-.scheda-outfit{border-radius:22px}
-.scheda-outfit>b{display:block;font:500 18px Fraunces,Georgia,serif;margin-bottom:4px}
-.scheda-outfit .riga button{display:flex;align-items:center;justify-content:center}
-.scheda-outfit .riga .menu{width:44px;padding:0}
+.pezzi button{display:flex;flex-direction:column;gap:2px;height:auto;padding:6px;border-radius:var(--r1);background:#fff;text-align:center}
+.pezzi button.bloccato{border:2px solid var(--bordeaux)}
+.pezzi img{width:100%;height:88px;object-fit:contain}
+.pezzi span{font-size:12px;line-height:1.2}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mini img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:var(--r1)}
+.foto{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.foto img{width:72px;height:96px;object-fit:cover;border-radius:var(--r1)}
+#fotoGrande{display:block;max-width:100%;max-height:70vh;margin:auto;border-radius:var(--r1)}
+
+/* finestre */
+dialog{width:min(94vw,440px);padding:16px;border:1px solid var(--bordo);border-radius:28px;background:rgba(251,243,240,.93);color:var(--testo);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 60px rgba(43,23,29,.3);overscroll-behavior:contain}
+dialog[open]{animation:sale .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes sale{from{opacity:0;translate:0 24px}}
+dialog::backdrop{background:rgba(43,23,29,.38)}
+#capoDlg,#scheda,#scegli,#acc,#giornoDlg,#componi{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+.testa h3{margin:0}
+#scegli[open],#acc[open],#capoDlg[open]{display:flex;flex-direction:column}
+#scegli>*{flex-shrink:0}
+.cercaRiga{display:flex;gap:8px;align-items:center;margin:8px 0}
+.cercaRiga input{margin:0;flex:1}
+.cercaRiga button{width:var(--alt);padding:0}
+#presi{display:flex;gap:6px;overflow-x:auto}
+#presi button{flex:none;padding:2px 8px}
+#presi img{width:40px;height:40px;object-fit:contain;vertical-align:middle}
+#grigliaScegli{flex:1 1 0!important;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;margin:8px 0}
+#grigliaScegli button{height:auto;padding:6px;border-radius:var(--r1);background:#fff;font-size:12px}
+#grigliaScegli button.bloccato,#grigliaScegli button.primary{background:#fff;color:var(--testo);border:2px solid var(--bordeaux)}
+#grigliaScegli img{width:100%;height:96px;object-fit:contain;display:block}
+#grigliaScegli small{display:block;color:var(--muto)}
+#grigliaScegli small.no{color:#a3231c}
+#accOutfit{display:flex;gap:6px;flex:none;margin-top:8px}
+#accOutfit img{flex:1;min-width:0;height:76px;object-fit:contain;background:#fff;border-radius:var(--r1)}
+#accOutfit img.nuovo{outline:2px solid var(--bordeaux);outline-offset:-2px}
+#accScorri{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+.acc-voce{position:relative;height:auto;min-height:0;padding:6px;border-radius:var(--r1);background:#fff;border:2px solid #fff;font-size:12px}
+.acc-voce img{width:100%;aspect-ratio:1;object-fit:contain;display:block;pointer-events:none}
+.acc-voce.preso{border-color:var(--bordeaux)}
+.acc-voce.preso::after{content:"✓";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--bordeaux);color:#fff;line-height:22px}
+#fattoAcc{margin-top:10px;flex:none}
 #menu{padding:8px;width:min(80vw,320px)}
-#menu button{background:transparent;border:0;border-bottom:1px solid rgba(31,27,24,.1);border-radius:0;text-align:left;margin:0;padding:14px}
-#menu button:last-child{border-bottom:0;color:#6b625a;text-align:center}
-#vCalendario:not([hidden]){display:flex;flex-direction:column;gap:8px;height:calc(100vh - 104px);height:calc(100dvh - 104px - env(safe-area-inset-top))}
-#vCalendario h1{margin:10px 0 0;font-size:26px}
-.barraData{display:flex;gap:8px;align-items:center}
-.barraData label{flex:1;display:flex;align-items:center;gap:8px;margin:0}
-.barraData input{margin:0;border-radius:22px}
-#giorni{flex:1;height:auto!important;min-height:0!important}
-.giorno,.giorno.oggi{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:10px 14px;margin-bottom:8px;min-height:calc(33.33% - 8px)}
-.giorno.oggi{border:2px solid #6e2f45}
-.giorno>b{display:block;font:500 18px Fraunces,Georgia,serif}
-.giorno .libero{font-size:13px;color:#8a8078;margin-top:8px}
-.viaggio-card{display:block;width:100%;text-align:left;border-radius:24px;padding:14px 16px;margin-bottom:10px}
-.viaggio-card b{display:block;font:500 21px Fraunces,Georgia,serif}
-.viaggio-card small{display:block;font-size:13px;color:#6b625a}
+#menu button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--linea);border-radius:0;background:none;box-shadow:none;min-height:52px}
+#menu button:last-child{border:0;color:var(--muto);text-align:center}
+#capoDlg{padding:0}
+.capo-foto{position:relative;flex:0 0 42%;background:#fff;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:center;padding:calc(60px + env(safe-area-inset-top)) 24px 20px;touch-action:none}
+.capo-foto img{max-width:100%;height:100%;min-height:0;object-fit:contain}
+.capo-foto .tondo{position:absolute;top:calc(12px + env(safe-area-inset-top));background:var(--fondo)}
+.capo-corpo{flex:1;overflow-y:auto;padding:4px 20px}
+.capo-corpo h2{font-size:28px}
+.etichette{display:flex;flex-wrap:wrap;gap:6px}
+.etichette span{border:1px solid var(--linea);border-radius:999px;padding:4px 12px;font-size:14px}
+.escluse{display:flex;gap:8px;flex-wrap:wrap}
+.escluse button{width:72px;height:80px;padding:4px;border-radius:var(--r1);background:#fff}
+.escluse img{width:100%;height:100%;object-fit:contain}
+.capo-piede{display:grid;grid-template-columns:1fr 52px;gap:8px;padding:10px 20px calc(20px + env(safe-area-inset-bottom))}
+.capo-piede button{min-height:52px}
+
+/* aggiungi capo */
+.scatta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:180px;margin:8px 0;border:2px dashed var(--rosa);border-radius:28px;background:#fff;color:var(--bordeaux);font-size:16px;text-align:center;overflow:hidden;cursor:pointer}
+.scatta input{position:absolute;width:1px;height:1px;opacity:0}
+.scatta #anteprima{max-width:100%;max-height:240px;display:block}
+.scatta:has(#anteprima:not([hidden])) .invito{font-size:12px;color:var(--muto);padding-bottom:8px}
+.scatta:has(#anteprima:not([hidden])) svg{display:none}
+#conta:empty{display:none}
+#scheda .salvaRiga{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));margin:12px -16px calc(-16px - env(safe-area-inset-bottom));padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(248,237,234,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);flex-wrap:nowrap}
+#scheda .salvaRiga #salva{flex:1}
+
+/* calendario a mese */
+.meseBarra{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;flex:none}
+.meseBarra button{min-height:44px;height:44px;border:0;background:none;box-shadow:none}
+.meseBarra .tondo{width:44px}
+#meseNome{position:relative;flex:1;margin:0;text-align:center;font:500 20px var(--serif);color:var(--testo);line-height:44px}
+#meseNome input{position:absolute;inset:0;margin:0;height:100%;min-height:0;opacity:0;padding:0}
+#settimanaNomi,#mese{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;flex:none}
+#settimanaNomi{text-align:center;font-size:12px;color:var(--muto)}
+#mese{touch-action:pan-y}
+#mese button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;height:50px;min-height:0;padding:2px 0;border-radius:var(--r1);border:2px solid transparent;background:rgba(255,255,255,.55);box-shadow:none;font-size:12px;line-height:14px}
+#mese button.fuori{opacity:.35}
+#mese button.oggi{color:var(--rosa);font-weight:700}
+#mese button.scelto{border-color:var(--bordeaux);background:#fff}
+#mese button img{width:30px;height:30px;object-fit:contain;border-radius:6px;background:#fff;pointer-events:none}
+#mese button i{width:6px;height:6px;margin-top:10px;border-radius:50%;background:var(--rosa)}
+#dettaglio{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+#dettaglio h3{margin:4px 0 8px}
+#dettaglio .uno{margin-bottom:8px}
+#dettaglio .uno small{display:block;font-size:12px;color:var(--muto);margin-bottom:4px}
+#dettaglio .uno+.uno{border-top:1px solid var(--linea);padding-top:8px}
+#dettaglio>button{width:100%;min-height:44px}
+
+/* viaggi e impostazioni */
+.viaggio-card{display:block;width:100%;height:auto;text-align:left;border-radius:var(--r2);padding:16px;margin-bottom:10px}
+.viaggio-card b{display:block;font:500 20px var(--serif)}
+.viaggio-card small{display:block;font-size:14px;color:var(--muto)}
 .viaggio-card .foto-capi{display:flex;gap:6px;margin:10px 0}
-.viaggio-card .foto-capi img{width:52px;height:60px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
-.avanza{height:6px;border-radius:3px;background:rgba(31,27,24,.1);overflow:hidden;display:block;margin:6px 0}
-.avanza i{display:block;height:100%;background:#6e2f45}
-#valigia h2{font:500 30px Fraunces,Georgia,serif;margin:10px 0 0;padding-right:52px}
-#valigia h3{font:500 20px Fraunces,Georgia,serif}
-.spunta{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:8px 14px}
-.spunta input{appearance:none;-webkit-appearance:none;border:2px solid #a99f93;border-radius:50%;background:transparent;width:26px;height:26px;padding:0}
-.spunta input:checked{background:#6e2f45;border-color:#6e2f45;box-shadow:inset 0 0 0 4px #fff}
-.piede{background:rgba(31,27,24,.92);border-radius:28px;padding:6px 8px 6px 18px}
-input,select{border-radius:14px;min-height:44px;font-size:16px}
-input[type=checkbox],input[type=radio]{min-height:0}
-input[type=file]{background:rgba(255,255,255,.6)}
-fieldset{border:0;padding:0;margin:12px 0}
-fieldset legend{margin-bottom:6px;color:#6b625a}
-fieldset label{position:relative;display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid #d9d1c6}
-fieldset label input{position:absolute;opacity:0;pointer-events:none}
-fieldset label:has(input:checked){background:#1f1b18;color:#fff;border-color:#1f1b18}
-.blocco{display:block;border-radius:24px;padding:4px 16px 16px;margin:0 0 12px}
-.blocco h3{font:500 20px Fraunces,Georgia,serif;margin:12px 0 6px}
-details.blocco{padding:8px 16px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.viaggio-card .foto-capi img{width:52px;height:60px;object-fit:contain;background:#fff;border-radius:var(--r1);padding:3px}
+#nuovoViaggio{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+.avanza{display:block;height:6px;border-radius:3px;background:var(--linea);overflow:hidden;margin:6px 0}
+.avanza i{display:block;height:100%;background:var(--bordeaux)}
+#valigia h2{font-size:28px;padding-right:56px}
+.viaggio{display:block;width:100%;text-align:left;margin-bottom:8px}
+.scelte{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.spunta{display:flex;gap:12px;align-items:center;margin:0 0 6px;padding:8px 16px;border-radius:var(--r2);background:var(--vetro);border:1px solid var(--bordo);font-size:16px;color:var(--testo)}
+.spunta img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:var(--r1)}
+.piede{position:sticky;bottom:92px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(90,31,48,.92);color:#fff}
+.piede button{color:var(--bordeaux);background:#fff}
+details{margin:12px 0}
+summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.blocco{display:block;border-radius:var(--r2);padding:4px 16px 16px;margin:0 0 12px}
+details.blocco{padding:4px 16px}
+.blocco .riga>button,.blocco>button,#casa button{width:100%}
+.blocco>button{margin-top:4px}
+.abbina{display:flex;gap:8px;align-items:center;width:100%;margin-bottom:6px}
+.abbina b{margin-left:auto}
+.indietroRiga{display:flex;align-items:center;gap:8px;height:64px}
+.indietroRiga h1{margin:0}
+
+/* editor outfit */
+.pezzo-riga{display:flex;gap:8px;align-items:center;margin-bottom:8px;padding:6px;border-radius:var(--r2);background:var(--vetro);border:1px solid var(--bordo)}
+.pezzo-riga img{width:64px;height:64px;flex:none;object-fit:contain;background:#fff;border-radius:var(--r1)}
+.pezzo-riga span{flex:1;min-width:0}
+.pezzo-riga button{flex:none;padding:0 14px;min-height:44px;font-size:14px}
+.scelte button{flex:none;display:flex;gap:4px;height:auto;padding:6px;border-radius:var(--r1);background:#fff}
+.scelte button img{width:52px;height:52px;object-fit:contain}
+
+/* avvisi */
+#toast,#avviso{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:6;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);width:max-content;padding:4px 6px 4px 18px;min-height:44px;border-radius:999px;background:rgba(43,23,29,.93);color:#fff;font-size:14px;animation:scende .2s ease-out}
+#toast button{min-height:36px;height:36px;padding:0 14px;font-size:14px;background:#fff;color:var(--bordeaux)}
+#avviso{padding:10px 18px;border-radius:22px;white-space:pre-line}
+#chiedi p{white-space:pre-line}
+
+/* menu a bolle */
+#bolla{position:fixed;inset:0;z-index:8;background:rgba(43,23,29,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);touch-action:none}
+#bolla .anteprima{position:absolute;left:50%;transform:translateX(-50%);width:200px;background:#fff;border-radius:28px;padding:14px;text-align:center;box-shadow:0 24px 60px rgba(43,23,29,.35);animation:spunta .18s ease-out}
+#bolla .anteprima img{width:100%;height:140px;object-fit:contain;display:block}
+#bolla .pallina{position:absolute;width:62px;height:62px;min-height:62px;padding:0;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(43,23,29,.3);animation:spunta .22s cubic-bezier(.3,1.5,.5,1)}
+#bolla .pallina.sopra{transform:scale(1.18);background:var(--bordeaux);color:#fff}
+#bolla .etichetta{position:absolute;transform:translateX(-50%);background:var(--testo);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap;pointer-events:none}
+@keyframes spunta{from{opacity:0;scale:.6}}
+.volo{position:fixed;z-index:20;object-fit:contain;pointer-events:none;margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="versione"></div>
 <button id="ingranaggio" class="tondo vetro" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
 <section id="vArmadio" hidden>
-<header class="testata"><h1>Armadio</h1><div class="gruppo"><button id="apriCerca" class="tondo vetro" aria-label="Cerca"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="apriFiltriArm" class="tondo vetro" aria-label="Filtri"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button></div></header>
+<header class="testata"><h1>Armadio</h1><div class="gruppo"><button id="aggiungi" class="tondo primary" aria-label="Aggiungi capo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="apriCerca" class="tondo vetro" aria-label="Cerca"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="apriFiltriArm" class="tondo vetro" aria-label="Filtri"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button></div></header>
 <div class="linguette" id="subArmadio"><button data-p="">Capi</button><button data-p="1">Outfit salvati</button></div>
 <div id="capiBox">
 <input type="search" id="cercaArmadio" placeholder="Cerca per nome, colore o stile" hidden>
@@ -289,13 +285,13 @@ details.blocco{padding:8px 16px}
 <div class="chips" id="filtriArm" hidden></div>
 <div id="ripiani"></div>
 <div id="griglia"></div>
-<p id="vuoto" class="nota">L'armadio è vuoto. Tocca “Aggiungi capo”.</p>
-<button class="primary fluttua" id="aggiungi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi capo</button>
+<p id="vuoto" class="nota">L'armadio è vuoto. Tocca “+” in alto.</p>
+
 </div>
 <div id="salvati" hidden></div>
 </section>
 <section id="vOutfit">
-<header class="intesta"><h1 id="titoloOggi">Oggi</h1><div id="meteoRiga"></div></header>
+<header class="intesta"><h1 id="titoloOggi">Oggi</h1><div id="meteoRiga"></div><div id="oggiBox"></div></header>
 <div class="segmenti vetro" id="quandoBox"><button data-d="">Oggi</button><button data-d="1">Domani</button><button id="apriCalendario">Calendario</button></div>
 <div id="livelli"></div>
 <div id="pannello" class="vetro" hidden>
@@ -303,21 +299,22 @@ details.blocco{padding:8px 16px}
   <label>Stagione<select id="fStagione"><option value="Auto">Automatica (meteo)</option><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
   <label hidden>Giacca<select id="fGiacca"><option value="auto">Facoltativa</option><option value="si">Sempre</option><option value="no">Mai</option></select></label>
 </div>
-<div id="oggiBox"></div>
 <div id="outfit"></div>
 </section>
 <section id="vValigia" hidden><h1>Viaggi</h1><div id="valigia"></div></section>
 <section id="vCalendario" hidden>
-  <h1>Calendario</h1>
+  <header class="intesta"><h1>Calendario</h1><div class="sottotitolo">Indossati e pianificati</div></header>
   <div class="segmenti vetro" id="calSegmenti"><button data-d="">Oggi</button><button data-d="1">Domani</button><button class="primary">Calendario</button></div>
-  <div class="barraData"><label>Vai a<input type="date" id="vaiData"></label><button id="vaiOggi">Torna a oggi</button></div>
-  <div id="giorni"></div>
+  <div class="meseBarra vetro"><button class="tondo" id="mesePrima" aria-label="Mese prima"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><label id="meseNome"><span></span><input type="date" id="vaiData" aria-label="Vai a una data"></label><button id="vaiOggi">Oggi</button><button class="tondo" id="meseDopo" aria-label="Mese dopo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div id="settimanaNomi"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>
+  <div id="mese"></div>
+  <div id="dettaglio"></div>
 </section>
 <section id="vImpostazioni" hidden>
-  <h1>Impostazioni</h1>
+  <div class="indietroRiga"><button class="tondo vetro" id="indietroImp" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Impostazioni</h1></div>
   <div class="blocco vetro"><h3>Foto</h3>
-  <p class="nota">Toglie lo sfondo a tinta unita dalle foto già caricate. Fai prima un backup. Gli originali restano salvati.</p>
-  <div class="riga"><button id="sfondoTutte">Togli lo sfondo alle foto</button><button id="ripristinaFoto">Rimetti gli originali</button></div>
+  <p class="nota">Porta tutte le foto allo stesso formato: capo centrato su fondo bianco. Gli originali restano salvati.</p>
+  <div class="riga"><button id="sfondoTutte">Uniforma le foto</button><button id="ripristinaFoto">Rimetti gli originali</button></div>
   </div><div class="blocco vetro"><h3>Meteo</h3>
   <div id="casa"></div>
   <p class="nota">Scegli la città dove vivete. Nei giorni di viaggio si usa la destinazione. Dati meteo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
@@ -343,9 +340,9 @@ details.blocco{padding:8px 16px}
 <dialog id="acc">
   <div class="testa"><h3>Accessori</h3><button id="chiudiAcc" class="tondo" aria-label="Annulla"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
   <div id="accOutfit"></div>
-  <p class="nota">Scorri e tocca quelli che vuoi aggiungere.</p>
-  <div id="accScorri" class="scorri"></div>
-  <p id="accNome"></p>
+  <p class="nota">Tocca quelli che vuoi aggiungere.</p>
+  <div id="accScorri"></div>
+  
   <button class="primary" id="fattoAcc"></button>
 </dialog>
 
@@ -360,7 +357,7 @@ details.blocco{padding:8px 16px}
 
 <dialog id="scegli">
   <div class="testa"><h3 id="titoloScegli"></h3><button id="chiudiScegli" aria-label="Chiudi">✕</button></div>
-  <input type="search" id="cerca" placeholder="Cerca per nome, colore o stile">
+  <div class="cercaRiga"><input type="search" id="cerca" placeholder="Cerca per nome, colore o stile"><button id="cuoreCerca" class="tondo" aria-label="Solo preferiti">♥</button></div>
   <div class="chips striscia" id="filtriScegli"></div>
   <div id="presi"></div>
   <div id="grigliaScegli"></div>
@@ -374,27 +371,27 @@ details.blocco{padding:8px 16px}
 </dialog>
 
 <dialog id="scheda"><form id="form">
+  <label class="scatta"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><img id="anteprima" alt="" hidden><span class="invito">Scegli la foto del capo (anche più di una)</span><input type="file" id="foto" accept="image/*" multiple></label>
   <div class="riga">
     <button type="button" id="copia">1. Copia prompt</button>
     <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">2. Apri Gemini</a>
   </div>
+  <textarea id="testoPrompt" rows="4" readonly hidden></textarea>
   <p id="conta" class="nota"></p>
-  <label>3. Immagine del capo (anche più di una)<input type="file" id="foto" accept="image/*" multiple></label>
-  <img id="anteprima" alt="" hidden>
-  <label><input type="checkbox" id="senzaSfondo" style="width:auto" checked> Togli lo sfondo</label>
+  <label class="interruttore"><input type="checkbox" id="senzaSfondo" checked>Uniforma la foto</label>
   <p id="notaSfondo" class="nota"></p>
   <label>Nome (facoltativo)<input id="nome" placeholder="Si compila da solo"></label>
   <label>Categoria<select id="categoria"></select></label>
   <fieldset id="colori"><legend>Colore principale</legend></fieldset>
   <label>Stagione<select id="stagione"><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
   <fieldset id="stili"><legend>Stile (anche più di uno)</legend></fieldset>
-  <label><input type="checkbox" id="preferito" style="width:auto"> ♥ Capo preferito</label>
+  <label class="interruttore"><input type="checkbox" id="preferito">Capo preferito</label>
   <fieldset><legend>Non abbinare con</legend><div class="chips" id="nonCon" style="margin:0 0 6px"></div><button type="button" id="aggiungiNonCon">＋ Scegli capi</button></fieldset>
-  <div class="riga">
-    <button class="primary" id="salva">Salva</button>
-    <button type="button" id="salta">Salta</button>
+  <div class="riga salvaRiga">
     <button type="button" id="chiudi">Annulla</button>
-    <button type="button" id="elimina">Elimina</button>
+    <button type="button" id="salta">Salta</button>
+    <button type="button" id="elimina" class="pericolo">Elimina</button>
+    <button class="primary" id="salva">Salva</button>
   </div>
 </form></dialog>
 
@@ -403,7 +400,7 @@ details.blocco{padding:8px 16px}
 <script>
 const CATEGORIE=['Top','Bottom','Abito','Maglia','Giacca','Scarpe','Accessori','Altro'];
 const STILI=['Casual','Smart casual','Ufficio','Elegante','Sport'];
-const VERSIONE='0.22';
+const VERSIONE='0.24';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -432,7 +429,8 @@ const vuotoStato=()=>({id:'stato',preferiti:[],coppie:{},indossati:{},bocciati:[
 let stato=vuotoStato();
 const salvaStato=()=>tx('readwrite',s=>s.put(stato),'dati').catch(()=>alert('Salvataggio non riuscito'));
 async function carica(){capi=(await tx('readonly',s=>s.getAll())).map(norm);
-  stato={...vuotoStato(),...await tx('readonly',s=>s.get('stato'),'dati')};disegna();outfit=null;storia=[];mostraVista(!capi.length&&vista==='vOutfit'?'vArmadio':vista)}
+  stato={...vuotoStato(),...await tx('readonly',s=>s.get('stato'),'dati')};disegna();outfit=null;storia=[];mostraVista(!capi.length&&vista==='vOutfit'?'vArmadio':vista);
+  uniformaTutte().then(n=>{if(n)mostraVista(vista)})}
 const RIPIANI={Giacca:'Giacche',Maglia:'Maglie',Top:'Top',Abito:'Abiti',Bottom:'Pantaloni e gonne',Scarpe:'Scarpe',Accessori:'Accessori',Altro:'Altro'};
 let filtriAperti=false;
 function tessera(c,conNome){
@@ -449,7 +447,7 @@ function disegna(){
   $('subArmadio').children[0].textContent='Capi · '+capi.length;
   $('subArmadio').children[1].textContent='Outfit salvati · '+stato.preferiti.filter(f=>capiDi(f.ids).length===f.ids.length).length;
   $('capiBox').hidden=vistaSalvati;$('salvati').hidden=!vistaSalvati;if(vistaSalvati)disegnaSalvati();
-  $('apriCerca').hidden=$('apriFiltriArm').hidden=vistaSalvati;
+  $('apriCerca').hidden=$('apriFiltriArm').hidden=$('aggiungi').hidden=vistaSalvati;
   $('apriFiltriArm').classList.toggle('acceso',filtriAperti);$('apriCerca').classList.toggle('acceso',!$('cercaArmadio').hidden);
   $('filtri').hidden=!(filtriAperti||filtro!=='Tutti');$('filtriArm').hidden=!filtriAperti&&!soloCuore&&!soloDimenticati;
   $('filtri').replaceChildren(...['Tutti',...CATEGORIE].map(c=>{const b=bottone(c,()=>{filtro=c;disegna()});if(c===filtro)b.className='primary';return b}));
@@ -475,7 +473,7 @@ function premuto(el,c){
   el.addEventListener('touchend',e=>{clearTimeout(timerPremuto);if(!lungo)return;e.preventDefault();const t=e.changedTouches[0];sopra(t.clientX,t.clientY)?.click()});
   el.addEventListener('touchcancel',()=>clearTimeout(timerPremuto));
   el.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(timerPremuto);if($('bolla').hidden){lungo=true;apriBolla(c,e.clientX,e.clientY)}});
-  el.onclick=()=>{if(lungo){lungo=false;return}apriCapo(c)};
+  el.onclick=()=>{if(lungo){lungo=false;return}apriCapo(c);ingrandisci(el.querySelector('img'))};
 }
 const chiudiBolla=()=>{$('bolla').hidden=true;$('bolla').replaceChildren()};
 function sopra(x,y){
@@ -491,17 +489,23 @@ function etichetta(p){
   e.style.top=(p.dataset.su?Math.min(...l)-36:Math.max(...l)+70)+'px';$('bolla').append(e);
 }
 const CESTINO='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>';
-function apriBolla(c,x,y){
+function bolle(c,x,y,azioni){
   navigator.vibrate?.(15);
-  const su=y>innerHeight*.45,cx=Math.max(132,Math.min(innerWidth-132,x));
+  const su=y>innerHeight*.45,cx=Math.max(39,Math.min(innerWidth-39,x));
   const foto=document.createElement('div');foto.className='anteprima';foto.append(miniatura(c),elemento('b',c.nome));
-  foto.style[su?'top':'bottom']=su?Math.max(16,y-430)+'px':'40px';
-  const azioni=[[c.preferito?'Togli dai preferiti':'Preferito',CUORE,()=>preferisci(c)],['Modifica','<path d="M4 20h4L19 9l-4-4L4 16z"/>',()=>modifica(c)],
-    ['Non abbinare','<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',()=>nonAbbinare(c)],['Elimina',CESTINO,()=>eliminaCapo(c)]];
-  const palline=azioni.map(([t,d,f],i)=>{const b=bottone('',e=>{e.stopPropagation();chiudiBolla();f()});b.className='pallina'+(i===3?' pericolo':'');b.innerHTML=icona(d);b.setAttribute('aria-label',t);
-    if(i===0&&c.preferito)b.firstChild.setAttribute('fill','currentColor');if(su)b.dataset.su=1;
-    const a=[157,112,68,23][i]*Math.PI/180;b.style.left=(cx+105*Math.cos(a)-31)+'px';b.style.top=(y+(su?-1:1)*105*Math.sin(a)-31)+'px';return b});
-  $('bolla').replaceChildren(foto,...palline);$('bolla').hidden=false;
+  foto.style[su?'top':'bottom']=su?Math.max(16,y-400)+'px':'100px';
+  // il ventaglio si apre verso il centro dello schermo
+  let verso=Math.atan2(Math.min(-60,innerHeight/2-y)*(su?1:-1),innerWidth/2-cx)*180/Math.PI;
+  const passo=42,da=verso-passo*(azioni.length-1)/2;
+  const palline=azioni.map(([t,d,f],i)=>{const b=bottone('',e=>{e.stopPropagation();chiudiBolla();f();sincroStoria()});b.className='pallina'+(t==='Elimina'?' pericolo':'');b.innerHTML=icona(d);b.setAttribute('aria-label',t);if(su)b.dataset.su=1;
+    const r=(da+passo*i)*Math.PI/180;b.style.left=Math.max(8,Math.min(innerWidth-70,cx+108*Math.cos(r)-31))+'px';b.style.top=Math.max(8,Math.min(innerHeight-70,y+108*Math.sin(r)-31))+'px';return b});
+  $('toast')?.remove();$('avviso')?.remove();
+  $('bolla').replaceChildren(foto,...palline);$('bolla').hidden=false;sincroStoria();
+}
+function apriBolla(c,x,y){
+  bolle(c,x,y,[[c.preferito?'Togli dai preferiti':'Preferito',CUORE,()=>preferisci(c)],['Modifica','<path d="M4 20h4L19 9l-4-4L4 16z"/>',()=>modifica(c)],
+    ['Non abbinare','<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',()=>nonAbbinare(c)],['Elimina',CESTINO,()=>eliminaCapo(c)]]);
+  if(c.preferito)$('bolla').querySelector('.pallina svg').setAttribute('fill','currentColor');
 }
 $('bolla').onclick=e=>{if(e.target===$('bolla'))chiudiBolla()};
 async function preferisci(c){c.preferito=!c.preferito;await tx('readwrite',s=>s.put(c));disegna()}
@@ -511,7 +515,7 @@ function nonAbbinare(c,dopo){
     fatto:ids=>{stato.vietate=[...stato.vietate.filter(k=>!k.split('|').includes(c.id)),...ids.map(x=>kCoppia(c.id,x))];coda=[];salvaStato();dopo&&dopo()}});
 }
 // ---- scheda del capo
-function apriCapo(c){disegnaCapo(c);$('capoDlg').showModal()}
+function apriCapo(c){$('capoDlg').style.animation='';disegnaCapo(c);$('capoDlg').showModal()}
 function disegnaCapo(c){
   const foto=document.createElement('div');foto.className='capo-foto';
   const indietro=bottone('',()=>$('capoDlg').close());indietro.className='tondo';indietro.innerHTML=icona('<path d="M15 5l-7 7 7 7"/>');indietro.setAttribute('aria-label','Indietro');indietro.style.left='16px';
@@ -562,7 +566,7 @@ $('apriFiltriArm').onclick=()=>{filtriAperti=!filtriAperti;if(!filtriAperti){fil
 $('chiudi').onclick=()=>$('scheda').close();
 $('aggiungiNonCon').onclick=()=>scegli({titolo:'Non abbinare con',multiplo:true,scelti:capiDi(nonCon).map(c=>c.id),
   categorie:CATEGORIE.filter(k=>k!==$('categoria').value),fatto:ids=>{nonCon=ids;disegnaNonCon()}});
-$('copia').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copia').textContent='Copiato ✓'}catch{prompt('Copia il testo',PROMPT)}};
+$('copia').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copia').textContent='Copiato ✓'}catch{const t=$('testoPrompt');t.hidden=false;t.value=PROMPT;t.select()}};
 let coloreAuto=false;
 // toglie uno sfondo a tinta unita e ritaglia; null se lo sfondo non si riconosce
 function togliSfondo(src){return new Promise(ok=>{const i=new Image();i.onerror=()=>ok(null);i.onload=()=>{
@@ -590,19 +594,62 @@ function togliSfondo(src){return new Promise(ok=>{const i=new Image();i.onerror=
   out.getContext('2d').drawImage(cv,x0,y0,x1-x0+1,y1-y0+1,m,m,x1-x0+1,y1-y0+1);
   let r=out.toDataURL('image/webp',.86);if(!r.startsWith('data:image/webp'))r=out.toDataURL('image/png');ok(r)};
   i.src=src})}
+const carica_=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+// ogni capo nello stesso formato: quadrato bianco, ritagliato e centrato. null se lo sfondo non è a tinta unita
+async function uniforma(src){
+  try{
+    const leggiPx=async u=>{const i=await carica_(u),k=Math.min(1,800/Math.max(i.width,i.height)),W=Math.max(1,Math.round(i.width*k)),H=Math.max(1,Math.round(i.height*k));
+      const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0,W,H);
+      const img=g.getImageData(0,0,W,H),d=img.data,bordo=[];
+      for(let x=0;x<W;x++)bordo.push(x,(H-1)*W+x);for(let y=1;y<H-1;y++)bordo.push(y*W,y*W+W-1);
+      return {cv,g,img,d,W,H,bordo}};
+    let f=await leggiPx(src);
+    const mediana=()=>[0,1,2].map(j=>f.bordo.map(p=>f.d[p*4+j]).sort((a,b)=>a-b)[f.bordo.length>>1]);
+    const vuoti=()=>f.bordo.filter(p=>f.d[p*4+3]<20).length>f.bordo.length*.5;
+    let rif=mediana();
+    // sfondo colorato o scuro (es. verde): prima lo si toglie
+    if(!vuoti()&&!(Math.min(...rif)>205&&Math.max(...rif)-Math.min(...rif)<30)){
+      const t=await togliSfondo(src);if(!t)return null;f=await leggiPx(t)}
+    const {d,W,H}=f,trasparente=vuoti();rif=mediana();
+    if(!trasparente&&f.bordo.filter(p=>Math.hypot(d[p*4]-rif[0],d[p*4+1]-rif[1],d[p*4+2]-rif[2])<24).length<f.bordo.length*.8)return null;
+    const col=new Uint32Array(W),rig=new Uint32Array(H);
+    for(let p=0;p<W*H;p++){const q=p*4,a=d[q+3]/255;
+      for(let j=0;j<3;j++){let v=d[q+j]*a+255*(1-a);if(!trasparente)v=Math.min(255,v*255/(rif[j]-3));d[q+j]=v}
+      d[q+3]=255;
+      if(765-d[q]-d[q+1]-d[q+2]>18){col[p%W]++;rig[p/W|0]++}}
+    const estremi=l=>{let a=0,b=l.length-1;while(a<b&&l[a]<3)a++;while(b>a&&l[b]<3)b--;return[a,b]};
+    const [x0,x1]=estremi(col),[y0,y1]=estremi(rig),w=x1-x0+1,h=y1-y0+1;
+    if(w<8||h<8)return null;
+    f.g.putImageData(f.img,0,0);
+    const L=800,k=L*.92/Math.max(w,h),out=document.createElement('canvas');out.width=out.height=L;
+    const g=out.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,L,L);g.imageSmoothingQuality='high';
+    g.drawImage(f.cv,x0,y0,w,h,(L-w*k)/2,(L-h*k)/2,w*k,h*k);
+    let r=out.toDataURL('image/webp',.88);if(!r.startsWith('data:image/webp'))r=out.toDataURL('image/jpeg',.9);return r;
+  }catch{return null}
+}
+let uniformando=false;
+// porta al formato unico i capi salvati con le versioni precedenti (l'originale resta)
+async function uniformaTutte(){
+  if(uniformando)return 0;uniformando=true;let n=0;
+  try{for(const c of capi.filter(c=>c.immagine&&c.forma!==1)){
+    const orig=c.originale||c.immagine,t=await uniforma(orig);
+    const x=await tx('readonly',s=>s.get(c.id));if(!x||x.immagine!==c.immagine)continue;
+    await tx('readwrite',s=>s.put(t?{...x,originale:orig,immagine:t,forma:1}:{...x,forma:1}));
+    if(t){c.originale=orig;c.immagine=t;n++}c.forma=1}
+  }finally{uniformando=false}
+  return n;
+}
 let fotoOrig='',fotoTaglio='';
 async function mettiSfondo(){
   if(!fotoOrig&&immagine)fotoOrig=immagine;
-  if($('senzaSfondo').checked){if(!fotoTaglio&&fotoOrig)fotoTaglio=await togliSfondo(fotoOrig)||'';
+  if($('senzaSfondo').checked){if(!fotoTaglio&&fotoOrig)fotoTaglio=await uniforma(fotoOrig)||'';
     $('notaSfondo').textContent=fotoOrig&&!fotoTaglio?'Sfondo non riconosciuto: foto lasciata com’è.':'';mostra(fotoTaglio||fotoOrig)}
   else{$('notaSfondo').textContent='';mostra(fotoOrig)}
 }
 $('senzaSfondo').onchange=mettiSfondo;
-$('sfondoTutte').onclick=async()=>{const b=$('sfondoTutte');b.disabled=true;let fatte=0,no=0;
-  for(const c of capi.filter(c=>c.immagine&&!c.originale)){b.textContent='Lavoro… '+(fatte+no+1);const t=await togliSfondo(c.immagine);
-    if(t){await tx('readwrite',s=>s.put({...c,originale:c.immagine,immagine:t}));fatte++}else no++}
-  await carica();b.disabled=false;b.textContent='Togli lo sfondo alle foto';alert('Sfondo tolto a '+fatte+' foto'+(no?', '+no+' non riconosciute':''))};
-$('ripristinaFoto').onclick=async()=>{let n=0;for(const c of capi.filter(c=>c.originale)){const {originale,...x}=c;await tx('readwrite',s=>s.put({...x,immagine:originale}));n++}await carica();alert('Ripristinate '+n+' foto')};
+$('sfondoTutte').onclick=async()=>{const b=$('sfondoTutte');b.disabled=true;b.textContent='Lavoro…';
+  for(const c of capi)delete c.forma;const n=await uniformaTutte();await carica();b.disabled=false;b.textContent='Uniforma le foto';alert('Foto uniformate: '+n)};
+$('ripristinaFoto').onclick=async()=>{let n=0;for(const c of capi.filter(c=>c.originale)){const {originale,...x}=c;await tx('readwrite',s=>s.put({...x,immagine:originale,forma:1}));n++}await carica();alert('Ripristinate '+n+' foto')};
 // colore prevalente della foto, ignorando lo sfondo chiaro
 function coloreDaImmagine(src){return new Promise(ok=>{const i=new Image();i.onload=()=>{
   const c=document.createElement('canvas');c.width=c.height=60;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,60,60);g.drawImage(i,0,0,60,60);
@@ -634,6 +681,7 @@ $('form').onsubmit=async e=>{e.preventDefault();
   if(!c.colore){alert('Scegli un colore');return}
   c.preferito=$('preferito').checked;
   if(fotoTaglio&&immagine===fotoTaglio)c.originale=fotoOrig;
+  c.forma=1;
   if(!c.nome){const base=c.categoria+' '+c.colore.toLowerCase();let n=1;c.nome=base;while(capi.some(x=>x.id!==c.id&&x.nome===c.nome))c.nome=base+' '+(++n)}
   c.stili=[...$('stili').querySelectorAll('input:checked')].map(i=>i.value);
   if(!c.stili.length){alert('Scegli almeno uno stile');return}
@@ -820,8 +868,8 @@ function scegliAccessori(ids,etichetta,fine){
   accScelti=[];accFine=fine;accBase=ids;accEtichetta=etichetta;
   $('accScorri').replaceChildren(...lista.map(c=>{const b=bottone('',()=>{
       accScelti=accScelti.includes(c.id)?accScelti.filter(x=>x!==c.id):[...accScelti,c.id];b.classList.toggle('preso');disegnaAcc()});
-    b.className='slide vetro';b.dataset.nome=c.nome;b.setAttribute('aria-label',c.nome);b.append(miniatura(c));return b}));
-  disegnaAcc();$('acc').showModal();$('accScorri').scrollLeft=0;nomeAcc();
+    b.className='acc-voce';b.setAttribute('aria-label',c.nome);b.append(miniatura(c),elemento('span',c.nome));return b}));
+  disegnaAcc();$('acc').showModal();$('accScorri').scrollTop=0;
 }
 function disegnaAcc(){
   $('accOutfit').replaceChildren(...capiDi([...accBase,...accScelti]).map(c=>{const i=miniatura(c);if(c.categoria==='Accessori')i.className='nuovo';return i}));
@@ -830,8 +878,6 @@ function disegnaAcc(){
 function centrato(box){const m=box.scrollLeft+box.clientWidth/2;let n=0,min=Infinity;
   [...box.children].forEach((e,i)=>{const d=Math.abs(e.offsetLeft-box.offsetLeft+e.offsetWidth/2-m);if(d<min){min=d;n=i}});return n}
 const centra=(box,i,come='auto')=>{const e=box.children[i];if(e)box.scrollTo({left:e.offsetLeft-box.offsetLeft-(box.clientWidth-e.offsetWidth)/2,behavior:come})};
-function nomeAcc(){const e=$('accScorri').children[centrato($('accScorri'))];$('accNome').textContent=e?e.dataset.nome:''}
-$('accScorri').addEventListener('scroll',nomeAcc,{passive:true});
 $('chiudiAcc').onclick=()=>$('acc').close();
 $('fattoAcc').onclick=()=>{$('acc').close();accFine([...accBase,...accScelti])};
 function nonMiPiace(){
@@ -839,7 +885,7 @@ function nonMiPiace(){
   if(stato.preferiti.some(f=>f.id===id)){alert('È tra gli outfit salvati: togli prima il cuore.');return}
   premia(outfit,-1);stato.bocciati.push(id);salvaStato();coda=coda.filter(o=>chiave(o)!==id);prossima();storia.pop();
 }
-const PESI_RIGA={Giacca:1.2,Maglia:1,Abito:2.3,Top:1,Bottom:1.4,Scarpe:.85};
+const PESI_RIGA={Giacca:1.2,Maglia:1.1,Abito:2.3,Top:1.1,Bottom:1.4,Scarpe:1};
 const icona=d=>'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 const CUORE='<path d="M12 20s-8-4.900-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6.100-8 11-8 11z"/>';
 // l'outfit che si sta guardando, comprese le prove non ancora confermate
@@ -858,42 +904,46 @@ function strato(cat){
 }
 function disegnaLivelli(){
   const chip=(t,acceso,f)=>{const b=bottone(t,f);if(acceso)b.className='acceso';b.setAttribute('aria-pressed',acceso);return b};
-  const l=['Giacca','Maglia','Abito'].filter(c=>outfit?.[c]||adatti(c).length).map(c=>chip(outfit?.[c]?c:'+ '+c,!!outfit?.[c],()=>strato(c)));
+  const l=['Giacca','Maglia','Abito'].filter(c=>outfit?.[c]||adatti(c).length).map(c=>chip(c,!!outfit?.[c],()=>strato(c)));
   const attivi=$('fStile').value!=='Qualsiasi'||$('fStagione').value!=='Auto';
   l.push(chip(attivi?'Filtri •':'Filtri',false,()=>$('pannello').hidden=!$('pannello').hidden));
-  l.at(-1).id='apriFiltri';$('livelli').replaceChildren(...l);
+  l.at(-1).id='apriFiltri';
+  if(outfit){const m=bottone('',altreAzioni);m.id='altro';m.setAttribute('aria-label','Altre azioni');m.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');l.push(m)}$('livelli').replaceChildren(...l);
 }
 function striscia(cat){
   const scelto=outfit[cat];
-  const altri=compatibili(outfit,cat).sort(()=>Math.random()-.5),meta=Math.floor(altri.length/2);
-  const lista=blocchi[cat]?[scelto]:[...altri.slice(0,meta),scelto,...altri.slice(meta)],partenza=lista.indexOf(scelto);
+  const peso=c=>[...c.id+quando()].reduce((h,x)=>(h*31+x.charCodeAt(0))|0,7);
+  const giro=[scelto,...compatibili(outfit,cat)].sort((a,b)=>peso(a)-peso(b)),n=giro.length,meta=Math.floor((n-1)/2),qui=giro.indexOf(scelto);
+  const lista=blocchi[cat]?[scelto]:giro.map((_,i)=>giro[(qui-meta+i+n)%n]),partenza=lista.indexOf(scelto);
   const riga=document.createElement('div');riga.className='riga-capo'+(blocchi[cat]?' bloccata':'');riga.dataset.cat=cat;riga.style.flexGrow=PESI_RIGA[cat];
   const scorri=document.createElement('div');scorri.className='scorri';
-  const barra=document.createElement('div');barra.className='conferma';barra.hidden=true;
-  const nome=elemento('span','');nome.hidden=true;
-  const torna=bottone('↺ Prima',()=>{delete prova[cat];centra(scorri,partenza,'smooth');stato_(null)});
-  const tieni=bottone('Tieni',()=>{outfit={...outfit,[cat]:prova[cat]};delete prova[cat];if(blocchi[cat])blocchi[cat]=outfit[cat];coda=[];disegnaOutfit()});tieni.className='tieni';
-  barra.append(torna,tieni,nome);
-  const stato_=c=>{riga.classList.toggle('in-prova',!!c);if(c)setTimeout(()=>riga.scrollIntoView({block:'nearest'}),270);barra.hidden=!c;nome.textContent=c?c.nome:'';disegnaCuore()};
-  scorri.append(...lista.map((c,i)=>{const b=bottone('',()=>{if(centrato(scorri)!==i){centra(scorri,i,'smooth');return}menuCapo(c,cat)});
-    b.className='slide vetro';b.setAttribute('aria-label',c.nome);const img=miniatura(c);img.loading='lazy';b.append(img);return b}));
+  const stato_=c=>{riga.classList.toggle('in-prova',!!c);segnaProva();disegnaCuore()};
+  scorri.append(...lista.map((c,i)=>{const b=bottone('',e=>{if(centrato(scorri)!==i){centra(scorri,i,'smooth');return}const r=b.getBoundingClientRect();menuCapo(c,cat,e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)});
+    b.className='slide vetro';b.setAttribute('aria-label',c.nome);const img=miniatura(c);img.decoding='async';b.append(img);return b}));
   let attesa;
   scorri.addEventListener('scroll',()=>{clearTimeout(attesa);attesa=setTimeout(()=>{
     if(!riga.isConnected||!scorri.clientWidth)return;const c=lista[centrato(scorri)];
-    if(c.id===scelto.id){delete prova[cat];stato_(null)}else{prova[cat]=c;stato_(c)}
-    setTimeout(()=>centra(scorri,lista.indexOf(c)),260)},140)},{passive:true});
-  riga.append(scorri,barra);riga.partenza=partenza;return riga;
+    if(c.id===scelto.id){delete prova[cat];stato_(null)}else{prova[cat]=c;stato_(c)}},120)},{passive:true});
+  riga.append(scorri);riga.partenza=partenza;return riga;
 }
-function menuCapo(c,cat){
+function segnaProva(){
+  const a=document.querySelector('#outfit .azioni'),c=document.querySelector('#outfit .conferma');if(!a||!c)return;
+  const si=Object.keys(prova).length>0;a.hidden=si;c.hidden=!si;
+}
+function altreAzioni(){const ids=idsDi(effettivo());apriMenu([
+    ['Condividi',()=>condividi(nomeQuando(quando()),ids)],
+    ['Modifica',()=>componi('Modifica outfit',ids,nuovi=>{outfit=comeOutfit(senzaAcc(capiDi(nuovi)));blocchi={};coda=[];disegnaOutfit()})],
+    ['Proposta precedente',precedente],['Non mi piace',()=>{outfit=effettivo();nonMiPiace()}]])}
+function menuCapo(c,cat,x,y){
   const o=effettivo(),ids=idsDi(o);
-  apriMenu([['Scegli tra tutti ('+c.nome+')',()=>scegli({titolo:'Cambia '+cat,categorie:[cat],scelti:[c.id],con:ids,fatto:id=>{
+  bolle(c,x,y,[['Scegli tra tutti','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',()=>scegli({titolo:'Cambia '+cat,categorie:[cat],scelti:[c.id],con:ids,fatto:id=>{
       prova={};outfit={...o,[cat]:capi.find(k=>k.id===id)};if(blocchi[cat])blocchi[cat]=outfit[cat];coda=[];disegnaOutfit()}})],
-    [blocchi[cat]?'Sblocca questo capo':'Tieni fisso questo capo',()=>{outfit=o;prova={};if(blocchi[cat])delete blocchi[cat];else blocchi[cat]=c;coda=[];disegnaOutfit()}],
-    ['Non abbinare due capi…',()=>{outfit=o;prova={};disegnaOutfit();escludiDa(ids)}]]);
+    [blocchi[cat]?'Sblocca':'Tieni fisso','<path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/>',()=>{outfit=o;prova={};if(blocchi[cat])delete blocchi[cat];else blocchi[cat]=c;coda=[];disegnaOutfit()}],
+    ['Non abbinare','<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',()=>{outfit=o;prova={};disegnaOutfit();escludiDa(ids)}]]);
 }
 function disegnaCuore(){
   const b=$('cuore');if(!b||!outfit)return;const salvato=stato.preferiti.some(f=>f.id===chiave(effettivo()));
-  b.innerHTML=icona(CUORE);b.setAttribute('aria-pressed',salvato);b.firstChild.setAttribute('fill',salvato?'#6e2f45':'none');
+  b.innerHTML=icona(CUORE);b.setAttribute('aria-pressed',salvato);b.firstChild.setAttribute('fill',salvato?'#5a1f30':'none');
 }
 function disegnaOutfit(){
   prova={};disegnaLivelli();
@@ -908,12 +958,11 @@ function disegnaOutfit(){
     salvaStato();disegnaCuore()});cuore.id='cuore';cuore.setAttribute('aria-label','Salva outfit');
   const ok=primario(domani?'Metto domani':'Lo metto',()=>{outfit=effettivo();const ids=idsDi(outfit);disegnaOutfit();metto(quando(),ids)});ok.id='lometto';
   const mescolaB=bottone('',prossima);mescolaB.innerHTML=icona('<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>');mescolaB.id='altra';mescolaB.setAttribute('aria-label','Un altro outfit');
-  const altro=bottone('',()=>{const ids=idsDi(effettivo());apriMenu([
-    ['Condividi',()=>condividi(nomeQuando(quando()),ids)],
-    ['Modifica',()=>componi('Modifica outfit',ids,nuovi=>{outfit=comeOutfit(senzaAcc(capiDi(nuovi)));blocchi={};coda=[];disegnaOutfit()})],
-    ['Proposta precedente',precedente],['Non mi piace',()=>{outfit=effettivo();nonMiPiace()}]])});altro.id='altro';altro.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');altro.setAttribute('aria-label','Altre azioni');
-  azioni.append(cuore,ok,mescolaB,altro);
-  $('outfit').replaceChildren(righe,azioni);disegnaCuore();
+  azioni.append(cuore,ok,mescolaB);
+  const conferma=document.createElement('div');conferma.className='conferma';conferma.hidden=true;
+  const tieni=primario('Tieni',()=>{outfit=effettivo();for(const k in blocchi)blocchi[k]=outfit[k];coda=[];disegnaOutfit()});tieni.className='primary tieni';
+  conferma.append(bottone('↺ Prima',()=>{disegnaOutfit()}),tieni);
+  $('outfit').replaceChildren(righe,azioni,conferma);disegnaCuore();
   for(const r of l)centra(r.firstChild,r.partenza);
 }
 function disegnaSalvati(){
@@ -931,7 +980,9 @@ function disegnaSalvati(){
         ['Elimina dai salvati',()=>annullabile('Outfit rimosso',()=>{premia(comeOutfit(capiDi(f.ids)),-2);stato.preferiti=stato.preferiti.filter(x=>x!==f);salvaStato();disegna()})]]})}));
 }
 function mostraVista(v){
-  vista=v;for(const s of ['vArmadio','vOutfit','vValigia','vCalendario','vImpostazioni'])$(s).hidden=s!==v;
+  if(v==='vImpostazioni'&&vista!==v)vistaPrima=vista;
+  if(v!==vista){$('toast')?.remove();$('avviso')?.remove()}
+  vista=v;setTimeout(sincroStoria);for(const s of ['vArmadio','vOutfit','vValigia','vCalendario','vImpostazioni'])$(s).hidden=s!==v;
   for(const b of $('barra').children)b.className=b.dataset.v===(v==='vCalendario'?'vOutfit':v)?'primary':'';
   $('ingranaggio').hidden=v==='vImpostazioni';
   if(v==='vOutfit'){
@@ -955,7 +1006,7 @@ function disegnaColori(){
 }
 $('base').append(...Object.keys(COLORI).map(n=>new Option(n)));
 $('base').onchange=disegnaColori;
-$('ripristina').onclick=()=>{if(!confirm('Ripristinare la tabella colori?'))return;stato.colori={};coda=[];salvaStato();disegnaColori()};
+$('ripristina').onclick=async()=>{if(!await chiedi('Ripristinare la tabella colori?','Ripristina'))return;stato.colori={};coda=[];salvaStato();disegnaColori()};
 for(const n of Object.keys(COLORI)){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='colore';i.value=n;l.append(i,pallino(n),n);$('colori').append(l)}
 $('versione').textContent='v'+VERSIONE;
 // --- Valigia ---
@@ -1024,8 +1075,9 @@ function inCalendario(){
 function scelte(voci,valore,scegli){const d=document.createElement('div');d.className='chips';
   d.append(...voci.map(([k,t])=>{const b=bottone(t,()=>scegli(k));if(k===valore)b.className='primary';return b}));return d}
 function ingresso(testo,tipo,valore,cambia){const l=elemento('label',testo),i=document.createElement('input');i.type=tipo;
-  if(tipo==='checkbox'){i.checked=valore;i.style.width='auto';l.prepend(i);i.onchange=()=>cambia(i.checked)}else{i.value=valore;i.oninput=()=>cambia(i.value);l.append(i)}return l}
-function menu(testo,voci,valore,cambia){const l=elemento('label',testo),m=document.createElement('select');m.append(...voci.map(([k,t])=>new Option(t,k)));m.value=valore;m.onchange=()=>cambia(m.value);l.append(m);return l}
+  if(tipo==='checkbox'){i.checked=valore;l.className='interruttore';l.prepend(i);i.onchange=()=>cambia(i.checked)}else{i.value=valore;i.oninput=()=>cambia(i.value);l.append(i)}return l}
+function menu(testo,voci,valore,cambia){const d=document.createElement('div');d.className='campo';
+  d.append(elemento('span',testo),scelte(voci,String(valore),k=>{cambia(k);disegnaValigia()}));return d}
 function riga(...figli){const d=document.createElement('div');d.className='riga';d.append(...figli);return d}
 const primario=(t,f)=>{const b=bottone(t,f);b.className='primary';return b};
 function disegnaValigia(){
@@ -1034,7 +1086,7 @@ function disegnaValigia(){
   document.querySelector('#vValigia h1').hidden=!!(bozza||inUso());
 }
 function elenco(){
-  const nuovo=primario('Nuovo viaggio',()=>nuovoViaggio());nuovo.id='nuovoViaggio';nuovo.classList.add('fluttua');nuovo.insertAdjacentHTML('afterbegin',icona('<path d="M12 5v14M5 12h14"/>'));
+  const nuovo=primario('Nuovo viaggio',()=>nuovoViaggio());nuovo.id='nuovoViaggio';nuovo.insertAdjacentHTML('afterbegin',icona('<path d="M12 5v14M5 12h14"/>'));
   const nodi=[];
   if(!stato.valigie.length){const p=elemento('p','Nessun viaggio in programma. Creane uno e preparo gli outfit giorno per giorno.');p.className='nota';nodi.push(p)}
   for(const v of [...stato.valigie].sort((a,b)=>(b.inizio||'').localeCompare(a.inizio||''))){
@@ -1080,7 +1132,7 @@ function abituale(){
   const n={};for(const v of stato.valigie)for(const x of v.giorni)if(x.stile!=='Extra')n[x.stile]=(n[x.stile]||0)+1;
   return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||'Casual';
 }
-function crea(){
+async function crea(){
   const w=bozza,pool={};spingi=Math.random()<.2;
   const voci=w.stili.flatMap((l,n)=>l.map(stile=>({n,stile})));
   // le proposte dipendono da stile, stagione e giacca di ogni singolo giorno
@@ -1098,7 +1150,7 @@ function crea(){
   const vuoti=w.stili.flatMap((l,n)=>{const nome=dataLunga(sposta(w.inizio,n),{weekday:'short',day:'numeric',month:'short'});
     const del=giorni.filter(x=>x.n===n);return del.length?del.filter(x=>!x.ids.length).map(x=>{const i=voci.findIndex(y=>y.n===n&&y.stile===x.stile),stag=i<0?'Tutte':chiavi[i].split('|')[1];
       const m=mancano(cat=>capi.filter(c=>c.categoria===cat&&vaBene(c,x.stile,stag,w.obbligati)));return nome+' ('+x.stile+(m.length?': manca '+m.join(', '):'')+')'}):[nome+' (nessuna occasione)']});
-  if(vuoti.length&&!confirm('Resterebbero senza outfit:\n'+vuoti.join('\n')+'\n\nVa bene lasciarli vuoti?'))return;
+  if(vuoti.length&&!await chiedi('Resterebbero senza outfit:\n'+vuoti.join('\n')+'\n\nVa bene lasciarli vuoti?','Va bene'))return;
   const v=prima||{id:'v'+Date.now(),spunte:[],inCalendario:[]};
   v.nelCalendario=nelCal(v);v.confermato=false;giornoViaggio=0;
   const {nome,inizio,stagione,maxTop,maxBottom,giacca,accessorio,luogo}=w;
@@ -1177,7 +1229,7 @@ function apriValigia(){
   disegnaValigia();
 }
 // --- Meteo (Open-Meteo, senza chiave) ---
-const ICONE=[[0,'☀️'],[2,'🌤️'],[3,'☁️'],[48,'🌫️'],[67,'🌧️'],[77,'❄️'],[82,'🌧️'],[86,'❄️'],[99,'⛈️']];
+const ICONE=[[0,'Sereno'],[2,'Poco nuvoloso'],[3,'Nuvoloso'],[48,'Nebbia'],[67,'Pioggia'],[77,'Neve'],[82,'Pioggia'],[86,'Neve'],[99,'Temporale']];
 const kLuogo=l=>l.lat+','+l.lon;
 const previsione=(l,g)=>l&&g>=oggi()&&g<=sposta(oggi(),7)?stato.meteo[kLuogo(l)]?.giorni[g]:null;
 const testoMeteo=(l,g)=>{const p=previsione(l,g);return p?ICONE.find(x=>p.codice<=x[0])[1]+' '+Math.round(p.max)+'° / '+Math.round(p.min)+'°':''};
@@ -1224,8 +1276,8 @@ function disegnaOggi(){
   const piani=(stato.piani[g]||[]).filter(ids=>capiDi(ids).length).length,fatti=(stato.diario[g]||[]).length;
   if(piani)nodi.push(bottone('Pianificato: '+piani+' ›',()=>apriGiorno(g)));
   if(fatti)nodi.push(bottone('✓ Indossati: '+fatti+' ›',()=>apriGiorno(g)));
-  if(viaggioIn(g))nodi.push(bottone(tuttoArmadio?'Tutto l’armadio · torna alla valigia':'In viaggio: solo valigia · cambia',()=>{tuttoArmadio=!tuttoArmadio;disegnaOggi();rigenera()}));
-  if(capi.length>=10&&(!stato.ultimoBackup||Date.now()-stato.ultimoBackup>14*864e5))nodi.push(bottone('Backup da fare · esporta',()=>{esporta();disegnaOggi()}));
+  if(viaggioIn(g))nodi.push(bottone(tuttoArmadio?'Tutto l’armadio':'Solo valigia',()=>{tuttoArmadio=!tuttoArmadio;disegnaOggi();rigenera()}));
+  if(capi.length>=10&&(!stato.ultimoBackup||Date.now()-stato.ultimoBackup>14*864e5))nodi.push(bottone('Fai il backup',()=>{esporta();disegnaOggi()}));
   box.replaceChildren(...nodi);
 }
 // ricerca di una città: campo, pulsante e risultati da toccare
@@ -1259,8 +1311,8 @@ async function annullabile(testo,azione,capoEliminato,fotoEliminata){
     if(fotoEliminata)await tx('readwrite',s=>s.put(fotoEliminata),'dati');
     await salvaStato();await carica();if($('giornoDlg').open)disegnaGiorno()}));
   // dentro il dialogo aperto, altrimenti resterebbe nascosto dietro
-  ($('giornoDlg').open?$('giornoDlg'):document.body).append(t);
-  timerAnnulla=setTimeout(()=>t.remove(),7000);
+  (cima()||document.body).append(t);
+  timerAnnulla=setTimeout(()=>t.remove(),5000);
 }
 // --- Calendario ---
 const firma=ids=>[...ids].sort().join('+');
@@ -1318,18 +1370,26 @@ function voce(g,ids,n,mappa){
 const dataLunga=(g,opzioni={weekday:'short',day:'numeric',month:'short',year:'numeric'})=>{const [a,m,d]=g.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('it-IT',opzioni)};
 // data: giorno da mettere al centro; senza data la posizione resta dov'è
 function disegnaCalendario(data){
-  const box=$('giorni'),prima=box.scrollTop,nodi=[];
-  for(let n=-60;n<=60;n++){
-    const g=sposta(centro,n),sez=document.createElement('div');sez.className='giorno'+(g===oggi()?' oggi':'');sez.dataset.g=g;sez.onclick=()=>apriGiorno(g);
-    sez.append(elemento('b',(g===oggi()?'Oggi · ':'')+dataLunga(g)+' '+testoMeteo(luogoIn(g),g)),...(stato.diario[g]||[]).map(fotoDi));
-    for(const v of stato.piani[g]||[])sez.append(elemento('div','Pianificato'),fotoDi(v));
-    if(stato.foto[g])sez.append(fotoReali(g));
-    if(sez.children.length===1){const p=elemento('div',g<oggi()?'Niente segnato':'Tocca per pianificare');p.className='libero';sez.append(p)}
-    nodi.push(sez)}
-  box.replaceChildren(...nodi);
-  if(data){const e=box.querySelector('[data-g="'+data+'"]');if(e)box.scrollTop=e.offsetTop-Math.max(0,(box.clientHeight-e.offsetHeight)/2)}
-  else box.scrollTop=prima;
+  if(data)centro=data;centro=centro||oggi();
+  const [a,m]=centro.split('-').map(Number),primo=new Date(a,m-1,1),inizio=new Date(a,m-1,1-(primo.getDay()+6)%7).toLocaleDateString('sv');
+  const nome=primo.toLocaleDateString('it-IT',{month:'long',year:'numeric'});$('meseNome').firstElementChild.textContent=nome[0].toUpperCase()+nome.slice(1);
+  const vociDi=g=>[...(stato.diario[g]||[]).map(ids=>['Indossato',ids]),...(stato.piani[g]||[]).map(ids=>['Pianificato',ids])];
+  const settimane=Math.ceil(((primo.getDay()+6)%7+new Date(a,m,0).getDate())/7);
+  $('mese').replaceChildren(...Array.from({length:settimane*7},(_,n)=>{const g=sposta(inizio,n),b=bottone('',()=>{if(g===centro)apriGiorno(g);else disegnaCalendario(g)});
+    b.className=[g===oggi()&&'oggi',g===centro&&'scelto',g.slice(0,7)!==centro.slice(0,7)&&'fuori'].filter(Boolean).join(' ');b.dataset.g=g;
+    b.setAttribute('aria-label',dataLunga(g));b.append(elemento('span',String(+g.slice(8))));
+    const l=capiDi(vociDi(g)[0]?.[1]||[]),c=['Abito','Maglia','Top','Giacca','Bottom'].map(k=>l.find(x=>x.categoria===k)).find(Boolean)||l[0];
+    if(c)b.append(miniatura(c));if(vociDi(g).length>1||(stato.foto[g]&&!c))b.append(document.createElement('i'));return b}));
+  const g=centro,voci=vociDi(g),nodi=[elemento('h3',(g===oggi()?'Oggi · ':'')+dataLunga(g,{weekday:'long',day:'numeric',month:'long'})+'  '+testoMeteo(luogoIn(g),g))];
+  voci.forEach(([tipo,ids],i)=>{const v=document.createElement('div');v.className='uno tocca';v.onclick=()=>apriGiorno(g);
+    v.append(elemento('small',voci.length>1?'Outfit '+(i+1)+' · '+tipo.toLowerCase():tipo),fotoDi(ids));nodi.push(v)});
+  if(stato.foto[g]){const f=fotoReali(g);f.onclick=()=>apriGiorno(g);nodi.push(f)}
+  if(!voci.length){const p=elemento('p',g<oggi()?'Niente segnato in questo giorno.':'Nessun outfit pianificato.');p.className='nota';nodi.push(p)}
+  nodi.push(bottone(voci.length?'Apri il giorno':g>oggi()?'Pianifica':'Aggiungi outfit',()=>apriGiorno(g)));
+  $('dettaglio').replaceChildren(...nodi);
 }
+function mese(v){const [a,m,d]=centro.split('-').map(Number),ultimo=new Date(a,m-1+v+1,0).getDate();
+  disegnaCalendario(new Date(a,m-1+v,Math.min(d,ultimo)).toLocaleDateString('sv'));entraDa($('mese'),v)}
 let giornoAperto='';
 function apriGiorno(g){giornoAperto=g;disegnaGiorno();$('giornoDlg').showModal();$('giornoDlg').scrollTop=0}
 // le foto stanno in record separati, così non appesantiscono ogni salvataggio
@@ -1383,7 +1443,8 @@ function disegnaSel(){
   const tutti=capi.filter(c=>sel.categorie.includes(c.categoria));
   const cats=sel.categorie.filter(k=>tutti.some(c=>c.categoria===k));
   const chip=(t,attivo,f)=>{const b=bottone(t,()=>{f();disegnaSel()});if(attivo)b.className='primary';return b};
-  $('filtriScegli').replaceChildren(...cats.length>1?[chip('Tutti',!sel.cat,()=>sel.cat=''),...cats.map(k=>chip(k,sel.cat===k,()=>sel.cat=k))]:[],chip('♥',sel.pref,()=>sel.pref=!sel.pref));
+  $('filtriScegli').replaceChildren(...cats.length>1?[chip('Tutti',!sel.cat,()=>sel.cat=''),...cats.map(k=>chip(k,sel.cat===k,()=>sel.cat=k))]:[]);
+  $('cuoreCerca').classList.toggle('acceso',sel.pref);$('cuoreCerca').onclick=()=>{sel.pref=!sel.pref;disegnaSel()};
   const q=$('cerca').value.trim().toLowerCase();
   const lista=tutti.filter(c=>(!sel.cat||c.categoria===sel.cat)&&(!sel.pref||c.preferito)&&corrisponde(c,q))
     .sort((a,b)=>!!escluso(a)-!!escluso(b)||sel.inValigia.has(b.id)-sel.inValigia.has(a.id)||!!b.preferito-!!a.preferito||a.nome.localeCompare(b.nome));
@@ -1426,13 +1487,15 @@ function disegnaScelta(){
     nodi.push(elemento('b','Dagli outfit salvati'),d)}
   $('scelta').replaceChildren(...nodi);
 }
-$('salvaComponi').onclick=()=>{const ids=Object.values(selezione);
+$('salvaComponi').onclick=async()=>{const ids=Object.values(selezione);
   if(!ids.length&&!ammessoVuoto){alert('Scegli almeno un capo');return}
-  if(!ids.length&&!confirm('Va bene lasciare questo giorno senza questo outfit?'))return;
+  if(!ids.length&&!await chiedi('Va bene lasciare questo giorno senza questo outfit?','Va bene'))return;
   $('componi').close();alSalvataggio(ids)};
 $('annullaComponi').onclick=()=>$('componi').close();
+$('vaiData').onclick=e=>{try{e.target.showPicker()}catch{}};
 $('vaiData').onchange=e=>{if(e.target.value){centro=e.target.value;disegnaCalendario(centro)}};
-$('vaiOggi').onclick=()=>{centro=oggi();$('vaiData').value='';disegnaCalendario(centro)};
+$('vaiOggi').onclick=()=>{$('vaiData').value='';disegnaCalendario(oggi())};
+$('mesePrima').onclick=()=>mese(-1);$('meseDopo').onclick=()=>mese(1);
 for(const b of $('barra').children)b.onclick=()=>mostraVista(b.dataset.v);
 for(const s of STILI){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=s;l.append(i,s);$('stili').append(l)}
 $('fStile').append(...['Qualsiasi',...STILI].map(s=>new Option(s)));
@@ -1441,7 +1504,120 @@ for(const id of ['fStile','fStagione'])$(id).onchange=()=>{blocchi={};disegnaOgg
 for(const b of $('quandoBox').querySelectorAll('[data-d]'))b.onclick=()=>{domani=!!b.dataset.d;blocchi={};base='auto';tuttoArmadio=false;disegnaOggi();rigenera()};
 $('apriCalendario').onclick=()=>{centro=oggi();mostraVista('vCalendario');disegnaCalendario(centro)};
 $('ingranaggio').onclick=()=>mostraVista('vImpostazioni');
+$('indietroImp').onclick=()=>mostraVista(vistaPrima);
 for(const b of $('calSegmenti').querySelectorAll('[data-d]'))b.onclick=()=>{const d=!!b.dataset.d;mostraVista('vOutfit');$('quandoBox').querySelector('[data-d="'+(d?'1':'')+'"]').click()};
+
+// ---- avvisi e domande disegnati nell'app (al posto di quelli di sistema)
+const pila=[];
+const cima=()=>pila.filter(d=>d.open).at(-1);
+{const apriModale=HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal=function(){const i=pila.indexOf(this);if(i>=0)pila.splice(i,1);pila.push(this);apriModale.call(this);sincroStoria();if(this.id==='scheda')setTimeout(sincroScelte)}}
+let timerAvviso;
+function avvisa(testo){
+  clearTimeout(timerAvviso);$('avviso')?.remove();
+  const t=elemento('div',String(testo));t.id='avviso';t.setAttribute('role','status');t.onclick=()=>t.remove();
+  (cima()||document.body).append(t);timerAvviso=setTimeout(()=>t.remove(),Math.min(9000,2600+String(testo).length*40));
+}
+window.alert=avvisa;
+function chiedi(testo,si='Sì',no='Annulla'){
+  return new Promise(ok=>{const d=document.createElement('dialog');d.id='chiedi';let esito=false;
+    d.append(elemento('p',testo),riga(primario(si,()=>{esito=true;d.close()}),bottone(no,()=>d.close())));
+    d.onclose=()=>{d.remove();ok(esito)};document.body.append(d);d.showModal()});
+}
+// ---- tendine sostituite da tasti
+const scelteDa=[];
+function comeTasti(id){
+  const s=$(id),l=s.closest('label'),box=document.createElement('div'),chips=document.createElement('div');
+  box.className='campo';chips.className='chips';box.append(elemento('span',l.firstChild.textContent.trim()),chips,s);s.hidden=true;l.replaceWith(box);
+  const disegnaTasti=()=>chips.replaceChildren(...[...s.options].map(o=>{const b=bottone(o.textContent.replace(' (si mette sopra)','').replace(' (vestito intero)',''),()=>{s.value=o.value;disegnaTasti();s.dispatchEvent(new Event('change'))});
+    b.type='button';if(o.value===s.value)b.className='primary';b.setAttribute('aria-pressed',o.value===s.value);return b}));
+  disegnaTasti();scelteDa.push(disegnaTasti);
+}
+const sincroScelte=()=>scelteDa.forEach(f=>f());
+// ---- "indietro" del telefono: torna alla schermata prima, o chiude quello che è aperto
+let guardie=0,ignora=false,vistaPrima='vOutfit';
+function profondita(){
+  let n=pila.filter(d=>d.open).length+($('bolla').hidden?0:1)+($('pannello').hidden||vista!=='vOutfit'?0:1);
+  if(vista!=='vOutfit')n++;else if(domani)n++;
+  if(vista==='vImpostazioni'&&vistaPrima!=='vOutfit')n++;
+  if(vista==='vValigia'&&(bozza||inUso()))n++;
+  return n;
+}
+function sincroStoria(){
+  if(ignora)return;const n=profondita();
+  if(n>guardie){while(guardie<n)history.pushState({g:++guardie},'')}
+  else if(n<guardie){ignora=true;const d=n-guardie;guardie=n;history.go(d)}
+}
+function indietro(){
+  if(!$('bolla').hidden)return chiudiBolla();
+  const d=cima();if(d)return d.close();
+  if(vista==='vOutfit'&&!$('pannello').hidden)return void($('pannello').hidden=true);
+  if(vista==='vValigia'&&bozza){bozza=null;return disegnaValigia()}
+  if(vista==='vValigia'&&inUso()){stato.aperta=null;salvaStato();return disegnaValigia()}
+  if(vista==='vImpostazioni')return mostraVista(vistaPrima);
+  if(vista==='vCalendario'||vista!=='vOutfit')return mostraVista('vOutfit');
+  if(domani)$('quandoBox').querySelector('[data-d=""]').click();
+}
+addEventListener('popstate',()=>{if(ignora){ignora=false;sincroStoria();return}guardie=Math.max(0,guardie-1);indietro();setTimeout(sincroStoria)});
+addEventListener('click',()=>setTimeout(sincroStoria));
+document.addEventListener('close',()=>setTimeout(sincroStoria),true);
+// ---- scorrere di lato tra Oggi, Domani e Calendario, con la schermata che segue il dito
+const scheda_=()=>vista==='vCalendario'?2:vista==='vOutfit'?(domani?1:0):-1;
+function vaiScheda(i){
+  if(i===2)$('apriCalendario').click();
+  else{if(vista!=='vOutfit')mostraVista('vOutfit');$('quandoBox').querySelector('[data-d="'+(i?'1':'')+'"]').click()}
+}
+function scorrimento(el,{puo,fine}){
+  let x=0,y=0,dx=0,asse=null;
+  el.addEventListener('touchstart',e=>{asse=puo(e)&&e.touches.length===1?'':null;x=e.touches[0].clientX;y=e.touches[0].clientY;dx=0},{passive:true});
+  el.addEventListener('touchmove',e=>{if(asse===null)return;dx=e.touches[0].clientX-x;const dy=e.touches[0].clientY-y;
+    if(!asse){if(Math.hypot(dx,dy)<10)return;asse=Math.abs(dx)>1.4*Math.abs(dy)?'x':null;if(!asse)return}
+    e.preventDefault();el.style.transform='translateX('+dx*.6+'px)'},{passive:false});
+  const chiudi=()=>{if(asse!=='x'){asse=null;return}asse=null;const da=el.style.transform;el.style.transform='';
+    if(Math.abs(dx)>70&&fine(dx<0?1:-1))return;el.animate([{transform:da},{transform:'none'}],{duration:180,easing:'ease-out'})};
+  el.addEventListener('touchend',chiudi);el.addEventListener('touchcancel',chiudi);
+}
+const entraDa=(el,verso)=>el.animate([{transform:'translateX('+verso*60+'px)',opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
+for(const id of ['vOutfit','vCalendario'])scorrimento($(id),{puo:e=>!e.target.closest('.scorri,#mese,#pannello,input,.foto'),fine:v=>{
+  const n=scheda_()+v;if(n<0||n>2)return false;vaiScheda(n);entraDa($(n===2?'vCalendario':'vOutfit'),v);return true}});
+scorrimento($('mese'),{puo:()=>true,fine:v=>{mese(v);return true}});
+// ---- trascinare in giù per chiudere le schermate
+for(const id of ['capoDlg','giornoDlg','scegli','acc','menu','componi','fotoDlg']){
+  const d=$(id);let y=0,x=0,dy=0,att=false,preso=false;
+  d.addEventListener('touchstart',e=>{const s=e.target.closest('#grigliaScegli,#accScorri,.capo-corpo')||d;att=s.scrollTop<=0&&d.scrollTop<=0&&e.touches.length===1;preso=false;dy=0;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+  d.addEventListener('touchmove',e=>{if(!att)return;dy=e.touches[0].clientY-y;
+    if(!preso){const dx=e.touches[0].clientX-x;if(Math.hypot(dx,dy)<10)return;if(dy<0||Math.abs(dx)>dy){att=false;return}preso=true}
+    e.preventDefault();d.style.transform='translateY('+Math.max(0,dy)+'px)'},{passive:false});
+  const fine=()=>{if(!preso)return;att=preso=false;const da=d.style.transform;d.style.transform='';
+    if(dy>120){d.animate([{transform:da},{transform:'translateY(100%)'}],{duration:160}).onfinish=()=>d.close()}
+    else d.animate([{transform:da},{transform:'none'}],{duration:180,easing:'ease-out'})};
+  d.addEventListener('touchend',fine);d.addEventListener('touchcancel',fine);
+}
+if(navigator.standalone){let x=null,y=0;
+  addEventListener('touchstart',e=>{const t=e.touches[0];x=t.clientX<24?t.clientX:null;y=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(x===null)return;const t=e.changedTouches[0];if(t.clientX-x>70&&Math.abs(t.clientY-y)<60)indietro();x=null});
+}
+// ---- la foto toccata si ingrandisce fino alla scheda, e poi torna al suo posto
+let origineCapo=null;
+function volo(src,da,a,poi){
+  const i=new Image();i.src=src;i.className='volo';
+  const q=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  Object.assign(i.style,q(da));(cima()||document.body).append(i);
+  i.animate([q(da),q(a)],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).onfinish=()=>{i.remove();poi&&poi()};
+}
+function ingrandisci(img){
+  origineCapo=img;const dest=$('capoDlg').querySelector('.capo-foto img');if(!img||!dest)return;
+  const da=img.getBoundingClientRect();dest.style.visibility='hidden';
+  // misura la destinazione senza l'animazione di apertura
+  $('capoDlg').style.animation='none';
+  requestAnimationFrame(()=>volo(dest.src,da,dest.getBoundingClientRect(),()=>dest.style.visibility=''));
+}
+$('capoDlg').addEventListener('close',()=>{const o=origineCapo,dest=$('capoDlg').querySelector('.capo-foto img');origineCapo=null;
+  if(!o||!o.isConnected||!dest)return;const a=o.getBoundingClientRect();if(a.width)volo(o.src,dest.getBoundingClientRect(),a)});
+// ---- chiusure utili
+document.addEventListener('pointerdown',e=>{if(!$('pannello').hidden&&!e.target.closest('#pannello,#apriFiltri'))$('pannello').hidden=true});
+comeTasti('fStile');comeTasti('fStagione');comeTasti('categoria');comeTasti('stagione');
+$('form').addEventListener('reset',()=>setTimeout(sincroScelte));
 
 apri().then(d=>{db=d;return carica()}).catch(()=>alert("Impossibile aprire l'archivio (navigazione privata?)"));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
