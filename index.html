@@ -17,9 +17,10 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{overscroll-behavior:contain}
-body{margin:0;font:16px/1.4 -apple-system,Roboto,sans-serif;color:var(--testo);background:var(--fondo);padding:env(safe-area-inset-top) 16px 100px;overflow-x:hidden;-webkit-user-select:none;user-select:none}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 55% at 0 0,var(--cipria),transparent 70%),radial-gradient(90% 60% at 100% 100%,var(--cipria),transparent 70%)}
+body{margin:0;font:16px/1.4 -apple-system,Roboto,sans-serif;color:var(--testo);background:var(--fondo);padding:env(safe-area-inset-top) 16px 84px;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--fondo),transparent 12%,transparent 88%,var(--fondo)),radial-gradient(90% 55% at 0 18%,var(--cipria),transparent 70%),radial-gradient(90% 55% at 100% 82%,var(--cipria),transparent 70%)}
 input,textarea{-webkit-user-select:auto;user-select:auto}
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;margin:12px 0 8px}
 h1{font-size:28px}h2,h3{font-size:20px}
 p{margin:8px 0}
@@ -60,8 +61,8 @@ fieldset label:has(input:checked){background:var(--bordeaux);border-color:var(--
 .campo>span{display:block;font-size:14px;color:var(--muto);margin-top:12px}
 
 /* barra in basso e schede: un solo modo di dire "selezionato" */
-#barra{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:4px;border-radius:999px;z-index:2}
-#barra button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:0;border:0;background:transparent;box-shadow:none;font-size:12px;color:var(--muto)}
+#barra{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:4px;border-radius:999px;z-index:2}
+#barra button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;padding:0;border:0;background:transparent;box-shadow:none;font-size:12px;color:var(--muto)}
 #barra button.primary{background:transparent;color:var(--bordeaux);font-weight:700}
 #barra::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 16px)/3);border-radius:999px;background:var(--cipria);translate:calc(var(--i,0)*(100% + 4px)) 0;opacity:var(--o,1);transition:translate .28s cubic-bezier(.3,1.25,.5,1),opacity .2s}
 #meteoIco{display:block;width:24px;height:24px}
@@ -71,7 +72,7 @@ fieldset label:has(input:checked){background:var(--bordeaux);border-color:var(--
 .segmenti button.primary{background:var(--bordeaux);color:#fff}
 .linguette{display:flex;gap:6px;margin:8px 0}
 .linguette button{min-height:44px;font-size:14px}
-#versione{position:fixed;right:18px;bottom:env(safe-area-inset-bottom);font-size:10px;opacity:.35;pointer-events:none;z-index:2}
+#versione{position:fixed;right:18px;bottom:env(safe-area-inset-bottom);font-size:9px;line-height:10px;opacity:.35;pointer-events:none;z-index:2}
 #ingranaggio{position:absolute;top:calc(10px + env(safe-area-inset-top));right:16px;z-index:2}
 section:not([hidden]){animation:entra .2s ease-out}
 @keyframes entra{from{opacity:0}}
@@ -86,16 +87,22 @@ section:not([hidden]){animation:entra .2s ease-out}
 .giorni button::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:3px;border-radius:2px;background:var(--bordeaux);transform:scaleX(0);transition:transform .2s}
 .giorni button.primary::after{transform:scaleX(.35);transform-origin:left}
 .giorni small{font:600 12px/1 -apple-system,Roboto,sans-serif;color:var(--rosa);vertical-align:super;margin-left:3px}
-.intesta{height:68px;flex:none;position:relative}
+.intesta{height:102px;flex:none;position:relative}
 #apriCalendario{position:absolute;right:52px;top:6px}
 #ingranaggio{top:calc(6px + env(safe-area-inset-top))}
-#meteoRiga{margin-top:2px;height:22px;line-height:22px;font-size:14px;color:var(--muto);white-space:nowrap;overflow:hidden}
-#meteoRiga b{font-weight:600;color:var(--testo);margin-right:8px}
-#meteoRiga button{min-height:22px;height:22px;padding:0;border:0;background:none;box-shadow:none;font-size:14px;color:var(--bordeaux);text-decoration:underline}
+#meteoRiga{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;margin-top:6px;white-space:nowrap}
+.quando{display:flex;flex-direction:column;min-width:0}
+#titoloOggi{font:600 21px/26px var(--serif);color:var(--testo)}
+#meteoLuogo{font-size:14px;line-height:20px;color:var(--muto);overflow:hidden;text-overflow:ellipsis}
+#meteoLuogo button{min-height:20px;height:20px;padding:0;border:0;background:none;box-shadow:none;font-size:14px;color:var(--bordeaux);text-decoration:underline}
+#meteoTempo{display:flex;align-items:center;gap:8px;color:var(--bordeaux)}
+#meteoTempo svg{width:36px;height:36px;stroke-width:1.5}
+#meteoTempo b{font:600 26px/1 var(--serif);color:var(--testo)}
+#meteoTempo small{font-size:14px;color:var(--muto)}
 #oggiBox{display:flex;gap:16px;flex:none;overflow-x:auto;scrollbar-width:none;margin-top:-6px}
 #oggiBox:empty{display:none}
 #oggiBox button{flex:none;min-height:28px;height:28px;padding:0;border:0;background:none;box-shadow:none;font-size:13px;font-weight:600;color:var(--rosa)}
-#vOutfit:not([hidden]),#vCalendario:not([hidden]){display:flex;flex-direction:column;gap:8px;height:calc(100vh - 100px);height:calc(100dvh - 100px - env(safe-area-inset-top));position:relative}
+#vOutfit:not([hidden]),#vCalendario:not([hidden]){display:flex;flex-direction:column;gap:8px;height:calc(100vh - 84px);height:calc(100dvh - 84px - env(safe-area-inset-top));position:relative}
 /* strati: tessere con il capo disegnato; strumenti: solo icone */
 #livelli{display:flex;gap:8px;flex:none;height:54px;align-items:center}
 #livelli .strato{position:relative;width:60px;height:54px;min-height:54px;padding:4px 0 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;background:none;border:1.5px dashed rgba(90,31,48,.3);box-shadow:none;color:var(--muto)}
@@ -129,7 +136,7 @@ section:not([hidden]){animation:entra .2s ease-out}
 .testata{display:flex;align-items:center;justify-content:space-between;padding-right:52px;height:60px}
 .gruppo{display:flex;gap:4px}
 .gruppo .tondo{width:44px;height:44px;min-height:44px}
-.piu{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:60px;height:60px;min-height:60px;z-index:2;box-shadow:0 10px 24px rgba(90,31,48,.35);animation:spunta .24s cubic-bezier(.3,1.5,.5,1)}
+.piu{position:fixed;right:18px;bottom:calc(80px + env(safe-area-inset-bottom));width:60px;height:60px;min-height:60px;z-index:2;box-shadow:0 10px 24px rgba(90,31,48,.35);animation:spunta .24s cubic-bezier(.3,1.5,.5,1)}
 .piu svg{width:28px;height:28px}
 #vArmadio{padding-bottom:70px}
 #cercaArmadio{margin:0 0 8px}
@@ -265,7 +272,7 @@ dialog::backdrop{background:rgba(43,23,29,.38)}
 .scelte{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .spunta{display:flex;gap:12px;align-items:center;margin:0 0 6px;padding:8px 16px;border-radius:var(--r2);background:var(--vetro);border:1px solid var(--bordo);font-size:16px;color:var(--testo)}
 .spunta img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:var(--r1)}
-.piede{position:sticky;bottom:92px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(90,31,48,.92);color:#fff}
+.piede{position:sticky;bottom:80px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(90,31,48,.92);color:#fff}
 .piede button{color:var(--bordeaux);background:#fff}
 details{margin:12px 0}
 summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
@@ -286,7 +293,7 @@ details.blocco{padding:4px 16px}
 .scelte button{flex:none;display:flex;gap:4px;height:auto;padding:6px;border-radius:var(--r1);background:#fff}
 .scelte button img{width:52px;height:52px;object-fit:contain}
 
-#vArmadio,#vValigia{min-height:calc(100vh - 100px);min-height:calc(100dvh - 100px - env(safe-area-inset-top))}
+#vArmadio,#vValigia{min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px - env(safe-area-inset-top))}
 
 /* avvisi */
 #toast,#avviso{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:6;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);width:max-content;padding:4px 6px 4px 18px;min-height:44px;border-radius:999px;background:rgba(43,23,29,.93);color:#fff;font-size:14px;animation:scende .2s ease-out}
@@ -299,7 +306,7 @@ details.blocco{padding:4px 16px}
 #bolla:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;animation:velo .2s ease-out}
 @keyframes velo{from{background:rgba(43,23,29,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 #bolla .anteprima{width:min(248px,70vw);flex:none;background:#fff;border-radius:28px;padding:16px;text-align:center;box-shadow:0 24px 60px rgba(43,23,29,.35)}
-#bolla .anteprima img{width:100%;height:min(230px,32vh);object-fit:contain;display:block}
+#bolla .anteprima img{pointer-events:none;width:100%;height:min(230px,32vh);object-fit:contain;display:block}
 #bolla .anteprima b{display:block;margin-top:8px;font:500 18px var(--serif)}
 #bolla .voci{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:min(360px,94vw);flex:none}
 #bolla .voce{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px;line-height:1.25;color:#fff;animation:sale .28s cubic-bezier(.3,1.3,.5,1) backwards}
@@ -329,7 +336,7 @@ details.blocco{padding:4px 16px}
 <div id="salvati" hidden></div>
 </section>
 <section id="vOutfit">
-<header class="intesta"><div class="giorni" id="quandoBox"><button data-d="">Oggi</button><button data-d="1">Domani</button></div><button id="apriCalendario" class="tondo nudo" aria-label="Calendario"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></button><div id="meteoRiga"><b id="titoloOggi"></b><span id="meteoTesto"></span></div></header>
+<header class="intesta"><div class="giorni" id="quandoBox"><button data-d="">Oggi</button><button data-d="1">Domani</button></div><button id="apriCalendario" class="tondo nudo" aria-label="Calendario"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></button><div id="meteoRiga"><div class="quando"><b id="titoloOggi"></b><span id="meteoLuogo"></span></div><div id="meteoTempo"></div></div></header>
 <div id="oggiBox"></div>
 <div id="livelli"></div>
 <div id="pannello" class="vetro" hidden>
@@ -438,7 +445,7 @@ details.blocco{padding:4px 16px}
 <script>
 const CATEGORIE=['Top','Bottom','Abito','Maglia','Giacca','Scarpe','Accessori','Altro'];
 const STILI=['Casual','Smart casual','Ufficio','Elegante','Sport'];
-const VERSIONE='0.26';
+const VERSIONE='0.27';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1400,8 +1407,10 @@ function disegnaOggi(){
   meteoCalendario();
   for(const b of $('quandoBox').querySelectorAll('[data-d]'))b.className=!!b.dataset.d===domani?'primary':'';
   const data=dataLunga(g,{weekday:'long',day:'numeric'});iconaOggi();$('titoloOggi').textContent=data[0].toUpperCase()+data.slice(1);
-  if(l)$('meteoTesto').textContent=l.nome+' · '+testoMeteo(l,g);
-  else $('meteoTesto').replaceChildren(bottone('Imposta la città per il meteo',()=>mostraVista('vImpostazioni')));
+  const p=previsione(l,g),m=l&&stato.meteo[kLuogo(l)],ora=g===oggi()&&m?.adesso&&Date.now()-m.quando<3*36e5?m.adesso:null;
+  if(l)$('meteoLuogo').textContent=l.nome+(p?' · '+ICONE.find(x=>(ora||p).codice<=x[0])[1]:'');
+  else $('meteoLuogo').replaceChildren(bottone('Imposta la città per il meteo',()=>mostraVista('vImpostazioni')));
+  $('meteoTempo').innerHTML=p?icona(CIELI[cielo((ora||p).codice,ora?.notte)])+'<b>'+Math.round(p.max)+'°</b><small>'+Math.round(p.min)+'°</small>':'';
   const piani=(stato.piani[g]||[]).filter(ids=>capiDi(ids).length).length,fatti=(stato.diario[g]||[]).length;
   if(piani)nodi.push(bottone('Pianificato: '+piani+' ›',()=>apriGiorno(g)));
   if(fatti)nodi.push(bottone('Indossati: '+fatti+' ›',()=>apriGiorno(g)));
@@ -1747,6 +1756,8 @@ function ingrandisci(img){
 $('capoDlg').addEventListener('close',()=>{const o=origineCapo,dest=$('capoDlg').querySelector('.capo-foto img');origineCapo=null;
   if(!o||!o.isConnected||!dest)return;const a=o.getBoundingClientRect();if(a.width)volo(o.src,dest.getBoundingClientRect(),a)});
 // ---- chiusure utili
+// niente menu del browser (copia, scarica immagine) quando si tiene premuto
+addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()},true);
 document.addEventListener('pointerdown',e=>{if(!$('pannello').hidden&&!e.target.closest('#pannello,#apriFiltri'))$('pannello').hidden=true});
 comeTasti('fStile');comeTasti('fStagione');comeTasti('categoria');comeTasti('stagione');
 $('form').addEventListener('reset',()=>setTimeout(sincroScelte));
