@@ -189,7 +189,7 @@ dialog{width:min(94vw,440px);padding:16px;border:1px solid var(--bordo);border-r
 dialog[open]{animation:sale .24s cubic-bezier(.2,.8,.2,1)}
 @keyframes sale{from{opacity:0;translate:0 24px}}
 dialog::backdrop{background:rgba(43,23,29,.38)}
-#capoDlg,#scheda,#scegli,#acc,#giornoDlg,#componi{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#condividiDlg,#capoDlg,#scheda,#scegli,#acc,#giornoDlg,#componi{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 .testa{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
 .testa h3{margin:0}
 #scegli[open],#acc[open],#capoDlg[open]{display:flex;flex-direction:column}
@@ -463,6 +463,11 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 .cartaCuore input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .cartaCuore svg{color:var(--bordeaux);flex:none}
 .cartaCuore:has(input:checked) svg{fill:var(--bordeaux)}
+/* ---- 0.33: anteprima prima di condividere ---- */
+#condividiDlg[open]{display:flex;flex-direction:column;gap:10px}
+#condividiDlg>*{flex-shrink:0}
+#fotoCondividi{display:block;width:100%;max-height:calc(100dvh - 170px);min-height:200px;object-fit:contain;flex:1 1 0;filter:drop-shadow(0 8px 18px rgba(90,31,48,.18))}
+#mandaFoto{width:100%}
 </style>
 </head>
 <body>
@@ -563,6 +568,11 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
   <div class="pieFisso"><button class="primary azione" id="salvaComponi">Salva</button></div>
 </dialog>
 
+<dialog id="condividiDlg">
+  <div class="testaPagina"><button type="button" class="tondo nudo" id="chiudiCondividi" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Condividi</h3></div>
+  <img id="fotoCondividi" alt="Anteprima dell'immagine da mandare">
+  <button type="button" class="primary azione" id="mandaFoto">Condividi</button>
+</dialog>
 <dialog id="scheda"><form id="form">
   <div class="testaPagina"><button type="button" class="tondo nudo" id="chiudi" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="titoloScheda"></h3></div>
   <div id="passiFoto"><p class="nota">Copia il prompt, apri Gemini e allega lo scatto: la foto diventa da catalogo.</p>
@@ -602,7 +612,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 3 4-3 5 4-2 4-2-1v9H7v-9l-2 1-2-4zM12 7v13"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.32';
+const VERSIONE='0.34';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1085,19 +1095,6 @@ function apriMenu(voci){
   d.style.left=Math.max(12,Math.min(innerWidth-w-12,sinistra?da.left:da.right-w))+'px';
   d.style.top=Math.max(12,sotto?da.bottom+6:da.top-h-6)+'px';
   d.style.transformOrigin=(sinistra?'left ':'right ')+(sotto?'top':'bottom');
-}
-// immagine dell'outfit da mandare a qualcuno; dove non si può condividere, la scarica
-async function condividi(titolo,ids){
-  const l=capiDi(ids);if(!l.length)return;
-  const foto=await Promise.all(l.map(c=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=c.immagine||'icon.png'})));
-  const W=900,H=420,cv=document.createElement('canvas');cv.width=W;cv.height=130+l.length*H;
-  const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,cv.height);
-  x.fillStyle='#2b2622';x.textAlign='center';x.font='600 44px Georgia,serif';x.fillText(titolo,W/2,80);
-  foto.forEach((i,n)=>{if(!i)return;const k=Math.min((W-80)/i.width,(H-20)/i.height),w=i.width*k,h=i.height*k;x.drawImage(i,(W-w)/2,120+n*H+(H-h)/2,w,h)});
-  const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9)),file=new File([blob],'outfit.jpg',{type:'image/jpeg'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],title:titolo});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='outfit.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
 const nomeQuando=g=>g===oggi()?'Oggi':g===sposta(oggi(),1)?'Domani':dataLunga(g,{weekday:'long',day:'numeric',month:'long'});
 // “Lo metto”: prima gli accessori (a mano), poi oggi va nel diario e i giorni dopo si pianificano
@@ -1928,6 +1925,7 @@ function sincroStoria(){
   else if(n<guardie){ignora=true;const d=n-guardie;guardie=n;history.go(d)}
 }
 function indietro(){
+  subito();
   if(!$('bolla').hidden)return chiudiBolla();
   const d=cima();if(d)return d.close();
   if(vista==='vOutfit'&&!$('pannello').hidden)return void($('pannello').hidden=true);
@@ -1943,9 +1941,11 @@ addEventListener('popstate',()=>{if(ignora){ignora=false;sincroStoria();return}g
 addEventListener('click',()=>setTimeout(sincroStoria));
 document.addEventListener('close',()=>setTimeout(sincroStoria),true);
 // ---- scorrere di lato tra le sezioni in basso, con la schermata che segue il dito
+// sui due bordi c'è il gesto "indietro" del telefono: lì le schermate non si trascinano
+const sulBordo=x=>x<32||x>innerWidth-32;
 function scorrimento(el,{puo,fine}){
   let x=0,y=0,dx=0,asse=null;
-  el.addEventListener('touchstart',e=>{asse=puo(e)&&e.touches.length===1?'':null;x=e.touches[0].clientX;y=e.touches[0].clientY;dx=0},{passive:true});
+  el.addEventListener('touchstart',e=>{asse=puo(e)&&e.touches.length===1&&!sulBordo(e.touches[0].clientX)?'':null;x=e.touches[0].clientX;y=e.touches[0].clientY;dx=0},{passive:true});
   el.addEventListener('touchmove',e=>{if(asse===null)return;dx=e.touches[0].clientX-x;const dy=e.touches[0].clientY-y;
     if(!asse){if(Math.hypot(dx,dy)<10)return;asse=Math.abs(dx)>1.4*Math.abs(dy)?'x':null;if(!asse)return}
     e.preventDefault();el.style.transform='translateX('+dx*.6+'px)'},{passive:false});
@@ -1993,7 +1993,7 @@ function sfoglia(el){
   let x=0,y=0,t0=0,asse=null,p=null,dx=0;
   el.addEventListener('touchstart',e=>{subito();p=null;dx=0;const t=e.touches[0];x=t.clientX;y=t.clientY;t0=e.timeStamp;
     const riga=e.target.closest('.ripiano,#filtri');
-    asse=e.touches.length===1&&!(vista==='vValigia'&&(bozza||inUso()))&&!(navigator.standalone&&x<24)&&!(riga&&riga.scrollWidth>riga.clientWidth+2)&&
+    asse=e.touches.length===1&&!(vista==='vValigia'&&(bozza||inUso()))&&!sulBordo(x)&&!(riga&&riga.scrollWidth>riga.clientWidth+2)&&
       !e.target.closest('.scorri,.striscia,#mese,#pannello,input,.foto,.scelte')?'':null},{passive:true});
   el.addEventListener('touchmove',e=>{if(asse===null)return;dx=e.touches[0].clientX-x;const dy=e.touches[0].clientY-y;
     if(!asse){if(Math.hypot(dx,dy)<10)return;asse=Math.abs(dx)>1.4*Math.abs(dy)?'x':null;if(!asse)return}
@@ -2002,6 +2002,8 @@ function sfoglia(el){
     if(v&&dx){if(!p)p=affianca(v);p.dx=dx;segui(p,dx);el.style.transform=p.da.style.transform}
     else{const d=Math.abs(dx);el.style.transform='translateX('+Math.sign(dx)*105*d/(d+220)+'px)'}},{passive:false});
   const fine=e=>{if(asse!=='x'){asse=null;return}asse=null;
+    // gesto interrotto dal telefono: si rimette tutto a posto senza animazioni
+    if(e.type==='touchcancel'){el.style.transform='';if(p){concludi(p,false);p=null}return}
     if(p){const veloce=Math.abs(dx)>30&&Math.abs(dx)/Math.max(1,e.timeStamp-t0)>.4;
       accompagna(p,e.type==='touchend'&&(veloce||Math.abs(dx)>$('pagine').clientWidth*.3));p=null}
     else{const da=el.style.transform;el.style.transform='';el.animate([{transform:da},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}};
@@ -2052,6 +2054,115 @@ $('form').addEventListener('reset',()=>setTimeout(sincroScelte));
 apri().then(d=>{db=d;return carica()}).catch(()=>alert("Impossibile aprire l'archivio (navigazione privata?)"));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+// ---- immagine dell'outfit da mandare a qualcuno: pagina di rivista
+const immagineDi=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+// il capo senza il fondo bianco e rifilato ai bordi; se il fondo non è bianco resta una foto intera
+function ritagliaBianco(i){
+  const k=Math.min(1,800/Math.max(i.width,i.height)),W=Math.max(1,Math.round(i.width*k)),H=Math.max(1,Math.round(i.height*k));
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0,W,H);
+  const img=g.getImageData(0,0,W,H),d=img.data,bordo=[];
+  for(let x=0;x<W;x++)bordo.push(x,(H-1)*W+x);for(let y=1;y<H-1;y++)bordo.push(y*W,y*W+W-1);
+  const chiaro=p=>d[p*4+3]<20||765-d[p*4]-d[p*4+1]-d[p*4+2]<=12;
+  if(bordo.filter(chiaro).length<bordo.length*.85)return {cv,foto:true};
+  const via=new Uint8Array(W*H),pila=bordo.filter(chiaro);for(const p of pila)via[p]=1;
+  while(pila.length){const p=pila.pop(),x=p%W;for(const q of [x?p-1:-1,x<W-1?p+1:-1,p-W,p+W])if(q>=0&&q<W*H&&!via[q]&&chiaro(q)){via[q]=1;pila.push(q)}}
+  // via anche l'alone chiaro lasciato attorno al capo (poche passate, per non mangiare i capi chiari)
+  const vicino=p=>(p%W&&via[p-1])||(p%W<W-1&&via[p+1])||via[p-W]||via[p+W];
+  let somma=0,quanti=0;for(let p=0;p<W*H;p++)if(!via[p]){somma+=765-d[p*4]-d[p*4+1]-d[p*4+2];quanti++}
+  // capo scuro: si prosegue in tutto il chiaro collegato al fondo (ombre comprese); capo chiaro: solo tre passate
+  if(somma/quanti>150){const coda=[];for(let p=0;p<W*H;p++)if(via[p])coda.push(p);
+    while(coda.length){const p=coda.pop(),x=p%W;for(const q of [x?p-1:-1,x<W-1?p+1:-1,p-W,p+W])if(q>=0&&q<W*H&&!via[q]&&765-d[q*4]-d[q*4+1]-d[q*4+2]<=90){via[q]=1;coda.push(q)}}}
+  else for(let n=0;n<3;n++){const alone=[];for(let p=0;p<W*H;p++)if(!via[p]&&765-d[p*4]-d[p*4+1]-d[p*4+2]<=48&&vicino(p))alone.push(p);for(const p of alone)via[p]=1}
+  let x0=W,x1=0,y0=H,y1=0,pieni=0;
+  for(let p=0;p<W*H;p++){if(via[p]){d[p*4+3]=0;continue}
+    const x=p%W,y=p/W|0;pieni++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+    if((x&&via[p-1])||(x<W-1&&via[p+1])||via[p-W]||via[p+W])d[p*4+3]=160}
+  // capo chiarissimo che si confonde col fondo: meglio la foto intera che un capo bucato
+  if(pieni<(x1-x0+1)*(y1-y0+1)*.3)return {cv,foto:true};
+  g.putImageData(img,0,0);
+  const out=document.createElement('canvas');out.width=x1-x0+1;out.height=y1-y0+1;
+  out.getContext('2d').drawImage(cv,x0,y0,out.width,out.height,0,0,out.width,out.height);
+  return {cv:out,foto:false};
+}
+// dove sta ogni capo nel collage: [x, y, larghezza, altezza, inclinazione, piano]
+function posti(l){
+  const ha=c=>l.some(v=>v.cat===c),sopra=ha('Giacca')?'Giacca':ha('Maglia')?'Maglia':null,abito=ha('Abito'),n={};
+  return l.map(v=>{const i=n[v.cat]=(n[v.cat]||0)+1,d=(i-1)*60;
+    if(v.cat===sopra)return [40+d,40+d,600,740,-3,1];
+    if(v.cat==='Abito')return [sopra?390:230,sopra?130:40,620,1060,2,2];
+    if(v.cat==='Top'||v.cat==='Maglia')return sopra?[500-d,30+d,540,590,4,2]:abito?[40,80+d,470,560,-4,1]:[60+d,40+d,660,700,-3,2];
+    if(v.cat==='Bottom')return sopra?[470,450,500,750,3,3]:[480,330,500,860,3,3];
+    if(v.cat==='Scarpe')return [50+d,800-d*2,510,340,-8,5];
+    return [v.cat==='Accessori'?800-((i-1)%2)*240:60,v.cat==='Accessori'?900-((i-1)/2|0)*250:560-d*4,250,280,8,4]});
+}
+function metti(x,v,[px,py,w,h,gradi]){
+  const k=Math.min(w/v.cv.width,h/v.cv.height),a=v.cv.width*k,b=v.cv.height*k;
+  x.save();x.translate(px+w/2,py+h/2);x.rotate(gradi*Math.PI/180);
+  x.shadowColor='rgba(60,25,35,.28)';x.shadowBlur=34;x.shadowOffsetY=18;
+  if(v.foto){x.beginPath();x.roundRect(-a/2,-b/2,a,b,24);x.fillStyle='#fff';x.fill();x.shadowColor='transparent';x.clip()}
+  x.drawImage(v.cv,-a/2,-b/2,a,b);x.restore();
+}
+// numeri casuali ripetibili: lo stesso giorno dà sempre lo stesso sfondo
+function caso(seme){let a=2166136261;for(const c of seme)a=Math.imul(a^c.charCodeAt(0),16777619);
+  return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// forme dell'app (cerchio, arco dell'armadio, riquadro stondato) nei suoi colori, sul bianco
+function decora(x,seme){
+  const r=caso(seme),fra=(a,b)=>a+r()*(b-a),uno=l=>l[r()*l.length|0];
+  const CIPRIA='#efd3cc',ROSA='#a8455c',BORDEAUX='#5a1f30',CHIARO='#f8edea';
+  const arco=(cx,cy,w,h)=>{x.beginPath();x.moveTo(cx-w/2,cy+h/2);x.lineTo(cx-w/2,cy-h/2+w/2);x.arc(cx,cy-h/2+w/2,w/2,Math.PI,0);x.lineTo(cx+w/2,cy+h/2);x.closePath()};
+  const forma=(tipo,cx,cy,d)=>{if(tipo==='arco')arco(cx,cy,d*.82,d*1.16);else{x.beginPath();if(tipo==='cerchio')x.arc(cx,cy,d/2,0,7);else x.roundRect(cx-d*.44,cy-d*.44,d*.88,d*.88,d*.12)}};
+  // la forma grande dietro ai capi, e a volte una seconda più tenue
+  const destra=r()<.5,tipi=['cerchio','arco','riquadro'],grande=uno(tipi),cx=destra?fra(680,790):fra(290,400),cy=fra(580,720),d=fra(620,720);
+  x.save();x.translate(cx,cy);x.rotate(grande==='riquadro'?fra(-.16,.16):0);x.fillStyle=CIPRIA;forma(grande,0,0,d);x.fill();
+  if(r()<.6){x.strokeStyle=ROSA;x.globalAlpha=.55;x.lineWidth=3;forma(grande,destra?-34:34,30,d);x.stroke()}
+  x.restore();
+  x.fillStyle=CHIARO;forma(uno(tipi.filter(t=>t!==grande)),destra?fra(120,250):fra(830,960),fra(920,1040),fra(300,420));x.fill();
+  // piccoli accenti ai lati, lontani da titolo e nomi
+  const posti=[[fra(70,130),fra(330,430)],[fra(950,1010),fra(320,440)],[fra(60,120),fra(760,860)],[fra(960,1020),fra(760,880)],[fra(80,160),fra(1140,1200)],[fra(920,1000),fra(1130,1200)]];
+  const accenti=[
+    (a,b)=>{x.fillStyle=ROSA;for(let i=0;i<5;i++)for(let j=0;j<5;j++){x.beginPath();x.arc(a-48+i*24,b-48+j*24,3.5,0,7);x.fill()}},
+    (a,b)=>{x.strokeStyle=BORDEAUX;x.lineWidth=4;x.beginPath();x.arc(a,b,fra(30,48),0,7);x.stroke()},
+    (a,b)=>{x.fillStyle=BORDEAUX;x.beginPath();x.arc(a,b,fra(13,24),0,7);x.fill()},
+    (a,b)=>{x.strokeStyle=ROSA;x.lineWidth=4;for(let i=0;i<3;i++){x.beginPath();x.arc(a,b+30,28+i*18,Math.PI,0);x.stroke()}},
+    (a,b)=>{x.fillStyle=ROSA;arco(a,b,54,84);x.fill()}];
+  for(let n=3+(r()*2|0);n>0;n--){const [a,b]=posti.splice(r()*posti.length|0,1)[0];accenti.splice(r()*accenti.length|0,1)[0](a,b)}
+}
+function componiFoto(l,titolo,sotto,seme){
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.imageSmoothingQuality='high';
+  const serif=px=>x.font=`500 ${px}px Fraunces, Georgia, serif`,sans=px=>x.font=`500 ${px}px system-ui, sans-serif`;
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  decora(x,seme);
+  x.fillStyle='#5a1f30';x.textAlign='left';let n=120;do{serif(n)}while(x.measureText(titolo).width>960&&(n-=4)>30);x.fillText(titolo,60,150);x.fillRect(60,186,960,3);
+  x.fillStyle='#7d656a';sans(30);x.fillText(sotto,60,234);
+  const box=posti(l);
+  l.map((v,i)=>[v,box[i]]).sort((a,b)=>a[1][5]-b[1][5]).forEach(([v,[a,b,c,d,g,p]])=>metti(x,v,[a*.9+54,b*.83+260,c*.9,d*.83,g/2,p]));
+  x.fillStyle='#5a1f30';x.fillRect(60,1262,960,2);x.textAlign='center';let t=l.map(v=>v.nome).join('  ·  ');sans(24);
+  while(x.measureText(t).width>960&&t.length>4)t=t.slice(0,-2).trimEnd()+'…';x.fillText(t,W/2,1310);
+  return cv;
+}
+let daCondividere=null,fotoPronta=null,giroFoto=0;
+async function condividi(titolo,ids){
+  const l=capiDi(ids);if(!l.length)return;
+  const voci=(await Promise.all(l.map(async c=>{const i=await immagineDi(c.immagine||'icon.png');return i&&{...ritagliaBianco(i),cat:c.categoria,nome:c.nome}}))).filter(Boolean);
+  try{await Promise.all([document.fonts.load('500 60px Fraunces'),document.fonts.ready])}catch{}
+  daCondividere={titolo,voci,sotto:'L’Armadio di Anna · '+dataLunga(oggi(),{day:'numeric',month:'long'})};
+  $('condividiDlg').showModal();disegnaCondividi();
+}
+async function disegnaCondividi(){
+  const giro=++giroFoto;fotoPronta=null;$('mandaFoto').disabled=true;
+  const {titolo,voci,sotto}=daCondividere,cv=componiFoto(voci,titolo,sotto,oggi());$('fotoCondividi').src=cv.toDataURL('image/jpeg',.9);
+  const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9));
+  if(giro!==giroFoto)return;fotoPronta=new File([blob],'outfit.jpg',{type:'image/jpeg'});$('mandaFoto').disabled=false;
+}
+// il file è già pronto: il foglio di condivisione si apre subito al tocco
+async function mandaFoto(){
+  const file=fotoPronta;if(!file)return;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:daCondividere.titolo});$('condividiDlg').close();return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='outfit.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+$('chiudiCondividi').onclick=()=>$('condividiDlg').close();
+$('mandaFoto').onclick=mandaFoto;
 </script>
 </body>
 </html>
