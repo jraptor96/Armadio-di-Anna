@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#f8edea">
 <style>
 /* L'Armadio di Anna · un solo stile, colori del logo */
-:root{--bordeaux:#5a1f30;--rosa:#a8455c;--cipria:#efd3cc;--fondo:#f8edea;--testo:#2b171d;--muto:#7d656a;--linea:rgba(90,31,48,.14);
+:root{--raggio:18px;--bordeaux:#5a1f30;--rosa:#a8455c;--cipria:#efd3cc;--fondo:#f8edea;--testo:#2b171d;--muto:#7d656a;--linea:rgba(90,31,48,.14);
 --vetro:rgba(255,255,255,.58);--bordo:rgba(255,255,255,.85);--ombra:0 6px 20px rgba(90,31,48,.10);--r1:12px;--r2:20px;--alt:48px;--serif:Fraunces,Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -40,7 +40,7 @@ button:active,.btn:active{transform:scale(.96)}
 
 /* moduli */
 label{display:block;margin:12px 0;font-size:14px;color:var(--muto)}
-input,select,textarea{display:block;width:100%;min-height:var(--alt);margin-top:6px;padding:10px 16px;border:1px solid var(--linea);border-radius:var(--r2);background:rgba(255,255,255,.8);font-size:16px;color:var(--testo)}
+input,select,textarea{display:block;width:100%;min-height:var(--alt);margin-top:6px;padding:10px 16px;border:1px solid var(--linea);border-radius:var(--raggio);background:rgba(255,255,255,.8);font-size:16px;color:var(--testo)}
 input:focus,textarea:focus{outline:2px solid var(--rosa);outline-offset:-1px}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;display:inline-block;width:48px;height:28px;min-height:28px;margin:0;padding:0;border:0;border-radius:999px;background:#d8c5c1;position:relative;flex:none;vertical-align:middle;transition:background .2s}
 input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:translate .2s}
@@ -362,8 +362,9 @@ details.blocco{padding:4px 16px}
 #casa .citta>button{width:52px}
 /* cerchi di colore */
 .campioni{display:flex;flex-wrap:wrap;gap:10px}
-#colori label{width:42px;height:42px;min-height:42px;margin:0 8px 10px 0;padding:0;justify-content:center;font-size:0;border:2px solid transparent;background:none}
+#colori label{position:relative;width:42px;height:42px;min-height:42px;margin:0 8px 10px 0;padding:0;gap:0;justify-content:center;font-size:0;border:2px solid transparent;background:none}
 #colori label .pallino,.campioni .pallino{width:32px;height:32px;margin:0;border-radius:50%;box-shadow:0 0 0 1px rgba(43,23,29,.15)}
+#colori label input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 #colori label:has(input:checked){border-color:var(--bordeaux);background:none}
 #nomeColore{font-weight:700;color:var(--testo)}
 .campioni button{width:44px;height:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center;background:none;box-shadow:none;border:2px solid transparent}
@@ -371,15 +372,14 @@ details.blocco{padding:4px 16px}
 /* categorie con il disegno, stagione a tre posizioni */
 .chips.tessere{display:grid;grid-template-columns:repeat(4,1fr)}
 .chips.tessere button{height:68px;min-height:68px;padding:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px}
-.chips.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:3px;border-radius:999px;background:#fff;border:1px solid var(--linea)}
-.chips.tre button{min-height:42px;padding:0 4px;border:0;box-shadow:none;background:none;font-size:13px}
-.chips.tre button.primary{background:var(--bordeaux);color:#fff}
 .aiuto{margin:4px 0 8px}
 .aiuto summary,.altre summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--bordeaux);font-weight:600;font-size:15px;list-style:none}
 .aiuto summary::after,.altre summary::after{content:"›";margin-left:auto;font-size:22px;transition:rotate .2s}
 .aiuto[open] summary::after,.altre[open] summary::after{rotate:90deg}
 .aiuto .riga{margin-top:0}
-.aiuto .riga>*{flex:1}
+.aiuto .riga>*,#passiFoto .riga>*{flex:1}
+#passiFoto>.nota{margin:4px 0 10px}
+#passiFoto .riga{margin:0 0 4px}
 #elimina{display:flex;width:max-content;margin:16px auto 8px;border:0;background:none;box-shadow:none;color:#a3231c}
 #elimina[hidden]{display:none}
 #scheda .testaPagina{margin-top:0}
@@ -445,6 +445,24 @@ details.blocco{padding:4px 16px}
 .settimana button b{font:600 20px var(--serif)}
 .settimana button.vuoto{border-style:dashed}
 .avviso .azione{margin-top:10px}
+/* ---- 0.32: un solo raggio, riquadri per la scelta singola, medaglioni per la multipla ---- */
+button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(--raggio)}
+.tondo,#nuovoViaggio,#aggiungi{border-radius:50%}
+.chips.riquadri{display:grid;gap:8px}
+.chips.riquadri.n3{grid-template-columns:repeat(3,1fr)}.chips.riquadri.n4{grid-template-columns:repeat(4,1fr)}
+.chips.riquadri button{height:68px;min-height:68px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;line-height:1.15;border-color:transparent}
+.chips.medaglie,#stili{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 4px}
+#stili legend{grid-column:1/-1;margin-bottom:8px}
+.chips.medaglie button,.chips.medaglie button.primary,#stili label,#stili label:has(input:checked){position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;height:auto;min-height:96px;margin:0;padding:2px 0;border:0;border-radius:var(--raggio);background:none;box-shadow:none;color:var(--testo);font-size:13px;line-height:1.15;text-align:center}
+#stili input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.medaglie svg,#stili svg{box-sizing:border-box;width:56px;height:56px;flex:none;padding:15px;border-radius:50%;background:#fff;border:2px solid transparent;box-shadow:0 4px 12px rgba(90,31,48,.1)}
+.medaglie button.primary,#stili label:has(input:checked){font-weight:700;color:var(--testo)}
+.medaglie button.primary svg,#stili label:has(input:checked) svg{background:var(--cipria);border-color:var(--bordeaux);color:var(--bordeaux)}
+.medaglie button.primary::after,#stili label:has(input:checked)::after{content:"";position:absolute;top:0;left:calc(50% + 12px);width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%235a1f30'/%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/20px}
+.cartaCuore{display:flex;align-items:center;gap:14px;min-height:60px;margin:8px 0 12px;padding:0 18px;border-radius:var(--raggio);background:#fff;box-shadow:0 4px 14px rgba(90,31,48,.07);color:var(--testo);font-size:16px}
+.cartaCuore input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.cartaCuore svg{color:var(--bordeaux);flex:none}
+.cartaCuore:has(input:checked) svg{fill:var(--bordeaux)}
 </style>
 </head>
 <body>
@@ -547,22 +565,22 @@ details.blocco{padding:4px 16px}
 
 <dialog id="scheda"><form id="form">
   <div class="testaPagina"><button type="button" class="tondo nudo" id="chiudi" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="titoloScheda"></h3></div>
-  <label class="scatta"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><img id="anteprima" alt="" hidden><span class="invito">Scegli la foto del capo (anche più di una)</span><input type="file" id="foto" accept="image/*" multiple></label>
-  <details class="aiuto"><summary>Foto da sistemare?</summary><div class="riga">
-    <button type="button" id="copia">1. Copia prompt</button>
-    <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">2. Apri Gemini</a>
-  </div>
-  <textarea id="testoPrompt" rows="4" readonly hidden></textarea></details>
+  <div id="passiFoto"><p class="nota">Copia il prompt, apri Gemini e allega lo scatto: la foto diventa da catalogo.</p>
+    <div class="riga"><button type="button" id="copia">1. Copia prompt</button><a class="btn" id="apriGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">2. Apri Gemini</a></div>
+    <textarea id="testoPrompt" rows="4" readonly hidden></textarea></div>
+  <label class="scatta"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><img id="anteprima" alt="" hidden><span class="invito">3. Carica la foto (anche più di una)</span><input type="file" id="foto" accept="image/*" multiple></label>
   <p id="conta" class="nota"></p>
-  <label class="interruttore"><input type="checkbox" id="senzaSfondo" checked>Uniforma la foto</label>
   <p id="notaSfondo" class="nota"></p>
   <label>Nome (facoltativo)<input id="nome" placeholder="Si compila da solo"></label>
   <label>Categoria<select id="categoria"></select></label>
   <fieldset id="colori"><legend>Colore: <span id="nomeColore">da scegliere</span></legend></fieldset>
   <label>Stagione<select id="stagione"><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
   <fieldset id="stili"><legend>Stile (anche più di uno)</legend></fieldset>
-  <label class="interruttore"><input type="checkbox" id="preferito">Capo preferito</label>
+  <label class="cartaCuore"><input type="checkbox" id="preferito"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>Capo preferito</label>
   <fieldset><legend>Non abbinare con</legend><div class="chips" id="nonCon" style="margin:0 0 6px"></div><button type="button" id="aggiungiNonCon">＋ Scegli capi</button></fieldset>
+  <details class="aiuto" id="avanzate"><summary>Avanzate</summary>
+    <label class="interruttore"><input type="checkbox" id="senzaSfondo" checked>Uniforma la foto</label>
+    <p class="nota">Ritaglia il capo e lo centra su fondo bianco. Riesce solo se lo sfondo è a tinta unita.</p></details>
   <button type="button" id="elimina" class="pericolo">Elimina capo</button>
   <div class="riga salvaRiga">
     <button type="button" id="salta">Salta</button>
@@ -575,7 +593,16 @@ details.blocco{padding:4px 16px}
 <script>
 const CATEGORIE=['Top','Bottom','Abito','Maglia','Giacca','Scarpe','Accessori','Altro'];
 const STILI=['Casual','Smart casual','Ufficio','Elegante','Sport'];
-const VERSIONE='0.31';
+const ICONE_SCELTE={
+  Auto:'<path d="M8 3v2M3 8h2M4.5 4.5L6 6M12 6a4 4 0 0 0-6 4M9 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1A3 3 0 0 0 9 20z"/>',
+  Tutte:'<path d="M20 12a8 8 0 1 1-3-6M17 2v4h-4"/>',
+  'Primavera/Estate':'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  'Autunno/Inverno':'<path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+  Qualsiasi:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 3 4-3 5 4-2 4-2-1v9H7v-9l-2 1-2-4zM12 7v13"/>',
+  Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
+const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
+const VERSIONE='0.32';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -732,7 +759,7 @@ function modifica(c){
   for(const i of $('colori').querySelectorAll('input'))i.checked=!!c&&c.colore===i.value;nomeColore();
   daAggiungere=[];$('conta').textContent='';$('salta').hidden=true;$('foto').multiple=!c;
   for(const i of $('stili').querySelectorAll('input'))i.checked=!!c&&c.stili.includes(i.value);
-  $('preferito').checked=!!(c&&c.preferito);$('senzaSfondo').checked=!c||!!c.originale;mostra(c&&c.immagine||'');$('elimina').hidden=!c;$('titoloScheda').textContent=c?'Modifica capo':'Nuovo capo';document.querySelector('#form .aiuto').open=false;$('copia').textContent='1. Copia prompt';$('scheda').showModal();
+  $('preferito').checked=!!(c&&c.preferito);$('senzaSfondo').checked=!c||!!c.originale;mostra(c&&c.immagine||'');$('elimina').hidden=!c;$('titoloScheda').textContent=c?'Modifica capo':'Nuovo capo';$('avanzate').open=false;$('testoPrompt').hidden=true;$('copia').textContent=c?'Copia prompt':'1. Copia prompt';$('apriGemini').textContent=c?'Apri Gemini':'2. Apri Gemini';$('passiFoto').firstElementChild.hidden=!!c;c?$('avanzate').append($('passiFoto')):$('form').querySelector('.scatta').before($('passiFoto'));document.querySelector('.invito').textContent=c?'Cambia la foto':'3. Carica la foto (anche più di una)';$('scheda').showModal();
 }
 function riduci(file){return new Promise((ok,ko)=>{const url=URL.createObjectURL(file),i=new Image();
   i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');
@@ -828,7 +855,7 @@ let fotoOrig='',fotoTaglio='';
 async function mettiSfondo(){
   if(!fotoOrig&&immagine)fotoOrig=immagine;
   if($('senzaSfondo').checked){if(!fotoTaglio&&fotoOrig)fotoTaglio=await uniforma(fotoOrig)||'';
-    $('notaSfondo').textContent=fotoOrig&&!fotoTaglio?'Sfondo non riconosciuto: foto lasciata com’è.':'';mostra(fotoTaglio||fotoOrig)}
+    $('notaSfondo').textContent=fotoOrig&&!fotoTaglio?'Sfondo non riconosciuto, foto lasciata com’è: per un risultato pulito passa da Gemini.':'';mostra(fotoTaglio||fotoOrig)}
   else{$('notaSfondo').textContent='';mostra(fotoOrig)}
 }
 $('senzaSfondo').onchange=mettiSfondo;
@@ -1341,6 +1368,8 @@ function inCalendario(){
 }
 function scelte(voci,valore,scegli){const d=document.createElement('div');d.className='chips';
   d.append(...voci.map(([k,t])=>{const b=bottone(t,()=>scegli(k));if(k===valore)b.className='primary';return b}));return d}
+function stagioni(testo,valore,cambia){const d=menu(testo,['Auto','Tutte','Primavera/Estate','Autunno/Inverno'].map(x=>[x,x]),valore,cambia),c=d.lastElementChild;
+  c.className='chips riquadri n4';[...c.children].forEach((b,i)=>conIcona(b,['Auto','Tutte','Primavera/Estate','Autunno/Inverno'][i]));return d}
 function ingresso(testo,tipo,valore,cambia){const l=elemento('label',testo),i=document.createElement('input');i.type=tipo;
   if(tipo==='checkbox'){i.checked=valore;l.className='interruttore';l.prepend(i);i.onchange=()=>cambia(i.checked)}else{i.value=valore;i.oninput=()=>cambia(i.value);l.append(i)}return l}
 function menu(testo,voci,valore,cambia){const d=document.createElement('div');d.className='campo';
@@ -1405,13 +1434,13 @@ function passi(){
   miniature.append(...w.obbligati.map(id=>capi.find(c=>c.id===id)).filter(Boolean).map(c=>{const i=miniatura(c);i.style.cssText='width:56px;height:56px;flex:none';return i}));
   portare.append(elemento('b','Capi che vuoi portare per forza'),miniature,riga(bottone(w.obbligati.length?'Cambia scelta ('+w.obbligati.length+')':'＋ Scegli capi',()=>
     scegli({titolo:'Da portare per forza',categorie:Object.keys(PESO),scelti:w.obbligati,multiplo:true,fatto:ids=>{w.obbligati=ids;disegnaValigia()}}))));
-  const chips=(attivi,tocca)=>{const d=scelte(STILI.map(x=>[x,x]),'',tocca);[...d.children].forEach((b,i)=>{if(attivi.includes(STILI[i]))b.className='primary'});return d};
+  const chips=medaglie;
   const alterna=(l,x)=>l.includes(x)?l.filter(y=>y!==x):STILI.filter(y=>y===x||l.includes(y));
   const comuni=STILI.filter(x=>w.stili.every(l=>l.includes(x)));
   const giorni=w.stili.flatMap((l,i)=>{const b=bottone('',()=>{w.apri=w.apri===i?null:i;disegnaValigia()});
     b.className='giornoRiga';b.setAttribute('aria-expanded',w.apri===i);b.append(elemento('b',dataLunga(sposta(w.inizio,i),{weekday:'short',day:'numeric',month:'short'})),elemento('span',l.join(', ')||'nessuna'),elemento('i',w.apri===i?'⌄':'›'));return w.apri===i?[b,chips(l,x=>{w.stili[i]=alterna(l,x);disegnaValigia()})]:[b]});
   const altre=document.createElement('details');altre.className='altre';altre.open=!!w.altre;altre.ontoggle=()=>w.altre=altre.open;
-  altre.append(elemento('summary','Altre opzioni'),menu('Stagione a destinazione',[['Auto','Automatica (meteo o mese)'],...['Tutte','Primavera/Estate','Autunno/Inverno'].map(x=>[x,x])],w.stagione,x=>w.stagione=x),
+  altre.append(elemento('summary','Altre opzioni'),stagioni('Stagione a destinazione',w.stagione,x=>w.stagione=x),
     menu('Ogni top si usa al massimo in',[['1','1 giorno'],['2','2 giorni']],w.maxTop,x=>w.maxTop=x),
     menu('Ogni bottom si usa al massimo in',[['1','1 giorno'],['2','2 giorni'],['3','3 giorni'],['5','5 giorni']],w.maxBottom,x=>w.maxBottom=x),
     menu('Giacca',[['auto','Facoltativa'],['si','Sempre'],['no','Mai']],modoGiacca(w.giacca),x=>w.giacca=x),
@@ -1824,7 +1853,7 @@ $('vaiData').onchange=e=>{if(e.target.value){centro=e.target.value;disegnaCalend
 $('vaiOggi').onclick=()=>{$('vaiData').value='';disegnaCalendario(oggi())};
 $('mesePrima').onclick=()=>mese(-1);$('meseDopo').onclick=()=>mese(1);
 for(const b of $('barra').children)b.onclick=()=>vai(b.dataset.v);
-for(const s of STILI){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=s;l.append(i,s);$('stili').append(l)}
+for(const s of STILI){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=s;l.insertAdjacentHTML('beforeend',icona(ICONE_SCELTE[s]));l.prepend(i);l.append(elemento('span',s));$('stili').append(l)}
 $('fStile').append(...['Qualsiasi',...STILI].map(s=>new Option(s)));
 $('fStagione').value='Auto';
 for(const id of ['fStile','fStagione'])$(id).onchange=()=>{blocchi={};disegnaOggi();rigenera()};
@@ -1857,15 +1886,18 @@ function chiedi(testo,si='Sì',no='Annulla'){
 }
 // ---- tendine sostituite da tasti
 const scelteDa=[];
+function conIcona(b,k){b.innerHTML=icona(ICONE_SCELTE[k]);b.append(elemento('span',BREVI[k]||k));return b}
+function medaglie(attivi,tocca){const d=document.createElement('div');d.className='chips medaglie';
+  d.append(...STILI.map(x=>{const b=conIcona(bottone('',()=>tocca(x)),x);b.type='button';if(attivi.includes(x))b.className='primary';b.setAttribute('aria-pressed',attivi.includes(x));return b}));return d}
 const ICONE_CAT={Top:'<path d="M8 4l4 3 4-3 5 4-2 4-2-1v9H7v-9l-2 1-2-4zM12 7v13"/>',Bottom:'<path d="M7 3h10l2 18h-5l-2-12-2 12H5z"/>',Abito:STRATI.Abito,Maglia:STRATI.Maglia,Giacca:STRATI.Giacca,
   Scarpe:'<path d="M3 8l6 2 4 4 6 1a3 3 0 0 1 2 3H3zM3 18v-10"/>',Accessori:'<path d="M5 9h14l1 11H4zM9 9V7a3 3 0 0 1 6 0v2"/>',Altro:'<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/>'};
 function comeTasti(id){
   const s=$(id),l=s.closest('label'),box=document.createElement('div'),chips=document.createElement('div');
-  box.className='campo';chips.className='chips'+(id==='categoria'?' tessere':id==='stagione'?' tre':id==='base'?' campioni':'');box.append(elemento('span',l.firstChild.textContent.trim()),chips,s);s.hidden=true;l.replaceWith(box);
+  box.className='campo';chips.className='chips'+(id==='categoria'?' tessere':/tagione|fStile/.test(id)?' riquadri n'+(id==='fStagione'?4:3):id==='base'?' campioni':'');box.append(elemento('span',l.firstChild.textContent.trim()),chips,s);s.hidden=true;l.replaceWith(box);
   const disegnaTasti=()=>chips.replaceChildren(...[...s.options].map(o=>{const b=bottone(o.textContent.replace(' (si mette sopra)','').replace(' (vestito intero)',''),()=>{s.value=o.value;disegnaTasti();s.dispatchEvent(new Event('change'))});
     b.type='button';if(o.value===s.value)b.className='primary';b.setAttribute('aria-pressed',o.value===s.value);
     if(id==='categoria'){b.innerHTML=icona(ICONE_CAT[o.value]);b.append(elemento('span',o.value))}
-    if(id==='stagione')b.textContent=o.value.replace('Primavera/Estate','Prim./Estate').replace('Autunno/Inverno','Aut./Inverno');
+    if(/tagione|fStile/.test(id))conIcona(b,o.value);
     if(id==='base'){b.textContent='';b.append(pallino(o.value));b.setAttribute('aria-label',o.value)}
     return b}));
   if(id==='base')box.firstChild.textContent='Colore: '+s.value;
