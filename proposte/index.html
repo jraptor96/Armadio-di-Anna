@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<title>Anna · Proposte per iPhone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#282522;background:#edece9;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{position:sticky;top:0;z-index:1;background:#edece9;padding:7px;display:flex;justify-content:center;align-items:center;gap:8px}
+nav{display:flex;padding:2px;background:#deddda;border-radius:12px}
+button{color:inherit;background:none;border:0;border-radius:10px;font:inherit;font-weight:600;font-size:14px;padding:0 8px;min-width:44px;min-height:44px}
+button[aria-pressed=true]{background:#272726;color:white}
+main{width:min(100%,calc((100dvh - 64px) * .475));margin:auto}
+figure{margin:0;overflow:hidden;aspect-ratio:596/1254;background:white}
+img{display:block;width:210.403%;transform:translateX(-1.75%)}
+figure+figure img{transform:translateX(-50.64%)}
+body[data-view="0"] figure+figure,body[data-view="1"] figure:first-child{display:none}
+footer{padding:14px;text-align:center;line-height:1.55;font-size:14px;color:#56524e}
+@media(min-width:730px){main{width:min(96%,calc(89dvh - 100px));display:grid;grid-template-columns:1fr 1fr;gap:16px}body[data-view] main figure{display:block!important}nav+nav{display:none}}
+</style>
+<body data-view="0">
+<header>
+<nav aria-label="Proposta"><button aria-pressed="true">A</button><button aria-pressed="false">B</button></nav>
+<nav aria-label="Schermata"><button aria-pressed="true">Oggi</button><button aria-pressed="false">Nuovo capo</button></nav>
+</header>
+<main>
+<figure><img alt="Oggi a Milano, camicia azzurra, jeans, ballerine e borsa" src="a.png"></figure>
+<figure><img alt="Nuovo capo, conferma tipo, colore, stile e armadio della camicia" src="a.png"></figure>
+</main>
+<footer><strong aria-live="polite">A · Look completo</strong><br>Anteprima grafica. I pulsanti nelle immagini sono illustrativi.</footer>
+<script>
+document.querySelectorAll('nav').forEach((nav,n)=>{
+ const buttons=[...nav.children]
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ if(n)document.body.dataset.view=i
+ else{
+ document.querySelectorAll('img').forEach(x=>x.src=i?'b.png':'a.png')
+ document.querySelector('strong').textContent=i?'B · Capi in griglia':'A · Look completo'
+ }
+ })
+})
+</script></body></html>
