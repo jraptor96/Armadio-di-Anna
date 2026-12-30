@@ -47,9 +47,7 @@ h2{font-size:30px}
 #notice{position:fixed;pointer-events:none;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#281d1c;color:white;border-radius:8px;padding:12px 18px;width:max-content;max-width:90vw}
 #notice:empty{display:none}
 @media(max-height:680px){section{padding:6px 0}section button{height:44px}.caption{height:34px;font-size:17px}header{padding:8px 0}}
-#types{display:flex;justify-content:space-between;font-size:15px}
-#types button{border-bottom:2px solid transparent;padding:0 4px;color:#625854}
-#types [aria-pressed=true]{border-color:var(--vino);color:var(--vino);font-weight:600}
+button:focus-visible{outline:2px solid var(--vino);outline-offset:-3px}
 #grid[data-size="3"] .tile:nth-child(2){grid-area:1/2/3/3;border-bottom:none}
 #grid[data-size="3"] .tile:nth-child(2) .photo{width:min(155cqw,100cqh)}
 #grid[data-size="3"] .tile:nth-child(2) .art{overflow:hidden}
@@ -64,7 +62,7 @@ h2{font-size:30px}
 #choices button:only-child{max-width:45%;margin:auto}
 #confirm{width:100%;min-height:48px}
 [hidden]{display:none!important}
-@media(max-width:365px){#types{font-size:14px}.caption{font-size:16px}#choices{gap:4px}#choices button{font-size:12px}}
+@media(max-width:365px){.caption{font-size:16px}#choices{gap:4px}#choices button{font-size:12px}}
 
 #layers:not([hidden]){display:flex;justify-content:space-evenly;border-bottom:1px solid var(--line);font-size:14px;color:var(--vino)}
 #layers button{flex:1}
@@ -84,8 +82,7 @@ h2{font-size:30px}
 <main>
 <nav><a href="../">‹ Proposte A e B</a><span>PROVA C</span></nav>
 <header><div><small>Martedì 12 maggio</small><h1>Oggi</h1></div><div class="weather"></div></header>
-<div id="types" role="group" aria-label="Composizione"></div>
-<div id="grid"></div>
+<div id="grid" aria-live="polite" aria-atomic="true"></div>
 <div id="layers"></div>
 <section>
 <button id="save" aria-label="Salva look"></button>
@@ -110,8 +107,8 @@ const names=['Camicia','Blusa','Polo','Jeans','Gonna','Pantaloni','Ballerine','S
  'Maglione','Cardigan','Giacca','Cappotto','Pelliccia','Trench','T-shirt','Marinara','Dolcevita']
 const groups={base:[0,1,2,11,24,25,26],mid:[18,19,20],coat:[21,22,23],bottom:[3,4,5],shoes:[6,7],dress:[9,10]}
 const labels={base:'Top',mid:'Maglieria',coat:'Soprabiti',bottom:'Pantaloni e gonne',shoes:'Scarpe',dress:'Abito'}
-const pieces={base:0,bottom:3,shoes:6,dress:9}
-let mode=0,timer
+const pieces={}
+let timer
 const saved=new Set(),worn=new Map()
 const modal=$('dialog')
 function notify(s){clearTimeout(timer);$('#notice').textContent=s;timer=setTimeout(()=>$('#notice').textContent='',2000)}
@@ -122,7 +119,11 @@ function art(n){
 }
 function slots(){
  const layers=['mid','coat'].filter(k=>k in pieces)
- if(mode===1)return ['dress',...layers,'shoes']
+ if('dress' in pieces){
+  // Con tre capi la seconda casella occupa tutta la colonna destra.
+  if(layers.length===1)return [layers[0],'dress','shoes']
+  return ['dress',...layers,'shoes']
+ }
  return ['base',...layers,'bottom','shoes']
 }
 const key=()=>slots().map(k=>pieces[k]).join()
@@ -134,7 +135,6 @@ function button(text,action,pressed){
 }
 function render(){
  const keys=slots(),id=key()
- $('#types').replaceChildren(...['Top + pantaloni o gonna','Abito'].map((title,i)=>button(title,()=>{mode=i;render()},mode===i)))
  $('#layers').replaceChildren(...['mid','coat'].map(k=>button((k in pieces?'✓ ':'＋ ')+labels[k],()=>choose(k),k in pieces)))
  $('#grid').dataset.size=keys.length
  $('#grid').replaceChildren(...keys.map(k=>{
@@ -169,13 +169,49 @@ function choose(k){
  }
 }
 $('#close').onclick=()=>modal.close()
-$('#next').onclick=()=>{
- for(const k of slots()){
-  const l=groups[k]
-  pieces[k]=l[(l.indexOf(pieces[k])+1)%l.length]
+// Affinità di esempio tra i capi fotografati nella prova C.
+const pairs=[
+ [0,3],[0,5],[1,4],[1,5],[2,3],[2,5],[11,4],[24,3],[25,3],[26,4],
+ [3,7],[4,6],[5,6],[9,6],[10,7],
+ [18,3],[18,10],[19,0],[19,10],[20,1],[20,9],
+ [21,5],[21,9],[22,4],[22,9],[23,3],[23,10]
+]
+const recent=[]
+function suggest(){
+ const layers=[pieces.mid,pieces.coat].filter(n=>n!==undefined)
+ const candidates=[]
+ // Un top non deve pesare più di un abito solo perché ha più combinazioni.
+ for(const anchor of [...groups.base,...groups.dress]){
+  const dress=groups.dress.includes(anchor)
+  const variants=[]
+  for(const bottom of dress?[null]:groups.bottom){
+   for(const shoes of groups.shoes){
+    const outfit=dress?{dress:anchor,shoes}:{base:anchor,bottom,shoes}
+    if(Object.keys(outfit).every(k=>pieces[k]===outfit[k]))continue
+    const ids=[...Object.values(outfit),...layers]
+    const matches=pairs.filter(([a,b])=>ids.includes(a)&&ids.includes(b)).length
+    const score=matches/(ids.length-1)
+    variants.push({outfit,score})
+   }
+  }
+  if(!variants.length)continue
+  const repeat=recent.includes(anchor) ? 0.2 : 1
+  for(const {outfit,score} of variants){
+   candidates.push({outfit,weight:repeat*Math.exp(2*score)/variants.length})
+  }
  }
+ if(!candidates.length)return
+ let draw=Math.random()*candidates.reduce((sum,c)=>sum+c.weight,0)
+ const pick=candidates.find(c=>(draw-=c.weight)<0)??candidates.at(-1)
+ delete pieces.base
+ delete pieces.bottom
+ delete pieces.dress
+ Object.assign(pieces,pick.outfit)
+ recent.unshift(pieces.dress??pieces.base)
+ recent.length=Math.min(2,recent.length)
  render()
 }
+$('#next').onclick=suggest
 $('#save').onclick=()=>{const id=key();if(saved.has(id))saved.delete(id);else saved.add(id);render();notify(saved.has(id)?'Salvato nella prova':'Rimosso dai salvati')}
 $('#wear').onclick=()=>{
  const id=key()
@@ -203,5 +239,5 @@ const icons=[sun,svg('M9 6a3 3 0 1 1 3 3v2L2 18v2h20v-2l-10-7'),svg('M3 5h18v16H
  b.onclick=()=>notify('Anteprima della schermata Oggi')
  $('footer').append(b)
 })
-render()
+suggest()
 </script></html>
