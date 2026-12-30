@@ -189,7 +189,7 @@ dialog{width:min(94vw,440px);padding:16px;border:1px solid var(--bordo);border-r
 dialog[open]{animation:sale .24s cubic-bezier(.2,.8,.2,1)}
 @keyframes sale{from{opacity:0;translate:0 24px}}
 dialog::backdrop{background:rgba(43,23,29,.38)}
-#condividiDlg,#capoDlg,#scheda,#scegli,#acc,#giornoDlg,#componi{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#condividiDlg,#capoDlg,#scheda,#scegli,#acc,#giornoDlg,#componi,#coloriDlg,#fotoDlg{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 .testa{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
 .testa h3{margin:0}
 #scegli[open],#acc[open],#capoDlg[open]{display:flex;flex-direction:column}
@@ -200,7 +200,7 @@ dialog::backdrop{background:rgba(43,23,29,.38)}
 #presi{display:flex;gap:6px;overflow-x:auto}
 #presi button{flex:none;padding:2px 8px}
 #presi img{width:40px;height:40px;object-fit:contain;vertical-align:middle}
-#grigliaScegli{flex:1 1 0!important;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;margin:8px 0}
+#grigliaScegli{grid-auto-rows:max-content;flex:1 1 0!important;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;margin:8px 0}
 #grigliaScegli button{height:auto;padding:6px;border-radius:var(--r1);background:#fff;font-size:12px}
 #grigliaScegli button.bloccato,#grigliaScegli button.primary{background:#fff;color:var(--testo);border:2px solid var(--bordeaux)}
 #grigliaScegli img{width:100%;height:96px;object-fit:contain;display:block}
@@ -209,7 +209,7 @@ dialog::backdrop{background:rgba(43,23,29,.38)}
 #accOutfit{display:flex;gap:6px;flex:none;margin-top:8px}
 #accOutfit img{flex:1;min-width:0;height:76px;object-fit:contain;background:#fff;border-radius:var(--r1)}
 #accOutfit img.nuovo{outline:2px solid var(--bordeaux);outline-offset:-2px}
-#accScorri{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+#accScorri{grid-auto-rows:max-content;flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
 .acc-voce{position:relative;height:auto;min-height:0;padding:6px;border-radius:var(--r1);background:#fff;border:2px solid #fff;font-size:12px}
 .acc-voce img{width:100%;aspect-ratio:1;object-fit:contain;display:block;pointer-events:none}
 .acc-voce.preso{border-color:var(--bordeaux)}
@@ -468,6 +468,49 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 #condividiDlg>*{flex-shrink:0}
 #fotoCondividi{display:block;width:100%;max-height:calc(100dvh - 170px);min-height:200px;object-fit:contain;flex:1 1 0;filter:drop-shadow(0 8px 18px rgba(90,31,48,.18))}
 #mandaFoto{width:100%}
+/* ---- 0.35: chiarezza e coerenza ---- */
+/* titoli tutti alla stessa altezza */
+.intesta{height:110px}
+.intesta .giorni{padding-top:8px}
+#meteoRiga{margin-top:2px}
+#condividiDlg,#scheda,#scegli,#acc,#giornoDlg,#componi,#coloriDlg,#fotoDlg{padding-top:env(safe-area-inset-top)}
+#fotoDlg[open]{display:flex;flex-direction:column;gap:10px}
+#fotoDlg .testaPagina h3{font-size:28px}
+#fotoGrande{margin:auto}
+.eliminaRiga,#elimina{align-items:center;justify-content:center;gap:8px;color:#a3231c}
+.eliminaRiga{display:flex;flex:none;width:100%;min-height:56px}
+/* il tasto principale resta sempre sopra la barra */
+#valigia>.azione{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 8px 18px rgba(90,31,48,.28)}
+#nuovoViaggio{top:calc(100vh - 152px - env(safe-area-inset-top));top:calc(100dvh - 152px - env(safe-area-inset-top))}
+/* in Oggi gli avvisi stanno sopra i tasti, non sopra */
+body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-bottom))}
+#aiutoOggi{display:flex;align-items:center;gap:8px;flex:none;padding:8px 8px 8px 14px;border-radius:var(--raggio);background:var(--cipria);font-size:13px;line-height:1.35}
+#aiutoOggi button{flex:none;min-height:36px;height:36px;padding:0 12px;font-size:13px}
+.daDove{display:inline-flex;flex:none;gap:4px}
+#oggiBox .daDove button{padding:0 10px;border-radius:10px}
+#oggiBox .daDove button.primary{background:var(--bordeaux);color:#fff}
+.capo-corpo .dati{display:block}
+.capo-corpo .dati .pallino{margin:0 6px 0 0;vertical-align:-1px}
+/* preferito: sempre un cuore */
+.tessera i,#grigliaScegli i{position:absolute;top:8px;right:8px;width:14px;height:14px;border-radius:0;background:var(--rosa);-webkit-mask:var(--cuore) center/14px no-repeat;mask:var(--cuore) center/14px no-repeat}
+:root{--cuore:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-9-5.500-9-12.500a5 5 0 0 1 9-3 5 5 0 0 1 9 3C21 15.500 12 21 12 21z'/%3E%3C/svg%3E")}
+#grigliaScegli button{position:relative}
+#soloPref{display:flex;align-items:center;gap:6px;border-radius:12px}
+#filtriArm button{border-radius:12px}
+.chips.riquadri.n2{grid-template-columns:repeat(2,1fr)}
+.chips.riquadri.testo button{height:52px;min-height:52px}
+.chips.tessere small{font-size:10px;line-height:1;opacity:.7;margin-top:-3px}
+#apriGem{display:block;width:100%;min-height:44px;font-size:14px;color:var(--bordeaux)}
+#gemini{margin-top:8px}
+.manca{outline:2px solid #a3231c;outline-offset:4px;border-radius:12px}
+.voceImp.azioneSubito::after{content:none}
+#meseNome span::after{content:" ▾";font-size:13px;color:var(--muto)}
+.date .griglia7 small{font-size:11px}
+.date .mesi button{display:flex;align-items:center;justify-content:center}
+.spunta input[type=checkbox]{width:28px;height:28px;min-height:28px;border-radius:9px;background:#fff;border:2px solid var(--rosa)}
+.spunta input[type=checkbox]::after{content:"";top:3px;left:8px;width:6px;height:12px;border-radius:0;border:solid #fff;border-width:0 2.500px 2.500px 0;background:none;box-shadow:none;rotate:45deg;opacity:0;translate:none}
+.spunta input[type=checkbox]:checked{background:var(--bordeaux);border-color:var(--bordeaux)}
+.spunta input[type=checkbox]:checked::after{opacity:1;translate:none}
 </style>
 </head>
 <body>
@@ -489,6 +532,7 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 <section id="vOutfit"><button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <header class="intesta"><div class="giorni" id="quandoBox"><button data-d="">Oggi</button><button data-d="1">Domani</button></div><button id="apriCalendario" class="tondo nudo" aria-label="Calendario"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></button><div id="meteoRiga"><div class="quando"><b id="titoloOggi"></b><span id="meteoLuogo"></span></div><div id="meteoTempo"></div></div></header>
 <div id="oggiBox"></div>
+<div id="aiutoOggi" hidden><span>Scorri le foto per cambiare capo. Tienine premuta una per le azioni, toccala due volte per tenerla fissa.</span><button type="button" id="hoCapito">Ho capito</button></div>
 <div id="livelli"></div>
 <div id="pannello" class="vetro" hidden>
   <label>Stile<select id="fStile"></select></label>
@@ -498,7 +542,7 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 <div id="outfit"></div>
 </section>
 <section id="vValigia" hidden><button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><h1>Viaggi</h1><div id="valigia"></div></section>
-<section id="vCalendario" hidden><button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<section id="vCalendario" hidden>
   <div class="testaPagina"><button type="button" class="tondo nudo" id="indietroCal" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Calendario</h1></div>
   <div class="meseBarra vetro"><button class="tondo" id="mesePrima" aria-label="Mese prima"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><label id="meseNome"><span></span><input type="date" id="vaiData" aria-label="Vai a una data"></label><button id="vaiOggi">Oggi</button><button class="tondo" id="meseDopo" aria-label="Mese dopo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div id="settimanaNomi"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>
@@ -508,15 +552,15 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 <section id="vImpostazioni" hidden>
   <div class="testaPagina"><button type="button" class="tondo nudo" id="indietroImp" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Impostazioni</h1></div>
   <div class="gruppoImp"><h3>Meteo</h3><div class="carta"><div id="casa"></div></div>
-  <p>La città dove vivete; in viaggio si usa la destinazione. Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p></div>
+  <p>La città dove vivi; in viaggio si usa la destinazione. Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p></div>
   <div class="gruppoImp"><h3>Foto e colori</h3><div class="carta">
-  <button class="voceImp" id="sfondoTutte" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4'/%3E%3C/svg%3E&quot;)">Uniforma le foto</button>
-  <button class="voceImp" id="ripristinaFoto" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h10a6 6 0 0 1 0 12H9M4 9l4-4M4 9l4 4'/%3E%3C/svg%3E&quot;)">Rimetti gli originali</button>
-  <button class="voceImp" id="apriColori" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18c3 0 1-4 4-4h2a3 3 0 0 0 3-3c0-6-4-11-9-11zM7 11h.01M10 7h.01M15 7h.01'/%3E%3C/svg%3E&quot;)">Abbinamento colori</button></div></div>
+  <button class="voceImp azioneSubito" id="sfondoTutte" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4'/%3E%3C/svg%3E&quot;)">Uniforma le foto</button>
+  <button class="voceImp azioneSubito" id="ripristinaFoto" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h10a6 6 0 0 1 0 12H9M4 9l4-4M4 9l4 4'/%3E%3C/svg%3E&quot;)">Rimetti gli originali</button>
+  <button class="voceImp" id="apriColori" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18c3 0 1-4 4-4h2a3 3 0 0 0 3-3c0-6-4-11-9-11zM7 11h.01M10 7h.01M15 7h.01'/%3E%3C/svg%3E&quot;)">Abbinamento colori</button></div><p>«Uniforma» mette ogni foto su fondo bianco; «Rimetti gli originali» torna indietro.</p></div>
   <div class="gruppoImp"><h3>Backup</h3><div class="carta">
   <button class="voceImp" id="esporta" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M7 8l5-5 5 5M5 14v6h14v-6'/%3E%3C/svg%3E&quot;)">Esporta una copia</button>
   <label class="voceImp" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M5 14v6h14v-6'/%3E%3C/svg%3E&quot;)">Importa un file<input type="file" id="importa" accept=".json,application/json" hidden></label></div>
-  <p>I dati restano solo su questo telefono. Esporta spesso e non caricare mai la copia su GitHub.</p></div>
+  <p>I dati restano solo su questo telefono. Esporta spesso e non pubblicare la copia online.</p></div>
 </section>
 </main>
 <div id="barra" class="vetro">
@@ -542,7 +586,7 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
   <button class="primary azione" id="fattoAcc"></button>
 </dialog>
 
-<dialog id="fotoDlg"><img id="fotoGrande" alt="Foto del giorno"><div class="riga"><button id="chiudiFoto" class="primary">Chiudi</button><button id="eliminaFoto">Elimina foto</button></div></dialog>
+<dialog id="fotoDlg"><div class="testaPagina"><button type="button" class="tondo nudo" id="chiudiFoto" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Foto del giorno</h3></div><img id="fotoGrande" alt="Foto del giorno"><button type="button" id="eliminaFoto" class="eliminaRiga"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Elimina foto</button></dialog>
 
 <dialog id="giornoDlg">
   <div class="testaPagina"><button type="button" class="tondo nudo" id="chiudiGiorno" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="titoloGiorno"></h3></div>
@@ -556,7 +600,7 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
   <div class="testaPagina"><button type="button" class="tondo nudo" id="chiudiScegli" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="titoloScegli"></h3></div>
   <div class="cercaRiga"><input type="search" id="cerca" placeholder="Cerca per nome, colore o stile"><button id="cuoreCerca" class="tondo" aria-label="Solo preferiti">♥</button></div>
   <div class="filtriCerchi striscia" id="filtriScegli"></div>
-  <button id="soloPref">♥ Solo preferiti</button>
+  <button id="soloPref"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20s-8-4.900-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6.100-8 11-8 11z"/></svg>Solo preferiti</button>
   <div id="presi"></div>
   <div id="grigliaScegli"></div>
   <button class="primary azione" id="fattoScegli">Fatto</button>
@@ -575,23 +619,24 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 </dialog>
 <dialog id="scheda"><form id="form">
   <div class="testaPagina"><button type="button" class="tondo nudo" id="chiudi" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="titoloScheda"></h3></div>
-  <div id="passiFoto"><p class="nota">Copia il prompt, apri Gemini e allega lo scatto: la foto diventa da catalogo.</p>
-    <div class="riga"><button type="button" id="copia">1. Copia prompt</button><a class="btn" id="apriGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">2. Apri Gemini</a></div>
-    <textarea id="testoPrompt" rows="4" readonly hidden></textarea></div>
-  <label class="scatta"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><img id="anteprima" alt="" hidden><span class="invito">3. Carica la foto (anche più di una)</span><input type="file" id="foto" accept="image/*" multiple></label>
+  <label class="scatta"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><img id="anteprima" alt="" hidden><span class="invito">Carica la foto (anche più di una)</span><input type="file" id="foto" accept="image/*" multiple></label>
+  <div id="passiFoto"><button type="button" id="apriGem" aria-expanded="false">Foto da sistemare? Usa Gemini</button>
+    <div id="gemini" hidden><p class="nota">Copia le istruzioni, apri Gemini, incollale e allega lo scatto. Poi torna qui e carica la foto nuova.</p>
+    <div class="riga"><button type="button" id="copia">Copia le istruzioni</button><a class="btn" id="apriGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">Apri Gemini</a></div>
+    <textarea id="testoPrompt" rows="4" readonly hidden></textarea></div></div>
   <p id="conta" class="nota"></p>
   <p id="notaSfondo" class="nota"></p>
   <label>Nome (facoltativo)<input id="nome" placeholder="Si compila da solo"></label>
   <label>Categoria<select id="categoria"></select></label>
   <fieldset id="colori"><legend>Colore: <span id="nomeColore">da scegliere</span></legend></fieldset>
   <label>Stagione<select id="stagione"><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select></label>
-  <fieldset id="stili"><legend>Stile (anche più di uno)</legend></fieldset>
+  <fieldset id="stili"><legend>Stile (almeno uno)</legend></fieldset>
   <label class="cartaCuore"><input type="checkbox" id="preferito"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>Capo preferito</label>
   <fieldset><legend>Non abbinare con</legend><div class="chips" id="nonCon" style="margin:0 0 6px"></div><button type="button" id="aggiungiNonCon">＋ Scegli capi</button></fieldset>
   <details class="aiuto" id="avanzate"><summary>Avanzate</summary>
     <label class="interruttore"><input type="checkbox" id="senzaSfondo" checked>Uniforma la foto</label>
     <p class="nota">Ritaglia il capo e lo centra su fondo bianco. Riesce solo se lo sfondo è a tinta unita.</p></details>
-  <button type="button" id="elimina" class="pericolo">Elimina capo</button>
+  <button type="button" id="elimina" class="pericolo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Elimina capo</button>
   <div class="riga salvaRiga">
     <button type="button" id="salta">Salta</button>
     <button class="primary azione" id="salva">Salva</button>
@@ -605,14 +650,14 @@ const CATEGORIE=['Top','Bottom','Abito','Maglia','Giacca','Scarpe','Accessori','
 const STILI=['Casual','Smart casual','Ufficio','Elegante','Sport'];
 const ICONE_SCELTE={
   Auto:'<path d="M8 3v2M3 8h2M4.5 4.5L6 6M12 6a4 4 0 0 0-6 4M9 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1A3 3 0 0 0 9 20z"/>',
-  Tutte:'<path d="M20 12a8 8 0 1 1-3-6M17 2v4h-4"/>',
+  Tutte:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/>',
   'Primavera/Estate':'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
   'Autunno/Inverno':'<path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9M9 4l3 2 3-2M9 20l3-2 3 2"/>',
   Qualsiasi:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
-  Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 3 4-3 5 4-2 4-2-1v9H7v-9l-2 1-2-4zM12 7v13"/>',
+  Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.34';
+const VERSIONE='0.35';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -643,6 +688,7 @@ const salvaStato=()=>(revisione++,tx('readwrite',s=>s.put(stato),'dati').catch((
 async function carica(){capi=(await tx('readonly',s=>s.getAll())).map(norm);
   stato={...vuotoStato(),...await tx('readonly',s=>s.get('stato'),'dati')};revisione++;disegna();outfit=null;storia=[];mostraVista(!capi.length&&vista==='vOutfit'?'vArmadio':vista);
   uniformaTutte().then(async n=>{await preparaMiniature();if(n){revisione++;mostraVista(vista)}})}
+const NOME=c=>c==='Bottom'?'Pantaloni':c;
 const RIPIANI={Giacca:'Giacche',Maglia:'Maglie',Top:'Top',Abito:'Abiti',Bottom:'Pantaloni e gonne',Scarpe:'Scarpe',Accessori:'Accessori',Altro:'Altro'};
 function tessera(c,conNome){
   const b=document.createElement('button');b.className='tessera';b.setAttribute('aria-label',c.nome+(c.preferito?', preferito':''));b.dataset.id=c.id;
@@ -666,7 +712,7 @@ function disegna(){
     const b=bottone('',()=>{filtro=c;disegna()}),tondo=elemento('span','');tondo.className='cerchio';
     if(c==='Tutti')tondo.innerHTML=icona('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>');
     else{const ultimo=capi.filter(x=>x.categoria===c).at(-1);if(ultimo)tondo.append(miniatura(ultimo))}
-    if(c===filtro)b.className='scelto';b.setAttribute('aria-pressed',c===filtro);b.append(tondo,elemento('span',c));return b}));
+    if(c===filtro)b.className='scelto';b.setAttribute('aria-pressed',c===filtro);b.append(tondo,elemento('span',NOME(c)));return b}));
   $('filtri').scrollLeft=prima;
   const attivo=(t,f)=>{const b=bottone(t+'  ✕',()=>{f();disegna()});b.className='primary';return b};
   $('filtriArm').replaceChildren(...[soloCuore&&attivo('Preferiti',()=>soloCuore=false),soloDimenticati&&attivo('Non messi da un mese',()=>soloDimenticati=false)].filter(Boolean));
@@ -722,7 +768,7 @@ function bolle(c,origine,azioni){
   foto.animate([{transform:`translate(${da.left+da.width/2-a.left-a.width/2}px,${da.top+da.height/2-a.top-a.height/2}px) scale(${k})`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.25,1.1,.35,1)'});
 }
 function apriBolla(c,origine){
-  bolle(c,origine,[[c.preferito?'Non preferito':'Preferito',CUORE,()=>preferisci(c)],['Modifica','<path d="M4 20h4L19 9l-4-4L4 16z"/>',()=>modifica(c)],
+  bolle(c,origine,[[c.preferito?'Preferito':'Preferisci',CUORE,()=>preferisci(c)],['Modifica','<path d="M4 20h4L19 9l-4-4L4 16z"/>',()=>modifica(c)],
     ['Non abbinare','<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',()=>nonAbbinare(c)],['Elimina',CESTINO,()=>eliminaCapo(c)]]);
   if(c.preferito)$('bolla').querySelector('.pallina svg').setAttribute('fill','currentColor');
 }
@@ -740,8 +786,9 @@ function disegnaCapo(c){
   const indietro=bottone('',()=>$('capoDlg').close());indietro.className='tondo';indietro.innerHTML=icona('<path d="M15 5l-7 7 7 7"/>');indietro.setAttribute('aria-label','Indietro');indietro.style.left='16px';
   const grande=miniatura(c);grande.src=c.immagine||'icon.png';foto.append(grande,indietro);
   const corpo=document.createElement('div');corpo.className='capo-corpo';
-  const et=elemento('p',[c.categoria,c.colore,...c.stili,c.stagione==='Tutte'?'Tutte le stagioni':c.stagione].filter(Boolean).join(' · '));et.className='dati';
-  if(COLORI[c.colore])et.prepend(pallino(c.colore));
+  const et=elemento('p',NOME(c.categoria)+(c.colore?' · ':''));et.className='dati';
+  if(COLORI[c.colore])et.append(pallino(c.colore));
+  et.append([c.colore,...c.stili,c.stagione==='Tutte'?'Tutte le stagioni':c.stagione].filter(Boolean).join(' · '));
   const g=stato.indossati[c.id],giorni=g?Math.round((new Date(oggi())-new Date(g))/864e5):null;
   const quanto=elemento('p',g===undefined?'Non ancora segnato come indossato.':giorni<=0?'Indossato oggi.':giorni===1?'Indossato ieri.':'Messo l’ultima volta '+giorni+' giorni fa.');quanto.className='nota';
   const escluse=document.createElement('div');escluse.className='escluse';
@@ -769,7 +816,7 @@ function modifica(c){
   for(const i of $('colori').querySelectorAll('input'))i.checked=!!c&&c.colore===i.value;nomeColore();
   daAggiungere=[];$('conta').textContent='';$('salta').hidden=true;$('foto').multiple=!c;
   for(const i of $('stili').querySelectorAll('input'))i.checked=!!c&&c.stili.includes(i.value);
-  $('preferito').checked=!!(c&&c.preferito);$('senzaSfondo').checked=!c||!!c.originale;mostra(c&&c.immagine||'');$('elimina').hidden=!c;$('titoloScheda').textContent=c?'Modifica capo':'Nuovo capo';$('avanzate').open=false;$('testoPrompt').hidden=true;$('copia').textContent=c?'Copia prompt':'1. Copia prompt';$('apriGemini').textContent=c?'Apri Gemini':'2. Apri Gemini';$('passiFoto').firstElementChild.hidden=!!c;c?$('avanzate').append($('passiFoto')):$('form').querySelector('.scatta').before($('passiFoto'));document.querySelector('.invito').textContent=c?'Cambia la foto':'3. Carica la foto (anche più di una)';$('scheda').showModal();
+  $('preferito').checked=!!(c&&c.preferito);$('senzaSfondo').checked=!c||!!c.originale;mostra(c&&c.immagine||'');$('elimina').hidden=!c;$('titoloScheda').textContent=c?'Modifica capo':'Nuovo capo';$('avanzate').open=false;$('testoPrompt').hidden=true;$('copia').textContent='Copia le istruzioni';$('gemini').hidden=true;$('apriGem').setAttribute('aria-expanded',false);c?$('avanzate').append($('passiFoto')):$('form').querySelector('.scatta').after($('passiFoto'));document.querySelector('.invito').textContent=c?'Cambia la foto':'Carica la foto (anche più di una)';$('scheda').showModal();
 }
 function riduci(file){return new Promise((ok,ko)=>{const url=URL.createObjectURL(file),i=new Image();
   i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');
@@ -788,6 +835,7 @@ $('aggiungiNonCon').onclick=()=>scegli({titolo:'Non abbinare con',multiplo:true,
   categorie:CATEGORIE.filter(k=>k!==$('categoria').value),fatto:ids=>{nonCon=ids;disegnaNonCon()}});
 const nomeColore=()=>{$('nomeColore').textContent=$('colori').querySelector('input:checked')?.value||'da scegliere'};
 $('colori').addEventListener('change',nomeColore);
+$('apriGem').onclick=()=>{const g=$('gemini');g.hidden=!g.hidden;$('apriGem').setAttribute('aria-expanded',!g.hidden)};
 $('copia').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copia').textContent='Copiato ✓'}catch{const t=$('testoPrompt');t.hidden=false;t.value=PROMPT;t.select()}};
 let coloreAuto=false;
 // toglie uno sfondo a tinta unita e ritaglia; null se lo sfondo non si riconosce
@@ -871,7 +919,10 @@ async function mettiSfondo(){
 $('senzaSfondo').onchange=mettiSfondo;
 $('sfondoTutte').onclick=async()=>{const b=$('sfondoTutte');b.disabled=true;b.textContent='Lavoro…';
   for(const c of capi)delete c.forma;const n=await uniformaTutte();await carica();b.disabled=false;b.textContent='Uniforma le foto';alert('Foto uniformate: '+n)};
-$('ripristinaFoto').onclick=async()=>{let n=0;for(const c of capi.filter(c=>c.originale)){const {originale,...x}=c;await tx('readwrite',s=>s.put({...x,immagine:originale,forma:1}));n++}await carica();alert('Ripristinate '+n+' foto')};
+$('ripristinaFoto').onclick=async()=>{let n=0;const l=capi.filter(c=>c.originale);
+  if(!l.length){alert('Non ci sono foto da rimettere');return}
+  if(!await chiedi('Rimettere le foto originali a '+l.length+' capi? Tornano con lo sfondo di partenza.','Rimetti'))return;
+  for(const c of l){const {originale,...x}=c;await tx('readwrite',s=>s.put({...x,immagine:originale,forma:1}));n++}await carica();alert('Ripristinate '+n+' foto')};
 // colore prevalente della foto, ignorando lo sfondo chiaro
 function coloreDaImmagine(src){return new Promise(ok=>{const i=new Image();i.onload=()=>{
   const c=document.createElement('canvas');c.width=c.height=60;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,60,60);g.drawImage(i,0,0,60,60);
@@ -896,17 +947,18 @@ $('foto').onchange=async e=>{const l=[...e.target.files];if(!l.length)return;
   else await leggi(l[0])};
 $('salta').onclick=successiva;
 $('scheda').onclose=()=>{daAggiungere=[]};
+function manca(el,testo){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('manca');setTimeout(()=>el.classList.remove('manca'),2500);avvisa(testo)}
 $('form').onsubmit=async e=>{e.preventDefault();
   const c={id:corrente?corrente.id:Date.now()+'-'+Math.random().toString(36).slice(2),immagine};
   for(const k of ['nome','categoria','stagione'])c[k]=$(k).value.trim();
   const scelto=$('colori').querySelector('input:checked');c.colore=scelto?scelto.value:'';
-  if(!c.colore){alert('Scegli un colore');return}
+  if(!c.colore){manca($('colori'),'Scegli un colore');return}
   c.preferito=$('preferito').checked;
   if(fotoTaglio&&immagine===fotoTaglio)c.originale=fotoOrig;
   c.forma=1;
-  if(!c.nome){const base=c.categoria+' '+c.colore.toLowerCase();let n=1;c.nome=base;while(capi.some(x=>x.id!==c.id&&x.nome===c.nome))c.nome=base+' '+(++n)}
+  if(!c.nome){const base=NOME(c.categoria)+' '+c.colore.toLowerCase();let n=1;c.nome=base;while(capi.some(x=>x.id!==c.id&&x.nome===c.nome))c.nome=base+' '+(++n)}
   c.stili=[...$('stili').querySelectorAll('input:checked')].map(i=>i.value);
-  if(!c.stili.length){alert('Scegli almeno uno stile');return}
+  if(!c.stili.length){manca($('stili'),'Scegli almeno uno stile');return}
   $('salva').disabled=true;
   try{await tx('readwrite',s=>s.put(c));
     stato.vietate=[...stato.vietate.filter(k=>!k.split('|').includes(c.id)),...nonCon.filter(x=>x!==c.id).map(x=>kCoppia(c.id,x))];
@@ -927,6 +979,7 @@ $('importa').onchange=async e=>{const f=e.target.files[0];if(!f)return;
     const d=JSON.parse(testo);
     fase='controllo dei capi';
     if(!Array.isArray(d.capi)||!d.capi.every(c=>c&&typeof c.id==='string'&&typeof c.nome==='string'))throw new Error('elenco dei capi mancante o incompleto');
+    if(capi.length&&!await chiedi('Importare il file?\n\nOutfit salvati, calendario e viaggi di questo telefono vengono sostituiti con quelli del file. I capi si aggiungono.','Importa')){e.target.value='';return}
     fase='salvataggio';
     if(!db)throw new Error("archivio non aperto: chiudi tutte le schede dell'app e riaprila");
     await tx('readwrite',s=>{d.capi.forEach(c=>s.put(norm(c)))});
@@ -938,7 +991,7 @@ $('importa').onchange=async e=>{const f=e.target.files[0];if(!f)return;
 
 // --- Outfit ---
 let prova={},base='auto',modoMaglia='auto';
-let vista='vOutfit',domani=false,storia=[],outfit=null,coda=[],blocchi={};
+let vista=(document.body.classList.add('oggi'),'vOutfit'),domani=false,storia=[],outfit=null,coda=[],blocchi={};
 const ORDINE=['Giacca','Maglia','Abito','Top','Bottom','Scarpe','Accessori'];
 const oggi=()=>new Date().toLocaleDateString('sv');
 const chiave=o=>Object.values(o).map(c=>c.id).sort().join('+');
@@ -1046,8 +1099,8 @@ function ricentra(){for(const r of document.querySelectorAll('.riga-capo')){cons
   const i=[...s.children].findIndex(x=>x.getAttribute('aria-label')===c?.nome);if(i>=0)centra(s,i)}}
 function mancano(lista){
   const n=c=>lista(c).length,m=[];
-  if(!n('Scarpe'))m.push('scarpe');
-  if(!n('Abito')&&(!n('Top')||!n('Bottom')))m.push(!n('Top')&&!n('Bottom')?'un abito, o un top e un bottom':!n('Top')?'un top (o un abito)':'un bottom (o un abito)');
+  if(!n('Scarpe'))m.push('delle scarpe');
+  if(!n('Abito')&&(!n('Top')||!n('Bottom')))m.push(!n('Top')&&!n('Bottom')?'un abito, oppure un top e dei pantaloni':!n('Top')?'un top (o un abito)':'pantaloni o una gonna (o un abito)');
   return m;
 }
 // scheda di un outfit, uguale dappertutto: capi in colonna, azioni sotto, il resto nel menu ⋯
@@ -1061,13 +1114,13 @@ function scheda({titolo,ids,tocca,azioni=[],voci=[],bloccati={}}){
   if(!pezzi.children.length)pezzi.textContent='Capi eliminati';
   const presenti=capiDi(ids).map(c=>c.id);
   if(coppieVietate(presenti).length){const p=elemento('p','Contiene due capi che hai scelto di non abbinare.');p.className='nota';d.append(p)}
-  if(presenti.length>1)voci=[...voci,['Non abbinare due capi…',()=>escludiDa(presenti)]];
+  if(presenti.length>1){voci=[...voci,['Non abbinare due capi…',()=>escludiDa(presenti)]];voci.sort((a,b)=>/^Elimina/.test(a[0])-/^Elimina/.test(b[0]))}
   const piede=riga(...azioni);
   if(voci.length){const m=bottone('',()=>apriMenu(voci));m.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');m.className='menu';m.setAttribute('aria-label','Altre azioni');piede.append(m)}
   d.append(pezzi,piede);return d;
 }
-function escludiDa(ids){
-  const l=capiDi(ids),voci=l.flatMap((a,n)=>l.slice(n+1).filter(b=>!vietati(a.id,b.id)).map(b=>[a.nome+' ✕ '+b.nome,()=>
+function escludiDa(ids,solo){
+  const l=capiDi(ids),voci=l.flatMap((a,n)=>l.slice(n+1).filter(b=>!vietati(a.id,b.id)&&(!solo||a.id===solo||b.id===solo)).map(b=>[solo?'Mai con '+(a.id===solo?b:a).nome:a.nome+' ✕ '+b.nome,()=>
     annullabile('Non verranno più proposti insieme',()=>{stato.vietate.push(kCoppia(a.id,b.id));salvaStato();coda=[];storia=[];
       if(vista==='vOutfit'){if(outfit&&!ammesso(outfit)){outfit=null;prossima()}else disegnaOutfit();disegnaOggi()}
       if(vista==='vArmadio')disegna();if(vista==='vValigia')disegnaValigia();if($('giornoDlg').open)disegnaGiorno()})]));
@@ -1076,13 +1129,13 @@ function escludiDa(ids){
 // le finestrelle si chiudono anche toccando fuori
 function toccoFuori(d){d.addEventListener('click',e=>{const r=d.getBoundingClientRect();
   if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()})}
-for(const id of ['menu','fotoDlg'])toccoFuori($(id));
+toccoFuori($('menu'));
 let toccato=null;
 addEventListener('pointerdown',e=>{const b=e.target.closest?.('button,label');if(b&&!b.closest('#menu'))toccato={r:b.getBoundingClientRect(),t:Date.now()}},true);
 const ICONE_MENU=[[/Condividi/,'M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1'],[/Modifica/,'M4 20h4L19 9l-4-4L4 16z'],[/precedente/,'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3'],
   [/Non mi piace/,'M7 13V4h10l3 8v2h-6l1 5a2 2 0 0 1-3 1l-4-7H4V4h3'],[/Elimina/,'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13'],[/Apri/,'M5 12h14M13 6l6 6-6 6'],[/domani/i,'M4 6h16v15H4zM4 11h16M9 3v5M15 3v5'],
   [/calendario/i,'M4 6h16v15H4zM4 11h16M9 3v5M15 3v5'],[/preferiti/,'M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-3 4.500 4.500 0 0 1 8 3c0 6-8 11-8 11z'],[/da un mese/,'M12 7v5l3 3M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
-  [/abbinar/i,'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12']];
+  [/abbinar|^Mai con/i,'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12']];
 function apriMenu(voci){
   const d=$('menu');
   d.replaceChildren(...voci.map(([t,f])=>{const attivo=t.startsWith('✓ '),nome=attivo?t.slice(2):t,b=bottone('',()=>{d.close();f()});
@@ -1130,11 +1183,12 @@ $('chiudiAcc').onclick=()=>$('acc').close();
 $('fattoAcc').onclick=()=>{$('acc').close();accFine([...accBase,...accScelti])};
 function nonMiPiace(){
   const id=chiave(outfit);
-  if(stato.preferiti.some(f=>f.id===id)){alert('È tra gli outfit salvati: togli prima il cuore.');return}
-  premia(outfit,-1);stato.bocciati.push(id);salvaStato();coda=coda.filter(o=>chiave(o)!==id);prossima();storia.pop();
+  if(stato.preferiti.some(f=>f.id===id)){alert('È tra gli outfit salvati: togli prima il segnalibro.');return}
+  annullabile('Non te lo ripropongo',()=>{premia(outfit,-1);stato.bocciati.push(id);salvaStato();coda=coda.filter(o=>chiave(o)!==id);prossima();storia.pop()});
 }
 const PESI_RIGA={Giacca:1.2,Maglia:1.1,Abito:2.3,Top:1.1,Bottom:1.4,Scarpe:1};
 const icona=d=>'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const SALVA='<path d="M6 4h12v16l-6-4-6 4z"/>';
 const CUORE='<path d="M12 20s-8-4.900-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6.100-8 11-8 11z"/>';
 // l'outfit che si sta guardando, comprese le prove non ancora confermate
 const effettivo=()=>({...outfit,...prova});
@@ -1153,7 +1207,7 @@ function strato(cat){
 const STRATI={Giacca:'<path d="M9 3 4 6 3 20h5v-9M15 3l5 3 1 14h-5v-9M8 20h8M9 3l3 7 3-7M12 10v10"/>',
   Maglia:'<path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 3-7 3-8 0z"/>',Abito:'<path d="M9 3v4l1 3-5 11h14l-5-11 1-3V3M10 10h4"/>'};
 function disegnaLivelli(){
-  const l=['Giacca','Maglia','Abito'].filter(c=>outfit?.[c]||adatti(c).length).map(c=>{const acceso=!!outfit?.[c],b=bottone('',()=>{navigator.vibrate?.(8);strato(c);
+  const l=['Giacca','Maglia','Abito'].filter(c=>outfit?.[c]||adatti(c).length).map(c=>{const acceso=!!outfit?.[c],b=bottone('',()=>{navigator.vibrate?.(8);strato(c);if(outfit)avvisa(c==='Abito'?(outfit.Abito?'Abito intero':'Top e pantaloni'):(outfit[c]?'Con la ':'Senza ')+c.toLowerCase());
       $('livelli').querySelector('[data-c="'+c+'"]')?.animate([{scale:.85},{scale:1.08},{scale:1}],{duration:240})});
     b.className='strato'+(acceso?' acceso':'');b.dataset.c=c;b.setAttribute('aria-pressed',acceso);b.innerHTML=icona(STRATI[c])+'<span>'+c+'</span>';return b});
   const strumento=(id,nome,d,f)=>{const b=bottone('',f);b.id=id;b.className='strumento';b.setAttribute('aria-label',nome);b.innerHTML=icona(d);return b};
@@ -1195,50 +1249,58 @@ function segnaProva(){
   const si=Object.keys(prova).length>0;a.hidden=si;c.hidden=!si;
 }
 function altreAzioni(){const ids=idsDi(effettivo());apriMenu([
-    ['Condividi',()=>condividi(nomeQuando(quando()),ids)],
+    ['Condividi',()=>condividi(nomeQuando(quando()),ids,quando())],
     ['Modifica',()=>componi('Modifica outfit',ids,nuovi=>{outfit=comeOutfit(senzaAcc(capiDi(nuovi)));blocchi={};coda=[];disegnaOutfit()})],
     ['Proposta precedente',precedente],['Non mi piace',()=>{outfit=effettivo();nonMiPiace()}]])}
 function menuCapo(c,cat,origine){
   const o=effettivo(),ids=idsDi(o);
-  bolle(c,origine,[['Scegli tra tutti','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',()=>scegli({titolo:'Cambia '+cat,categorie:[cat],scelti:[c.id],con:ids,fatto:id=>{
+  bolle(c,origine,[['Scegli tra tutti','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',()=>scegli({titolo:'Cambia '+NOME(cat).toLowerCase(),categorie:[cat],scelti:[c.id],con:ids,fatto:id=>{
       prova={};outfit={...o,[cat]:capi.find(k=>k.id===id)};if(blocchi[cat])blocchi[cat]=outfit[cat];coda=[];disegnaOutfit()}})],
     [blocchi[cat]?'Sblocca':'Tieni fisso','<path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/>',()=>bloccaCapo(c,cat)],
-    ['Non abbinare','<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',()=>{outfit=o;prova={};disegnaOutfit();escludiDa(ids)}]]);
+    ['Non abbinare','<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',()=>{outfit=o;prova={};disegnaOutfit();escludiDa(ids,c.id)}]]);
 }
 function disegnaCuore(){
   const b=$('cuore');if(!b||!outfit)return;const salvato=stato.preferiti.some(f=>f.id===chiave(effettivo()));
-  b.innerHTML=icona(CUORE);b.setAttribute('aria-pressed',salvato);b.firstChild.setAttribute('fill',salvato?'#5a1f30':'none');
+  b.innerHTML=icona(SALVA);b.setAttribute('aria-pressed',salvato);b.firstChild.setAttribute('fill',salvato?'#5a1f30':'none');
 }
 // le strisce entrano una dopo l'altra, da destra o da sinistra
 function scivola(verso){
   document.querySelectorAll('#righe .riga-capo:not(.bloccata)').forEach((r,i)=>r.animate([{transform:'translateX('+verso*48+'px)',opacity:0},{transform:'none',opacity:1}],{duration:220,delay:i*35,easing:'cubic-bezier(.2,.9,.3,1.1)',fill:'backwards'}));
 }
+function disegnaAiuto(){$('aiutoOggi').hidden=!outfit||!!stato.aiuto}
+$('hoCapito').onclick=()=>{stato.aiuto=true;salvaStato();disegnaAiuto()};
 function disegnaOutfit(){
   prova={};disegnaLivelli();
-  if(!outfit){const p=elemento('p','');const manca=mancano(adatti);
-    p.textContent='Nessun outfit possibile. '+(manca.length?'Mancano: '+manca.join(', ')+' per questo stile e stagione.':'I capi non hanno uno stile in comune, gli abbinamenti che hai escluso non lasciano combinazioni, o i capi bloccati non si combinano.');
-    const b=bottone('Sblocca tutto',()=>{blocchi={};base='auto';modoMaglia='auto';$('fGiacca').value='auto';rigenera()});$('outfit').replaceChildren(p,b);return}
+  $('livelli').hidden=!capi.length;disegnaAiuto();
+  if(!outfit){const p=elemento('p',''),manca=mancano(adatti);
+    const filtrato=$('fStile').value!=='Qualsiasi'||$('fStagione').value!=='Auto';
+    const fissato=Object.keys(blocchi).length>0||base!=='auto'||modoMaglia!=='auto'||$('fGiacca').value!=='auto';
+    p.textContent=!capi.length?'Aggiungi i primi capi: un top, dei pantaloni e delle scarpe. Poi qui trovi l’outfit del giorno.':
+      manca.length?'Per un outfit mancano: '+manca.join(', ')+(filtrato?' con questo stile e stagione.':'.'):'Con questi capi non riesco a comporre un outfit: controlla gli abbinamenti esclusi e gli stili.';
+    const nodi=[p,primario('Aggiungi un capo',()=>modifica(null))];
+    if(capi.length&&(filtrato||fissato))nodi.push(bottone('Togli filtri e blocchi',()=>{blocchi={};base='auto';modoMaglia='auto';$('fGiacca').value='auto';$('fStile').value='Qualsiasi';$('fStagione').value='Auto';sincroScelte();rigenera()}));
+    $('outfit').replaceChildren(...nodi);return}
   const righe=document.createElement('div');righe.id='righe';
   const l=ORDINE.filter(c=>outfit[c]).map(striscia);righe.append(...l);
   const azioni=document.createElement('div');azioni.className='azioni';
   const cuore=bottone('',()=>{const o=effettivo(),ids=idsDi(o),id=chiave(o),n=stato.preferiti.findIndex(f=>f.id===id);
     if(n<0){stato.preferiti.push({id,ids});premia(o,2);stato.bocciati=stato.bocciati.filter(x=>x!==id)}else{stato.preferiti.splice(n,1);premia(o,-2)}
-    salvaStato();disegnaCuore();$('cuore').animate([{scale:1},{scale:1.25},{scale:1}],{duration:260})});cuore.id='cuore';cuore.setAttribute('aria-label','Salva outfit');
+    salvaStato();disegnaCuore();avvisa(n<0?'Salvato in Armadio › Salvati':'Tolto dai salvati');$('cuore').animate([{scale:1},{scale:1.25},{scale:1}],{duration:260})});cuore.id='cuore';cuore.setAttribute('aria-label','Salva outfit');
   const ok=primario('',()=>{navigator.vibrate?.(12);outfit=effettivo();const ids=idsDi(outfit);disegnaOutfit();metto(quando(),ids)});ok.id='lometto';
   ok.innerHTML=icona('<path d="M5 12l5 5 9-10"/>')+(domani?'Metto domani':'Lo metto');
   const mescolaB=bottone('',()=>{navigator.vibrate?.(8);prossima();
     $('altra')?.firstChild.animate([{rotate:'-200deg'},{rotate:'0deg'}],{duration:320,easing:'ease-out'});scivola(1)});mescolaB.innerHTML=icona('<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>');mescolaB.id='altra';mescolaB.setAttribute('aria-label','Un altro outfit');
   azioni.append(cuore,ok,mescolaB);
   const conferma=document.createElement('div');conferma.className='conferma';conferma.hidden=true;
-  const tieni=primario('Tieni',()=>{outfit=effettivo();for(const k in blocchi)blocchi[k]=outfit[k];coda=[];disegnaOutfit()});tieni.className='primary tieni';
-  conferma.append(bottone('↺ Prima',()=>{disegnaOutfit()}),tieni);
+  const tieni=primario('Usa questo',()=>{outfit=effettivo();for(const k in blocchi)blocchi[k]=outfit[k];coda=[];disegnaOutfit()});tieni.className='primary tieni';
+  conferma.append(bottone('↺ Annulla',()=>{disegnaOutfit()}),tieni);
   $('outfit').replaceChildren(righe,azioni,conferma);disegnaCuore();
   for(const r of l)centra(r.firstChild,r.partenza);
   salvaProposta();disegnato=firmaOggi();
 }
 function disegnaSalvati(){
   const lista=stato.preferiti.filter(f=>capiDi(f.ids).length===f.ids.length);
-  if(!lista.length){$('salvati').replaceChildren(elemento('p','Nessun outfit salvato. Tocca il cuore su un outfit.'));return}
+  if(!lista.length){$('salvati').replaceChildren(elemento('p','Nessun outfit salvato. Tocca il segnalibro su un outfit.'));return}
   $('salvati').replaceChildren(...lista.map(f=>{
     const apriProposta=()=>{domani=false;blocchi={};coda=[];storia=[];$('fGiacca').value='auto';$('fStile').value='Qualsiasi';$('fStagione').value='Tutte';
       outfit=comeOutfit(senzaAcc(capiDi(f.ids)));dataOutfit=oggi();base='auto';modoMaglia='auto';mostraVista('vOutfit');scrollTo(0,0)};
@@ -1269,7 +1331,7 @@ function mostraVista(v,pronta){
     if(v==='vOutfit')percorso=[];else if(da!==v&&SEZIONI.includes(da))percorso=[...percorso.filter(x=>x!==da&&x!==v),da]}
   if(v==='vImpostazioni'&&vista!==v)vistaPrima=vista;
   if(v!==vista){$('toast')?.remove();$('avviso')?.remove()}
-  vista=v;setTimeout(sincroStoria);for(const s of ['vArmadio','vOutfit','vValigia','vCalendario','vImpostazioni'])$(s).hidden=s!==v;
+  vista=v;document.body.classList.toggle('oggi',v==='vOutfit');setTimeout(sincroStoria);for(const s of ['vArmadio','vOutfit','vValigia','vCalendario','vImpostazioni'])$(s).hidden=s!==v;
   for(const b of $('barra').children)b.className=b.dataset.v===(v==='vCalendario'?'vOutfit':v)?'primary':'';
   const posto=SEZIONI.indexOf(v==='vCalendario'?'vOutfit':v);$('barra').style.setProperty('--o',posto<0?0:1);if(posto>=0)$('barra').style.setProperty('--i',posto);
   $('aggiungi').hidden=v!=='vArmadio'||vistaSalvati;iconaOggi();
@@ -1370,7 +1432,7 @@ function stagioni(testo,valore,cambia){const d=menu(testo,['Auto','Tutte','Prima
 function ingresso(testo,tipo,valore,cambia){const l=elemento('label',testo),i=document.createElement('input');i.type=tipo;
   if(tipo==='checkbox'){i.checked=valore;l.className='interruttore';l.prepend(i);i.onchange=()=>cambia(i.checked)}else{i.value=valore;i.oninput=()=>cambia(i.value);l.append(i)}return l}
 function menu(testo,voci,valore,cambia){const d=document.createElement('div');d.className='campo';
-  d.append(elemento('span',testo),scelte(voci,String(valore),k=>{cambia(k);disegnaValigia()}));return d}
+  const c=scelte(voci,String(valore),k=>{cambia(k);disegnaValigia()});c.className='chips riquadri testo n'+Math.min(4,voci.length);d.append(elemento('span',testo),c);return d}
 function riga(...figli){const d=document.createElement('div');d.className='riga';d.append(...figli);return d}
 const primario=(t,f)=>{const b=bottone(t,f);b.className='primary';return b};
 function disegnaValigia(){
@@ -1401,9 +1463,10 @@ function calendarioDate(w){
   const box=document.createElement('div');box.className='date';
   const testa=document.createElement('div');testa.className='mesi';
   const nome=primo.toLocaleDateString('it-IT',{month:'long',year:'numeric'});
-  testa.append(bottone('‹',()=>gira(-1)),elemento('b',nome[0].toUpperCase()+nome.slice(1)),bottone('›',()=>gira(1)));
+  const freccia=(d,t,v)=>{const b=bottone('',()=>gira(v));b.innerHTML=icona(d);b.setAttribute('aria-label',t);return b};
+  testa.append(freccia('<path d="M15 5l-7 7 7 7"/>','Mese prima',-1),elemento('b',nome[0].toUpperCase()+nome.slice(1)),freccia('<path d="M9 5l7 7-7 7"/>','Mese dopo',1));
   const g7=document.createElement('div');g7.className='griglia7';
-  g7.append(...['L','M','M','G','V','S','D'].map(x=>elemento('small',x)));
+  g7.append(...['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map(x=>elemento('small',x)));
   for(let i=(primo.getDay()+6)%7;i>0;i--)g7.append(elemento('span',''));
   for(let d=1,fine=new Date(a,m,0).getDate();d<=fine;d++){const g=mese+'-'+String(d).padStart(2,'0');
     const b=bottone(String(d),()=>{if(!w.inizio||w.fine||g<w.inizio){w.inizio=g;w.fine=''}else w.fine=g;w.mese=mese;disegnaValigia()});
@@ -1438,8 +1501,8 @@ function passi(){
     b.className='giornoRiga';b.setAttribute('aria-expanded',w.apri===i);b.append(elemento('b',dataLunga(sposta(w.inizio,i),{weekday:'short',day:'numeric',month:'short'})),elemento('span',l.join(', ')||'nessuna'),elemento('i',w.apri===i?'⌄':'›'));return w.apri===i?[b,chips(l,x=>{w.stili[i]=alterna(l,x);disegnaValigia()})]:[b]});
   const altre=document.createElement('details');altre.className='altre';altre.open=!!w.altre;altre.ontoggle=()=>w.altre=altre.open;
   altre.append(elemento('summary','Altre opzioni'),stagioni('Stagione a destinazione',w.stagione,x=>w.stagione=x),
-    menu('Ogni top si usa al massimo in',[['1','1 giorno'],['2','2 giorni']],w.maxTop,x=>w.maxTop=x),
-    menu('Ogni bottom si usa al massimo in',[['1','1 giorno'],['2','2 giorni'],['3','3 giorni'],['5','5 giorni']],w.maxBottom,x=>w.maxBottom=x),
+    menu('Ogni top al massimo per',[['1','1 giorno'],['2','2 giorni']],w.maxTop,x=>w.maxTop=x),
+    menu('Pantaloni e gonne al massimo per',[['1','1 giorno'],['2','2 giorni'],['3','3 giorni'],['5','5 giorni']],w.maxBottom,x=>w.maxBottom=x),
     menu('Giacca',[['auto','Facoltativa'],['si','Sempre'],['no','Mai']],modoGiacca(w.giacca),x=>w.giacca=x),
     ...w.id?[ingresso('Mantieni gli outfit dei giorni invariati','checkbox',w.mantieni,x=>w.mantieni=x)]:[]);
   return [titolo,barra,elemento('b','Tutti i giorni'),
@@ -1501,7 +1564,7 @@ function pagina(v){
   altro.className='tondo nudo altroViaggio';altro.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');altro.setAttribute('aria-label','Azioni del viaggio');
   const quando=elemento('p',periodo(v)+(nelCal(v)&&!daConfermare?' · nel calendario':''));quando.className='nota';
   const linguette=document.createElement('div');linguette.className='giorni viaggioTab';
-  linguette.append(...[['outfit','Outfit'],['lista','Checklist '+fatti+'/'+lista.length]].map(([k,t])=>{const b=bottone(t,()=>{linguetta=k;disegnaValigia()});if(k===linguetta)b.className='primary';return b}));
+  linguette.append(...[['outfit','Outfit'],['lista','Valigia '+fatti+'/'+lista.length]].map(([k,t])=>{const b=bottone(t,()=>{linguetta=k;disegnaValigia()});if(k===linguetta)b.className='primary';return b}));
   const nodi=[testaPagina(v.nome,()=>{stato.aperta=null;salvaStato();disegnaValigia()},altro),quando,linguette];
   if(linguetta==='lista'){
     nodi.push(barraAvanti(fatti,lista.length));
@@ -1524,7 +1587,7 @@ function pagina(v){
   let x0=null,y0=0;giorno.ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY};
   giorno.ontouchend=e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))vai(n+(dx<0?1:-1))};
   const del=v.giorni.filter((x,i)=>nGiorno(x,i)===n),inValigia=new Set(lista.map(c=>c.id));
-  giorno.append(elemento('h3',nomeDi(n,{weekday:'long',day:'numeric',month:'long'})));
+  giorno.append(elemento('h3',nomeDi(n,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,x=>x.toUpperCase())));
   if(v.inizio&&v.luogo){aggiornaMeteo(v.luogo);const t=testoMeteo(v.luogo,sposta(v.inizio,n));if(t)giorno.append(elemento('p',v.luogo.nome+' '+t))}
   for(const g of del){
     const metti=ids=>{normalizza();if(!ids.length&&del.length>1)v.giorni=v.giorni.filter(x=>x!==g);else g.ids=ids;cambiato()};
@@ -1532,10 +1595,10 @@ function pagina(v){
     if(!capiDi(g.ids).length){const d=document.createElement('div');d.className='scheda-outfit';d.append(elemento('b',g.stile),riga(primario('Scegli l’outfit',modifica)));giorno.append(d);continue}
     const azioni=g.stile==='Extra'?[]:[bottone('↻ Altra proposta',()=>{const ids=altraProposta(v,g,n);if(ids)metti([...ids,...capiDi(g.ids).filter(c=>c.categoria==='Accessori').map(c=>c.id)]);else alert('Nessuna alternativa con questi limiti')})];
     giorno.append(scheda({titolo:g.stile,ids:g.ids,azioni,
-      tocca:c=>scegli({titolo:'Cambia '+c.categoria,categorie:[c.categoria],scelti:[c.id],inValigia,con:g.ids,fatto:id=>metti(g.ids.map(y=>y===c.id?id:y))}),
-      voci:[['Modifica',modifica],['Condividi',()=>condividi(nomeDi(n,{weekday:'long',day:'numeric',month:'long'}),g.ids)]]}))}
+      tocca:c=>scegli({titolo:'Cambia '+NOME(c.categoria).toLowerCase(),categorie:[c.categoria],scelti:[c.id],inValigia,con:g.ids,fatto:id=>metti(g.ids.map(y=>y===c.id?id:y))}),
+      voci:[['Modifica',modifica],['Condividi',()=>condividi(nomeDi(n,{weekday:'long',day:'numeric',month:'long'}),g.ids,v.inizio?sposta(v.inizio,n):oggi(),v.luogo||stato.casa)]]}))}
   if(!del.length)giorno.append(elemento('p','Nessun outfit per questo giorno.'));
-  giorno.append(riga(bottone('＋ Altro outfit',()=>componi(nomeDi(n)+' · altro outfit',[],ids=>{normalizza();v.giorni.push({n,stile:'Extra',ids});v.giorni.sort((a,b)=>a.n-b.n);cambiato()},false,inValigia))));
+  giorno.append(riga(bottone('＋ Aggiungi un outfit',()=>componi(nomeDi(n)+' · altro outfit',[],ids=>{normalizza();v.giorni.push({n,stile:'Extra',ids});v.giorni.sort((a,b)=>a.n-b.n);cambiato()},false,inValigia))));
   const frecce=riga();
   if(n>0)frecce.append(bottone('‹ '+nomeDi(n-1),()=>vai(n-1)));
   if(n<durata(v)-1)frecce.append(bottone(nomeDi(n+1)+' ›',()=>vai(n+1)));
@@ -1613,7 +1676,7 @@ function disegnaOggi(){
   const g=quando(),l=luogoIn(g),box=$('oggiBox'),nodi=[];
   meteoCalendario();
   for(const b of $('quandoBox').querySelectorAll('[data-d]'))b.className=!!b.dataset.d===domani?'primary':'';
-  const data=dataLunga(g,{weekday:'long',day:'numeric'});iconaOggi();$('titoloOggi').textContent=data[0].toUpperCase()+data.slice(1);
+  const data=dataLunga(g,{weekday:'long',day:'numeric',month:'long'});iconaOggi();$('titoloOggi').textContent=data[0].toUpperCase()+data.slice(1);
   const p=previsione(l,g),m=l&&stato.meteo[kLuogo(l)],ora=g===oggi()&&m?.adesso&&Date.now()-m.quando<3*36e5?m.adesso:null;
   if(l)$('meteoLuogo').textContent=l.nome+(p?' · '+ICONE.find(x=>(ora||p).codice<=x[0])[1]:'');
   else $('meteoLuogo').replaceChildren(bottone('Imposta la città per il meteo',()=>mostraVista('vImpostazioni')));
@@ -1621,7 +1684,7 @@ function disegnaOggi(){
   const piani=(stato.piani[g]||[]).filter(ids=>capiDi(ids).length).length,fatti=(stato.diario[g]||[]).length;
   if(piani)nodi.push(bottone('Pianificato: '+piani+' ›',()=>apriGiorno(g)));
   if(fatti)nodi.push(bottone('Indossati: '+fatti+' ›',()=>apriGiorno(g)));
-  if(viaggioIn(g))nodi.push(bottone(tuttoArmadio?'Tutto l’armadio':'Solo valigia',()=>{tuttoArmadio=!tuttoArmadio;disegnaOggi();rigenera()}));
+  if(viaggioIn(g)){const d=elemento('span','');d.className='daDove';d.append(...[['Solo valigia',false],['Tutto l’armadio',true]].map(([t,v])=>{const b=bottone(t,()=>{if(tuttoArmadio===v)return;tuttoArmadio=v;disegnaOggi();rigenera()});if(tuttoArmadio===v)b.className='primary';return b}));nodi.unshift(d)}
   if(capi.length>=10&&(!stato.ultimoBackup||Date.now()-stato.ultimoBackup>14*864e5))nodi.push(bottone('Fai il backup',()=>{esporta();disegnaOggi()}));
   box.replaceChildren(...nodi);
 }
@@ -1689,7 +1752,7 @@ function cuoreDi(ids,dopo){
   const l=capiDi(ids),o=comeOutfit(l),id=chiave(o),pos=stato.preferiti.findIndex(f=>f.id===id);
   const b=bottone('',()=>{if(pos<0){stato.preferiti.push({id,ids:l.map(c=>c.id)});premia(o,2);stato.bocciati=stato.bocciati.filter(x=>x!==id)}
     else{stato.preferiti.splice(pos,1);premia(o,-2)}dopo()});
-  b.innerHTML=icona(CUORE);b.firstChild.setAttribute('fill',pos<0?'none':'#6e2f45');b.setAttribute('aria-label','Salva outfit');b.setAttribute('aria-pressed',pos>=0);return b;
+  b.innerHTML=icona(SALVA);b.firstChild.setAttribute('fill',pos<0?'none':'#5a1f30');b.setAttribute('aria-label','Salva outfit');b.setAttribute('aria-pressed',pos>=0);return b;
 }
 // se un outfit pianificato cambia, la valigia che l'ha messo in calendario continua a riconoscerlo
 function seguiLegame(g,vecchia,nuova){
@@ -1710,7 +1773,7 @@ function voce(g,ids,n,mappa){
     if(mappa===stato.diario){togli(mappa,g,n);registra(g,nuovi)}
     else{mappa[g][n]=nuovi;seguiLegame(g,firma(ids),firma(nuovi))}
     aggiorna()})]);
-  if(capiDi(ids).length)voci.push(['Condividi',()=>condividi(nomeQuando(g),ids)]);
+  if(capiDi(ids).length)voci.push(['Condividi',()=>condividi(nomeQuando(g),ids,g)]);
   voci.push(['Elimina',()=>annullabile('Outfit eliminato',()=>{if(piano)seguiLegame(g,firma(ids),'');togli(mappa,g,n);aggiorna()})]);
   return scheda({titolo:piano?'Pianificato':'Indossato',ids,azioni,voci});
 }
@@ -1732,6 +1795,7 @@ function disegnaCalendario(data){
     v.append(elemento('small',voci.length>1?'Outfit '+(i+1)+' · '+tipo.toLowerCase():tipo),fotoDi(ids));nodi.push(v)});
   if(stato.foto[g]){const f=fotoReali(g);f.onclick=()=>apriGiorno(g);nodi.push(f)}
   if(!voci.length){const p=elemento('p',g<oggi()?'Niente segnato in questo giorno.':'Nessun outfit pianificato.');p.className='nota';nodi.push(p)}
+  {const p=elemento('p','Tocca di nuovo il giorno per aprirlo.');p.className='nota';nodi.push(p)}
   if(!voci.length){const b=bottone(g>oggi()?'Pianifica':'Aggiungi outfit',()=>apriGiorno(g));b.className='primary azione';nodi.push(b)}
   $('dettaglio').replaceChildren(...nodi);
 }
@@ -1767,14 +1831,14 @@ $('eliminaFoto').onclick=()=>{const {g,r}=fotoAperta;$('fotoDlg').close();
 function disegnaGiorno(){
   $('fotoGiorno').replaceChildren(...sezioneFoto(giornoAperto));
   const g=giornoAperto,voci=[...(stato.diario[g]||[]).map((v,i)=>voce(g,v,i,stato.diario)),...(stato.piani[g]||[]).map((v,i)=>voce(g,v,i,stato.piani))];
-  $('titoloGiorno').textContent=dataLunga(g,{weekday:'long',day:'numeric',month:'short'}).replace(/^./,x=>x.toUpperCase());$('meteoGiorno').textContent=testoMeteo(luogoIn(g),g)||'';
+  $('titoloGiorno').textContent=dataLunga(g,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,x=>x.toUpperCase());$('meteoGiorno').textContent=testoMeteo(luogoIn(g),g)||'';
   $('vociGiorno').replaceChildren(...voci.length?voci:[elemento('p','Nessun outfit in questo giorno.')]);
   $('nuovaVoce').innerHTML=icona('<path d="M12 5v14M5 12h14"/>');$('nuovaVoce').append(elemento('span',g>oggi()?'Pianifica outfit':'Aggiungi outfit'));
   const foto=$('fotoGiorno').querySelector('label.btn');$('fotoAggiungi').replaceChildren(...foto?[foto]:[]);
 }
 function aggiorna(){salvaStato();coda=[];if(vista==='vCalendario')disegnaCalendario();if(vista==='vOutfit')disegnaOggi();if($('giornoDlg').open)disegnaGiorno()}
 $('chiudiGiorno').onclick=()=>$('giornoDlg').close();
-$('nuovaVoce').onclick=()=>{const g=giornoAperto,futuro=g>oggi();componi(futuro?'Pianifica':'Indossato',[],ids=>{
+$('nuovaVoce').onclick=()=>{const g=giornoAperto,futuro=g>oggi();componi(futuro?'Cosa metterai?':'Cosa hai messo?',[],ids=>{
   if(!futuro)registra(g,ids);
   else if(!contiene(stato.piani,g,ids))stato.piani[g]=[...(stato.piani[g]||[]),ids];
   aggiorna()})};
@@ -1793,14 +1857,14 @@ function disegnaSel(){
   const cerchio=(k,t)=>{const b=bottone('',()=>{sel.cat=k;disegnaSel()}),o=elemento('span','');o.className='cerchio';
     if(!k)o.innerHTML=icona('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>');else{const u=tutti.filter(c=>c.categoria===k).at(-1);if(u)o.append(miniatura(u))}
     if(sel.cat===k)b.className='scelto';b.setAttribute('aria-pressed',sel.cat===k);b.append(o,elemento('span',t));return b};
-  $('filtriScegli').replaceChildren(...cats.length>1?[cerchio('','Tutti'),...cats.map(k=>cerchio(k,k))]:[]);
+  $('filtriScegli').replaceChildren(...cats.length>1?[cerchio('','Tutti'),...cats.map(k=>cerchio(k,NOME(k)))]:[]);
   $('filtriScegli').hidden=cats.length<2;
   $('soloPref').classList.toggle('acceso',sel.pref);$('soloPref').setAttribute('aria-pressed',sel.pref);$('soloPref').onclick=()=>{sel.pref=!sel.pref;disegnaSel()};
   const q=$('cerca').value.trim().toLowerCase();
   const lista=tutti.filter(c=>(!sel.cat||c.categoria===sel.cat)&&(!sel.pref||c.preferito)&&corrisponde(c,q))
     .sort((a,b)=>!!escluso(a)-!!escluso(b)||sel.inValigia.has(b.id)-sel.inValigia.has(a.id)||!!b.preferito-!!a.preferito||a.nome.localeCompare(b.nome));
   $('grigliaScegli').replaceChildren(...lista.length?lista.map(c=>{const b=bottone('',()=>tocca(c.id));if(sel.scelti.includes(c.id))b.className='bloccato';
-    const i=miniatura(c);b.append(i,(c.preferito?'♥ ':'')+c.nome);if(sel.inValigia.has(c.id))b.append(elemento('small','in valigia'));const no=escluso(c);if(no){const t=elemento('small','✕ non con '+no.nome);t.className='no';b.append(t)}return b}):[elemento('p','Nessun capo.')]);
+    const i=miniatura(c);b.append(i,c.nome);if(c.preferito)b.append(document.createElement('i'));if(sel.inValigia.has(c.id))b.append(elemento('small','in valigia'));const no=escluso(c);if(no){const t=elemento('small','✕ non con '+no.nome);t.className='no';b.append(t)}return b}):[elemento('p','Nessun capo.')]);
   $('presi').replaceChildren(...sel.multiplo?sel.scelti.map(id=>capi.find(c=>c.id===id)).filter(Boolean).map(c=>{const b=bottone('',()=>tocca(c.id));b.append(miniatura(c),'✕');b.setAttribute('aria-label','Togli '+c.nome);return b}):[]);
   $('fattoScegli').textContent='Fatto ('+sel.scelti.length+')';
 }
@@ -1822,7 +1886,7 @@ function componi(titolo,ids,salva,vuoto=false,inValigia=new Set()){
 const scegliAccEditor=()=>{const presi=capiDi(Object.values(selezione)).filter(c=>c.categoria==='Accessori');
   scegli({titolo:'Accessori',categorie:['Accessori'],multiplo:true,scelti:presi.map(c=>c.id),inValigia:giaInValigia,fatto:ids=>{
     for(const c of presi)delete selezione[posto(c)];for(const c of capiDi(ids))selezione[posto(c)]=c.id;disegnaScelta()}})};
-const cambiaPezzo=cat=>cat==='Accessori'?scegliAccEditor():scegli({titolo:cat,categorie:[cat],scelti:selezione[cat]?[selezione[cat]]:[],inValigia:giaInValigia,con:Object.values(selezione),fatto:id=>{selezione[cat]=id;
+const cambiaPezzo=cat=>cat==='Accessori'?scegliAccEditor():scegli({titolo:NOME(cat),categorie:[cat],scelti:selezione[cat]?[selezione[cat]]:[],inValigia:giaInValigia,con:Object.values(selezione),fatto:id=>{selezione[cat]=id;
   // abito e top+bottom si escludono
   if(cat==='Abito'){delete selezione.Top;delete selezione.Bottom}else if(cat==='Top'||cat==='Bottom')delete selezione.Abito;disegnaScelta()}});
 function disegnaScelta(){
@@ -1832,7 +1896,7 @@ function disegnaScelta(){
     const cambia=bottone('',()=>cambiaPezzo(c.categoria));cambia.className='cambia';cambia.setAttribute('aria-label','Cambia '+c.nome);cambia.append(miniatura(c),elemento('span',c.nome));
     const x=bottone('',()=>{delete selezione[posto(c)];disegnaScelta()});x.className='via';x.innerHTML=icona('<path d="M6 6l12 12M18 6L6 18"/>');x.setAttribute('aria-label','Togli '+c.nome);
     d.append(cambia,x);griglia.append(d)}
-  for(const k of CATEGORIE.filter(k=>(k==='Accessori'||!selezione[k])&&capi.some(c=>c.categoria===k))){const b=bottone('',()=>cambiaPezzo(k));b.className='nuovo';b.innerHTML=icona(ICONE_CAT[k]);b.append(elemento('span','+ '+k));griglia.append(b)}
+  for(const k of CATEGORIE.filter(k=>(k==='Accessori'||!selezione[k])&&capi.some(c=>c.categoria===k))){const b=bottone('',()=>cambiaPezzo(k));b.className='nuovo';b.innerHTML=icona(ICONE_CAT[k]);b.append(elemento('span','+ '+NOME(k)));griglia.append(b)}
   nodi.push(griglia);
   const preferiti=stato.preferiti.map(f=>capiDi(f.ids)).filter(l=>l.length);
   if(preferiti.length){const d=document.createElement('div');d.className='scelte';
@@ -1856,6 +1920,7 @@ $('fStagione').value='Auto';
 for(const id of ['fStile','fStagione'])$(id).onchange=()=>{blocchi={};disegnaOggi();rigenera()};
 for(const b of $('quandoBox').querySelectorAll('[data-d]'))b.onclick=()=>{
   if(!!b.dataset.d===domani&&outfit&&dataOutfit===quando())return;
+  $('toast')?.remove();$('avviso')?.remove();
   if(dataOutfit)sessione[dataOutfit]={coda,storia};
   domani=!!b.dataset.d;blocchi={};base='auto';modoMaglia='auto';$('fGiacca').value='auto';tuttoArmadio=false;coda=[];storia=[];outfit=null;
   disegnaOggi();if(!riprendi())rigenera();scivola(domani?1:-1)};
@@ -1886,14 +1951,14 @@ const scelteDa=[];
 function conIcona(b,k){b.innerHTML=icona(ICONE_SCELTE[k]);b.append(elemento('span',BREVI[k]||k));return b}
 function medaglie(attivi,tocca){const d=document.createElement('div');d.className='chips medaglie';
   d.append(...STILI.map(x=>{const b=conIcona(bottone('',()=>tocca(x)),x);b.type='button';if(attivi.includes(x))b.className='primary';b.setAttribute('aria-pressed',attivi.includes(x));return b}));return d}
-const ICONE_CAT={Top:'<path d="M8 4l4 3 4-3 5 4-2 4-2-1v9H7v-9l-2 1-2-4zM12 7v13"/>',Bottom:'<path d="M7 3h10l2 18h-5l-2-12-2 12H5z"/>',Abito:STRATI.Abito,Maglia:STRATI.Maglia,Giacca:STRATI.Giacca,
+const ICONE_CAT={Top:'<path d="M8 4v2a4 4 0 0 0 8 0V4M8 4L6 9v11h12V9l-2-5"/>',Bottom:'<path d="M7 3h10l2 18h-5l-2-12-2 12H5z"/>',Abito:STRATI.Abito,Maglia:STRATI.Maglia,Giacca:STRATI.Giacca,
   Scarpe:'<path d="M3 8l6 2 4 4 6 1a3 3 0 0 1 2 3H3zM3 18v-10"/>',Accessori:'<path d="M5 9h14l1 11H4zM9 9V7a3 3 0 0 1 6 0v2"/>',Altro:'<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/>'};
 function comeTasti(id){
   const s=$(id),l=s.closest('label'),box=document.createElement('div'),chips=document.createElement('div');
   box.className='campo';chips.className='chips'+(id==='categoria'?' tessere':/tagione|fStile/.test(id)?' riquadri n'+(id==='fStagione'?4:3):id==='base'?' campioni':'');box.append(elemento('span',l.firstChild.textContent.trim()),chips,s);s.hidden=true;l.replaceWith(box);
   const disegnaTasti=()=>chips.replaceChildren(...[...s.options].map(o=>{const b=bottone(o.textContent.replace(' (si mette sopra)','').replace(' (vestito intero)',''),()=>{s.value=o.value;disegnaTasti();s.dispatchEvent(new Event('change'))});
     b.type='button';if(o.value===s.value)b.className='primary';b.setAttribute('aria-pressed',o.value===s.value);
-    if(id==='categoria'){b.innerHTML=icona(ICONE_CAT[o.value]);b.append(elemento('span',o.value))}
+    if(id==='categoria'){b.innerHTML=icona(ICONE_CAT[o.value]);b.append(elemento('span',NOME(o.value)));const t={Bottom:'e gonne',Abito:'intero',Maglia:'va sopra',Altro:'non abbinato'}[o.value];if(t)b.append(elemento('small',t))}
     if(/tagione|fStile/.test(id))conIcona(b,o.value);
     if(id==='base'){b.textContent='';b.append(pallino(o.value));b.setAttribute('aria-label',o.value)}
     return b}));
@@ -2127,12 +2192,22 @@ function decora(x,seme){
     (a,b)=>{x.fillStyle=ROSA;arco(a,b,54,84);x.fill()}];
   for(let n=3+(r()*2|0);n>0;n--){const [a,b]=posti.splice(r()*posti.length|0,1)[0];accenti.splice(r()*accenti.length|0,1)[0](a,b)}
 }
-function componiFoto(l,titolo,sotto,seme){
+function componiFoto(l,titolo,sotto,seme,luogo){
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.imageSmoothingQuality='high';
   const serif=px=>x.font=`500 ${px}px Fraunces, Georgia, serif`,sans=px=>x.font=`500 ${px}px system-ui, sans-serif`;
   x.fillStyle='#fff';x.fillRect(0,0,W,H);
   decora(x,seme);
-  x.fillStyle='#5a1f30';x.textAlign='left';let n=120;do{serif(n)}while(x.measureText(titolo).width>960&&(n-=4)>30);x.fillText(titolo,60,150);x.fillRect(60,186,960,3);
+  // a destra, sulla riga del titolo: icona del tempo e città
+  let spazio=960;
+  if(luogo){
+    x.fillStyle='#5a1f30';sans(34);let nome=luogo.citta;
+    while(nome&&x.measureText(nome).width>380)nome=nome.slice(0,-2).trimEnd()+'…';
+    const largo=x.measureText(nome).width,icone=luogo.icona?54:0,stacco=nome&&icone?14:0;
+    x.textAlign='right';if(nome)x.fillText(nome,1020,148);
+    if(icone)x.drawImage(luogo.icona,1020-largo-stacco-icone,109,icone,icone);
+    if(largo+icone)spazio=960-largo-icone-stacco-36;
+  }
+  x.fillStyle='#5a1f30';x.textAlign='left';let n=120;do{serif(n)}while(x.measureText(titolo).width>spazio&&(n-=4)>30);x.fillText(titolo,60,150);x.fillRect(60,186,960,3);
   x.fillStyle='#7d656a';sans(30);x.fillText(sotto,60,234);
   const box=posti(l);
   l.map((v,i)=>[v,box[i]]).sort((a,b)=>a[1][5]-b[1][5]).forEach(([v,[a,b,c,d,g,p]])=>metti(x,v,[a*.9+54,b*.83+260,c*.9,d*.83,g/2,p]));
@@ -2141,16 +2216,23 @@ function componiFoto(l,titolo,sotto,seme){
   return cv;
 }
 let daCondividere=null,fotoPronta=null,giroFoto=0;
-async function condividi(titolo,ids){
+async function condividi(titolo,ids,giorno=oggi(),dove=luogoIn(giorno)){
   const l=capiDi(ids);if(!l.length)return;
+  let luogo=null;
+  if(dove){
+    const p=previsione(dove,giorno),m=stato.meteo[kLuogo(dove)],ora=giorno===oggi()&&m?.adesso&&Date.now()-m.quando<3*36e5?m.adesso:null;
+    // l'icona è quella dell'app, ridisegnata come immagine
+    const svg=p&&icona(CIELI[cielo((ora||p).codice,ora?.notte)]).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/width="22" height="22"/,'width="108" height="108"').replace('currentColor','#5a1f30');
+    luogo={citta:dove.nome==='La mia posizione'?'':dove.nome,icona:svg?await immagineDi('data:image/svg+xml,'+encodeURIComponent(svg)):null};
+  }
   const voci=(await Promise.all(l.map(async c=>{const i=await immagineDi(c.immagine||'icon.png');return i&&{...ritagliaBianco(i),cat:c.categoria,nome:c.nome}}))).filter(Boolean);
   try{await Promise.all([document.fonts.load('500 60px Fraunces'),document.fonts.ready])}catch{}
-  daCondividere={titolo,voci,sotto:'L’Armadio di Anna · '+dataLunga(oggi(),{day:'numeric',month:'long'})};
+  daCondividere={titolo,voci,luogo,sotto:'L’Armadio di Anna · '+dataLunga(oggi(),{day:'numeric',month:'long'})};
   $('condividiDlg').showModal();disegnaCondividi();
 }
 async function disegnaCondividi(){
   const giro=++giroFoto;fotoPronta=null;$('mandaFoto').disabled=true;
-  const {titolo,voci,sotto}=daCondividere,cv=componiFoto(voci,titolo,sotto,oggi());$('fotoCondividi').src=cv.toDataURL('image/jpeg',.9);
+  const {titolo,voci,sotto,luogo}=daCondividere,cv=componiFoto(voci,titolo,sotto,oggi(),luogo);$('fotoCondividi').src=cv.toDataURL('image/jpeg',.9);
   const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.9));
   if(giro!==giroFoto)return;fotoPronta=new File([blob],'outfit.jpg',{type:'image/jpeg'});$('mandaFoto').disabled=false;
 }
