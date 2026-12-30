@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anna · Proposta C</title>
+<style>
+*{box-sizing:border-box}
+:root{--vino:#751635;--line:#dcd4cd;--paper:#fffefa}
+body{margin:0;color:#271c1b;background:#eeeae6;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:510px;margin:auto;background:var(--paper);height:100vh;height:100dvh;min-height:540px;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+button,a{font:inherit;cursor:pointer;color:inherit;background:none;border:0;text-decoration:none;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+button:active{opacity:.64}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+nav,header,section,.caption,.row{display:flex;align-items:center;justify-content:space-between}
+nav{border-bottom:1px solid var(--line);font-size:14px;color:var(--vino)}
+nav span{font-size:11px;letter-spacing:1.6px;font-weight:600}
+nav svg{width:16px}
+header{padding:clamp(10px,2vh,22px) 0;align-items:flex-end}
+h1,h2{font:normal clamp(38px,6.6vh,60px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.04em;margin:4px 0 0}
+small{font-size:14px}
+.weather{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+#grid{flex:1;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);border-block:1px solid var(--line);min-height:0}
+.tile{min-width:0;min-height:0;display:flex;flex-direction:column;gap:0;padding:10px 0 0}
+.tile:nth-child(odd){border-right:1px solid var(--line);padding-right:12px}
+.tile:nth-child(even){padding-left:12px}
+.tile:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.art{display:grid;place-items:center;container-type:size;flex:1;width:100%;min-height:0}
+.photo{clip-path:inset(2% 0 0);display:block;width:min(100cqw,100cqh);aspect-ratio:1;background:url(catalogo.png) no-repeat;background-size:300% 300%;mix-blend-mode:multiply}
+.caption{width:100%;height:43px;font:19px Georgia,serif}
+.caption svg{color:var(--vino);width:20px}
+section{padding:12px 0;gap:10px}
+section button{width:46px;height:50px}
+.primary{flex:1;background:var(--vino);color:white;border-radius:8px;font-weight:600}
+footer{display:flex;border-top:1px solid var(--line);padding:5px 0 7px;gap:5px}
+footer button{flex:1;font-size:12px;flex-direction:column;gap:4px}
+footer [aria-current]{color:var(--vino);font-weight:bold}
+dialog{background:var(--paper);color:inherit;border:none;border-radius:20px 20px 0 0;width:min(100%,510px);max-width:100%;padding:20px 18px calc(22px + env(safe-area-inset-bottom));margin:auto auto 0}
+dialog::backdrop{background:#24141655}
+h2{font-size:30px}
+#choices{display:flex;gap:8px;padding:14px 0}
+#choices button{flex:1;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:14px}
+#choices button[aria-pressed=true]{border:2px solid var(--vino);color:var(--vino)}
+#choices .art{flex:none;aspect-ratio:1}
+#close{width:44px}
+#undo{width:100%;color:var(--vino)}
+#notice{position:fixed;pointer-events:none;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#281d1c;color:white;border-radius:8px;padding:12px 18px;width:max-content;max-width:90vw}
+#notice:empty{display:none}
+@media(max-height:680px){section{padding:6px 0}section button{height:44px}.caption{height:34px;font-size:17px}header{padding:8px 0}}
+</style>
+<main>
+<nav><a href="../">‹ Proposte A e B</a><span>PROVA C</span></nav>
+<header><div><small>Martedì 12 maggio</small><h1>Oggi</h1></div><div class="weather"></div></header>
+<div id="grid"></div>
+<section>
+<button id="save" aria-label="Salva look"></button>
+<button class="primary" id="wear"></button>
+<button id="next" aria-label="Un altro outfit"></button>
+</section>
+<footer></footer>
+</main>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Chiudi">✕</button></div><div id="choices"></div><button id="undo">Annulla</button></dialog>
+<div id="notice" role="status"></div>
+<script>
+const $=s=>document.querySelector(s)
+const svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
+const sun=svg('M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2')
+$('.weather').innerHTML=sun+' Milano 21°'
+const swap=svg('M3 8h17l-4-4m5 12H4l4 4')
+const mark=svg('M6 3h12v18l-6-4-6 4Z')
+const tick=svg('M4 12l5 5L20 6')
+$('#next').innerHTML=svg('M3 6h3c6 0 6 12 12 12h3l-3-3m3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3l-3-3m3 3-3 3')
+const names=['Camicia','Blusa','Polo','Jeans','Gonna','Pantaloni','Ballerine','Sneakers','Borsa','Senza borsa']
+const groups=[[0,1,2],[3,4,5],[6,7],[8,9]]
+const looks=[[0,3,6,8],[1,4,6,8],[2,5,7,8],[0,5,7,9]]
+let look=[...looks[0]],index=0,worn='',timer
+const saved=new Set()
+function notify(s){clearTimeout(timer);$('#notice').textContent=s;timer=setTimeout(()=>$('#notice').textContent='',2400)}
+function art(n){return '<span class="art">'+(n===9?svg('M12 5v14M5 12h14'):'<span class="photo" style="background-position:'+n%3*50+'% '+Math.floor(n/3)*50+'%"></span>')+'</span>'}
+function render(){
+ $('#grid').replaceChildren(...look.map((n,k)=>{
+  const b=document.createElement('button')
+  b.className='tile'
+  b.setAttribute('aria-label',n===9?'Aggiungi borsa':'Cambia '+names[n].toLowerCase())
+  b.innerHTML=art(n)+'<span class="caption">'+(n===9?'Borsa':names[n])+swap+'</span>'
+  b.onclick=()=>choose(k)
+  return b
+ }))
+ const active=saved.has(look.join())
+ $('#save').innerHTML=mark
+ $('#save svg').style.fill=active?'var(--vino)':'none'
+ $('#save').setAttribute('aria-pressed',active)
+ $('#wear').innerHTML=tick+(worn===look.join()?'Indossato':'Lo metto')
+ $('#wear').setAttribute('aria-pressed',worn===look.join())
+}
+const modal=$('dialog')
+function choose(k){
+ $('#title').textContent=['Cambia top','Scegli il capo','Cambia scarpe','Borsa'][k]
+ $('#choices').replaceChildren(...groups[k].map(n=>{
+ const b=document.createElement('button')
+ b.innerHTML=art(n)+names[n]
+ b.setAttribute('aria-pressed',n===look[k])
+ b.onclick=()=>{look[k]=n;modal.close();render();$('#grid').children[k].focus({preventScroll:true})}
+ return b
+ }))
+ modal.showModal()
+}
+$('#close').onclick=$('#undo').onclick=()=>modal.close()
+$('#next').onclick=()=>{do{index=(index+1)%looks.length}while(looks[index].join()===look.join());look=[...looks[index]];render()}
+$('#save').onclick=()=>{const id=look.join();if(saved.has(id))saved.delete(id);else saved.add(id);render();notify(saved.has(id)?'Salvato nella prova':'Rimosso dai salvati')}
+$('#wear').onclick=()=>{worn=worn===look.join()?'':look.join();render();notify(worn?'Segnato nella prova':'Registrazione annullata')}
+const icons=[sun,svg('M9 6a3 3 0 1 1 3 3v2L2 18v2h20v-2l-10-7'),svg('M3 5h18v16H3zM7 3v4m10-4v4M3 10h18'),svg('M3 7h18v14H3zM9 7V3h6v4M7 7v14M17 7v14')]
+;['Oggi','Armadio','Calendario','Viaggi'].forEach((label,i)=>{
+ const b=document.createElement('button');b.innerHTML=icons[i]+label
+ if(!i)b.setAttribute('aria-current','page')
+ b.onclick=()=>notify('Anteprima della schermata Oggi')
+ $('footer').append(b)
+})
+render()
+</script></html>
