@@ -54,9 +54,9 @@ h2{font-size:30px}
 #grid[data-size="3"] .tile:nth-child(2) .photo{width:min(155cqw,100cqh)}
 #grid[data-size="3"] .tile:nth-child(2) .art{overflow:hidden}
 #grid[data-size="3"] .tile:nth-child(2) .photo.skirt{width:min(125cqw,100cqh)}
-#grid[data-size="1"],#grid[data-size="2"]{grid-template-columns:1fr;grid-template-rows:1fr}
+#grid[data-size="2"]{grid-template-columns:1fr;grid-template-rows:1fr}
 #grid[data-size="2"]{grid-template-rows:1.9fr 1fr}
-#grid[data-size="1"] .tile,#grid[data-size="2"] .tile{padding:6px 12px;border:0}
+#grid[data-size="2"] .tile{padding:6px 12px;border:0}
 #grid[data-size="2"] .tile+button{border-top:1px solid var(--line);flex-direction:row;gap:12px}
 #grid[data-size="2"] .tile+button .art{height:100%}
 #grid[data-size="2"] .tile+button .caption{width:44%}
@@ -106,11 +106,11 @@ const mark=svg('M6 3h12v18l-6-4-6 4Z')
 const tick=svg('M4 12l5 5L20 6')
 $('#next').innerHTML=svg('M3 6h3c6 0 6 12 12 12h3l-3-3m3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3l-3-3m3 3-3 3')
 const names=['Camicia','Blusa','Polo','Jeans','Gonna','Pantaloni','Ballerine','Sneakers','Borsa',
- 'Abito midi','Abito a pois','Canotta','Pigiama rosa','Pigiama blu','Vestaglia','Pantofole','Foulard','Cintura',
+ 'Abito midi','Abito a pois','Canotta',null,null,null,null,'Foulard','Cintura',
  'Maglione','Cardigan','Giacca','Cappotto','Pelliccia','Trench','T-shirt','Marinara','Dolcevita']
-const groups={base:[0,1,2,11,24,25,26],mid:[18,19,20],coat:[21,22,23],bottom:[3,4,5],shoes:[6,7],dress:[9,10],night:[12,13]}
-const labels={base:'Base',mid:'Secondo strato',coat:'Capospalla',bottom:'Pantaloni e gonne',shoes:'Scarpe',dress:'Abito',night:'Pigiama intero'}
-const pieces={base:0,bottom:3,shoes:6,dress:9,night:12}
+const groups={base:[0,1,2,11,24,25,26],mid:[18,19,20],coat:[21,22,23],bottom:[3,4,5],shoes:[6,7],dress:[9,10]}
+const labels={base:'Top',mid:'Maglieria',coat:'Soprabiti',bottom:'Pantaloni e gonne',shoes:'Scarpe',dress:'Abito'}
+const pieces={base:0,bottom:3,shoes:6,dress:9}
 let mode=0,timer
 const saved=new Set(),worn=new Map()
 const modal=$('dialog')
@@ -121,7 +121,6 @@ function art(n){
  return '<span class="art"><span class="photo '+(n===4?'skirt':'')+'" style="background-image:url('+file+'.png);background-position:'+n%3*50+'% '+y+'%"></span></span>'
 }
 function slots(){
- if(mode===2)return ['night']
  const layers=['mid','coat'].filter(k=>k in pieces)
  if(mode===1)return ['dress',...layers,'shoes']
  return ['base',...layers,'bottom','shoes']
@@ -135,8 +134,7 @@ function button(text,action,pressed){
 }
 function render(){
  const keys=slots(),id=key()
- $('#types').replaceChildren(...['Due pezzi','Abito','Pigiama'].map((title,i)=>button(title,()=>{mode=i;render()},mode===i)))
- $('#layers').hidden=mode===2
+ $('#types').replaceChildren(...['Top + pantaloni o gonna','Abito'].map((title,i)=>button(title,()=>{mode=i;render()},mode===i)))
  $('#layers').replaceChildren(...['mid','coat'].map(k=>button((k in pieces?'✓ ':'＋ ')+labels[k],()=>choose(k),k in pieces)))
  $('#grid').dataset.size=keys.length
  $('#grid').replaceChildren(...keys.map(k=>{
@@ -187,7 +185,6 @@ $('#wear').onclick=()=>{
   worn.set(id,[...selected]);modal.close();render()
   notify(selected.size?'Con '+[...selected].map(n=>names[n].toLowerCase()).join(', '):'Segnato nella prova')
  }
- if(mode===2){record();return}
  const confirm=$('#confirm')
  function update(){confirm.textContent=selected.size?'Conferma con '+selected.size+(selected.size===1?' accessorio':' accessori'):'Senza accessori'}
  openChoices('Accessori facoltativi',[8,16,17].map(n=>{
