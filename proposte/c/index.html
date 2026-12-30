@@ -25,7 +25,7 @@ small{font-size:14px}
 .tile:nth-child(odd){border-right:1px solid var(--line);padding-right:12px}
 .tile:nth-child(even){padding-left:12px}
 .tile:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.art{display:grid;place-items:center;container-type:size;flex:1;width:100%;min-height:0}
+.art{display:grid;place-items:center;grid-template-columns:minmax(0,1fr);container-type:size;flex:1;width:100%;min-height:0}
 .photo{clip-path:inset(2% 0 0);display:block;width:min(100cqw,100cqh);aspect-ratio:1;background:url(catalogo.png) no-repeat;background-size:300% 300%;mix-blend-mode:multiply}
 .caption{width:100%;height:43px;font:19px Georgia,serif}
 .caption svg{color:var(--vino);width:20px}
@@ -47,11 +47,46 @@ h2{font-size:30px}
 #notice{position:fixed;pointer-events:none;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#281d1c;color:white;border-radius:8px;padding:12px 18px;width:max-content;max-width:90vw}
 #notice:empty{display:none}
 @media(max-height:680px){section{padding:6px 0}section button{height:44px}.caption{height:34px;font-size:17px}header{padding:8px 0}}
+#types{display:flex;justify-content:space-between;font-size:15px}
+#types button{border-bottom:2px solid transparent;padding:0 4px;color:#625854}
+#types [aria-pressed=true]{border-color:var(--vino);color:var(--vino);font-weight:600}
+#grid[data-size="3"] .tile:nth-child(2){grid-area:1/2/3/3;border-bottom:none}
+#grid[data-size="3"] .tile:nth-child(2) .photo{width:min(155cqw,100cqh)}
+#grid[data-size="3"] .tile:nth-child(2) .art{overflow:hidden}
+#grid[data-size="3"] .tile:nth-child(2) .photo.skirt{width:min(125cqw,100cqh)}
+#grid[data-size="1"],#grid[data-size="2"]{grid-template-columns:1fr;grid-template-rows:1fr}
+#grid[data-size="2"]{grid-template-rows:1.9fr 1fr}
+#grid[data-size="1"] .tile,#grid[data-size="2"] .tile{padding:6px 12px;border:0}
+#grid[data-size="2"] .tile+button{border-top:1px solid var(--line);flex-direction:row;gap:12px}
+#grid[data-size="2"] .tile+button .art{height:100%}
+#grid[data-size="2"] .tile+button .caption{width:44%}
+#choices button{min-width:0}
+#choices button:only-child{max-width:45%;margin:auto}
+#confirm{width:100%;min-height:48px}
+[hidden]{display:none!important}
+@media(max-width:365px){#types{font-size:14px}.caption{font-size:16px}#choices{gap:4px}#choices button{font-size:12px}}
+
+#layers:not([hidden]){display:flex;justify-content:space-evenly;border-bottom:1px solid var(--line);font-size:14px;color:var(--vino)}
+#layers button{flex:1}
+#layers button+button{border-left:1px solid var(--line)}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#choices button{padding:4px;font-size:13px}
+#grid[data-size="5"]{grid-template-rows:repeat(3,1fr)}
+#grid[data-size="5"] .tile:nth-child(3),#grid[data-size="5"] .tile:nth-child(4){border-bottom:1px solid var(--line)}
+#grid[data-size="5"] .tile:last-child{grid-column:span 2;flex-direction:row;border:0;padding:4px 12px}
+#grid[data-size="5"] .tile:last-child .art{height:100%}
+#grid[data-size="5"] .tile:last-child .caption{width:45%}
+#grid[data-size="5"] .caption{height:32px;font-size:16px}
+.art{grid-template-rows:minmax(0,1fr)}
+.photo{background-image:none}
+@media(max-height:700px){header{padding:4px 0}section{padding:6px 0}#layers:not([hidden]){font-size:13px}#grid[data-size="5"] .caption{height:24px}}
 </style>
 <main>
 <nav><a href="../">‹ Proposte A e B</a><span>PROVA C</span></nav>
 <header><div><small>Martedì 12 maggio</small><h1>Oggi</h1></div><div class="weather"></div></header>
+<div id="types" role="group" aria-label="Composizione"></div>
 <div id="grid"></div>
+<div id="layers"></div>
 <section>
 <button id="save" aria-label="Salva look"></button>
 <button class="primary" id="wear"></button>
@@ -59,7 +94,7 @@ h2{font-size:30px}
 </section>
 <footer></footer>
 </main>
-<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Chiudi">✕</button></div><div id="choices"></div><button id="undo">Annulla</button></dialog>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Chiudi">✕</button></div><div id="choices"></div><button id="confirm" class="primary" hidden></button><button id="undo">Annulla</button></dialog>
 <div id="notice" role="status"></div>
 <script>
 const $=s=>document.querySelector(s)
@@ -70,45 +105,100 @@ const swap=svg('M3 8h17l-4-4m5 12H4l4 4')
 const mark=svg('M6 3h12v18l-6-4-6 4Z')
 const tick=svg('M4 12l5 5L20 6')
 $('#next').innerHTML=svg('M3 6h3c6 0 6 12 12 12h3l-3-3m3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3l-3-3m3 3-3 3')
-const names=['Camicia','Blusa','Polo','Jeans','Gonna','Pantaloni','Ballerine','Sneakers','Borsa','Senza borsa']
-const groups=[[0,1,2],[3,4,5],[6,7],[8,9]]
-const looks=[[0,3,6,8],[1,4,6,8],[2,5,7,8],[0,5,7,9]]
-let look=[...looks[0]],index=0,worn='',timer
-const saved=new Set()
-function notify(s){clearTimeout(timer);$('#notice').textContent=s;timer=setTimeout(()=>$('#notice').textContent='',2400)}
-function art(n){return '<span class="art">'+(n===9?svg('M12 5v14M5 12h14'):'<span class="photo" style="background-position:'+n%3*50+'% '+Math.floor(n/3)*50+'%"></span>')+'</span>'}
+const names=['Camicia','Blusa','Polo','Jeans','Gonna','Pantaloni','Ballerine','Sneakers','Borsa',
+ 'Abito midi','Abito a pois','Canotta','Pigiama rosa','Pigiama blu','Vestaglia','Pantofole','Foulard','Cintura',
+ 'Maglione','Cardigan','Giacca','Cappotto','Pelliccia','Trench','T-shirt','Marinara','Dolcevita']
+const groups={base:[0,1,2,11,24,25,26],mid:[18,19,20],coat:[21,22,23],bottom:[3,4,5],shoes:[6,7],dress:[9,10],night:[12,13]}
+const labels={base:'Base',mid:'Secondo strato',coat:'Capospalla',bottom:'Pantaloni e gonne',shoes:'Scarpe',dress:'Abito',night:'Pigiama intero'}
+const pieces={base:0,bottom:3,shoes:6,dress:9,night:12}
+let mode=0,timer
+const saved=new Set(),worn=new Map()
+const modal=$('dialog')
+function notify(s){clearTimeout(timer);$('#notice').textContent=s;timer=setTimeout(()=>$('#notice').textContent='',2000)}
+function art(n){
+ const file=['catalogo','varianti','strati'][Math.floor(n/9)]
+ const y=[0,50,100][Math.floor(n%9/3)]
+ return '<span class="art"><span class="photo '+(n===4?'skirt':'')+'" style="background-image:url('+file+'.png);background-position:'+n%3*50+'% '+y+'%"></span></span>'
+}
+function slots(){
+ if(mode===2)return ['night']
+ const layers=['mid','coat'].filter(k=>k in pieces)
+ if(mode===1)return ['dress',...layers,'shoes']
+ return ['base',...layers,'bottom','shoes']
+}
+const key=()=>slots().map(k=>pieces[k]).join()
+function button(text,action,pressed){
+ const b=document.createElement('button')
+ b.innerHTML=text;b.onclick=action
+ if(pressed!==undefined)b.setAttribute('aria-pressed',pressed)
+ return b
+}
 function render(){
- $('#grid').replaceChildren(...look.map((n,k)=>{
-  const b=document.createElement('button')
-  b.className='tile'
-  b.setAttribute('aria-label',n===9?'Aggiungi borsa':'Cambia '+names[n].toLowerCase())
-  b.innerHTML=art(n)+'<span class="caption">'+(n===9?'Borsa':names[n])+swap+'</span>'
-  b.onclick=()=>choose(k)
+ const keys=slots(),id=key()
+ $('#types').replaceChildren(...['Due pezzi','Abito','Pigiama'].map((title,i)=>button(title,()=>{mode=i;render()},mode===i)))
+ $('#layers').hidden=mode===2
+ $('#layers').replaceChildren(...['mid','coat'].map(k=>button((k in pieces?'✓ ':'＋ ')+labels[k],()=>choose(k),k in pieces)))
+ $('#grid').dataset.size=keys.length
+ $('#grid').replaceChildren(...keys.map(k=>{
+  const n=pieces[k]
+  const b=button(art(n)+'<span class="caption">'+names[n]+swap+'</span>',()=>choose(k))
+  b.className='tile';b.setAttribute('aria-label','Cambia '+names[n].toLowerCase())
   return b
  }))
- const active=saved.has(look.join())
  $('#save').innerHTML=mark
- $('#save svg').style.fill=active?'var(--vino)':'none'
- $('#save').setAttribute('aria-pressed',active)
- $('#wear').innerHTML=tick+(worn===look.join()?'Indossato':'Lo metto')
- $('#wear').setAttribute('aria-pressed',worn===look.join())
+ $('#save svg').style.fill=saved.has(id)?'var(--vino)':'none'
+ $('#save').setAttribute('aria-pressed',saved.has(id))
+ $('#wear').innerHTML=tick+(worn.has(id)?'Indossato'+(worn.get(id).length?' · +'+worn.get(id).length:''):'Lo metto')
+ $('#wear').setAttribute('aria-pressed',worn.has(id))
 }
-const modal=$('dialog')
-function choose(k){
- $('#title').textContent=['Cambia top','Scegli il capo','Cambia scarpe','Borsa'][k]
- $('#choices').replaceChildren(...groups[k].map(n=>{
- const b=document.createElement('button')
- b.innerHTML=art(n)+names[n]
- b.setAttribute('aria-pressed',n===look[k])
- b.onclick=()=>{look[k]=n;modal.close();render();$('#grid').children[k].focus({preventScroll:true})}
- return b
- }))
+function openChoices(title,options){
+ $('#title').textContent=title
+ $('#choices').replaceChildren(...options)
+ $('#confirm').hidden=true
+ $('#undo').textContent='Annulla'
+ $('#undo').onclick=()=>modal.close()
  modal.showModal()
 }
-$('#close').onclick=$('#undo').onclick=()=>modal.close()
-$('#next').onclick=()=>{do{index=(index+1)%looks.length}while(looks[index].join()===look.join());look=[...looks[index]];render()}
-$('#save').onclick=()=>{const id=look.join();if(saved.has(id))saved.delete(id);else saved.add(id);render();notify(saved.has(id)?'Salvato nella prova':'Rimosso dai salvati')}
-$('#wear').onclick=()=>{worn=worn===look.join()?'':look.join();render();notify(worn?'Segnato nella prova':'Registrazione annullata')}
+function choose(k){
+ function set(n){
+  if(n===null)delete pieces[k];else pieces[k]=n
+  modal.close();render()
+ }
+ openChoices(labels[k],groups[k].map(n=>button(art(n)+names[n],()=>set(n),n===pieces[k])))
+ if(['mid','coat'].includes(k)&&k in pieces){
+  $('#undo').textContent='Togli '+names[pieces[k]].toLowerCase()
+  $('#undo').onclick=()=>set(null)
+ }
+}
+$('#close').onclick=()=>modal.close()
+$('#next').onclick=()=>{
+ for(const k of slots()){
+  const l=groups[k]
+  pieces[k]=l[(l.indexOf(pieces[k])+1)%l.length]
+ }
+ render()
+}
+$('#save').onclick=()=>{const id=key();if(saved.has(id))saved.delete(id);else saved.add(id);render();notify(saved.has(id)?'Salvato nella prova':'Rimosso dai salvati')}
+$('#wear').onclick=()=>{
+ const id=key()
+ if(worn.has(id)){worn.delete(id);render();notify('Registrazione annullata');return}
+ const selected=new Set()
+ function record(){
+  worn.set(id,[...selected]);modal.close();render()
+  notify(selected.size?'Con '+[...selected].map(n=>names[n].toLowerCase()).join(', '):'Segnato nella prova')
+ }
+ if(mode===2){record();return}
+ const confirm=$('#confirm')
+ function update(){confirm.textContent=selected.size?'Conferma con '+selected.size+(selected.size===1?' accessorio':' accessori'):'Senza accessori'}
+ openChoices('Accessori facoltativi',[8,16,17].map(n=>{
+  const b=button(art(n)+names[n],()=>{
+   if(selected.has(n))selected.delete(n);else selected.add(n)
+   b.setAttribute('aria-pressed',selected.has(n));update()
+  },false)
+  return b
+ }))
+ confirm.hidden=false;confirm.onclick=record;update()
+}
 const icons=[sun,svg('M9 6a3 3 0 1 1 3 3v2L2 18v2h20v-2l-10-7'),svg('M3 5h18v16H3zM7 3v4m10-4v4M3 10h18'),svg('M3 7h18v14H3zM9 7V3h6v4M7 7v14M17 7v14')]
 ;['Oggi','Armadio','Calendario','Viaggi'].forEach((label,i)=>{
  const b=document.createElement('button');b.innerHTML=icons[i]+label
