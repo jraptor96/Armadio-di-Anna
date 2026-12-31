@@ -794,6 +794,11 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 #valigia .altre .limiti{font-size:14px;margin:16px 0 6px}
 #valigia .altre .interruttore{padding-top:12px;border-top:1px solid var(--filo);margin-top:0}
 #valigia .meteoViaggio{font-size:14px;line-height:1.4;margin:0 0 14px}
+#valigia .avvisoModifiche{display:flex;align-items:center;gap:12px;border-top:1px solid var(--filo);padding:10px 0}
+#valigia .avvisoModifiche p{flex:1;margin:0;font-size:14px}
+#valigia .avvisoModifiche strong{display:block;color:var(--inchiostro);font-weight:600}
+#valigia .avvisoModifiche button{font-size:15px}
+#valigia .avvisoModifiche+.viaggioTab{margin-top:0}
 #valigia .viaggioTab{display:flex;border-block:1px solid var(--filo);gap:22px;margin-top:16px}
 #valigia .viaggioTab button{height:46px;color:var(--muto);font-size:15px}
 #valigia .viaggioTab button.primary{color:var(--vino);box-shadow:inset 0 -2px var(--vino);font-weight:600}
@@ -1053,7 +1058,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.47';
+const VERSIONE='0.48';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -2161,8 +2166,10 @@ async function preparaMiniature(){
   }
 }
 const elemento=(tag,testo)=>{const e=document.createElement(tag);e.textContent=testo;return e};
-const inUso=()=>stato.valigie.find(v=>v.id===stato.aperta);
-let bozza=null,linguetta='outfit';
+// Solo l'editor di Viaggi vede la proposta. Oggi e Calendario leggono il piano confermato.
+const viaggioAperto=()=>stato.valigie.find(v=>v.id===stato.aperta);
+let bozza=null,propostaModificata=null,linguetta='outfit';
+const inUso=()=>propostaModificata||viaggioAperto();
 const giorniTra=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
 // ogni voce di v.giorni è un outfit; n è il giorno del viaggio
 const nGiorno=(x,i)=>x.n??i;
@@ -2173,6 +2180,7 @@ function nuovoViaggio(v){
     citta:v?.citta||v?.luogo?.nome||'',luogo:v?luogoMeta(v):null,nome:v?v.nome:'',inizio:v&&v.inizio||'',fine:v&&v.inizio?sposta(v.inizio,durata(v)-1):'',
     stili:v?Array.from({length:durata(v)},(_,d)=>v.giorni.filter((x,i)=>nGiorno(x,i)===d&&x.stile!=='Extra').map(x=>x.stile)):[],stagione:'',maxTop:'0',maxBottom:'0',giacca:'auto',mantieni:true,...v&&v.opzioni,
     obbligati:v?[...(v.obbligati||[])]:[]};
+  if(v&&viaggioAperto()?.confermato!==false)bozza.iniziale=firmaModifica(bozza);
   disegnaValigia();scrollTo(0,0);
 }
 // toglie i pianificati messi da questa valigia (quelli già indossati restano)
@@ -2187,10 +2195,23 @@ function aggiornaOggiInViaggio(v){
 }
 function sincronizza(v){
   aggiornaOggiInViaggio(v);
-  togliDalCalendario(v);v.nelCalendario=true;
-  v.giorni.forEach((x,i)=>{const g=sposta(v.inizio,nGiorno(x,i)),ids=capiDi(x.ids).map(c=>c.id);
-    if(!ids.length||(stato.diario[g]||[]).some(l=>corrispondeAlPiano(ids,l))||contiene(stato.piani,g,ids))return;
-    stato.piani[g]=[...(stato.piani[g]||[]),ids];v.inCalendario.push([g,firma(ids)])});
+  // Conserva l'ordine dei piani invariati, anche quando il giorno comprende
+  // altri outfit personali. Non prendere in gestione un piano già presente.
+  const nuovi=v.giorni.map((x,i)=>({
+    g:sposta(v.inizio,nGiorno(x,i)),ids:capiDi(x.ids).map(c=>c.id)
+  })).filter(({g,ids})=>ids.length&&!(stato.diario[g]||[]).some(l=>corrispondeAlPiano(ids,l)));
+  const rimasti=[];
+  for(const [g,f] of v.inCalendario||[]){
+    const n=(stato.piani[g]||[]).findIndex(ids=>firma(ids)===f);
+    if(n<0)continue;
+    if(nuovi.some(x=>x.g===g&&firma(x.ids)===f))rimasti.push([g,f]);
+    else togli(stato.piani,g,n);
+  }
+  v.nelCalendario=true;v.inCalendario=rimasti;
+  for(const {g,ids} of nuovi){
+    if(contiene(stato.piani,g,ids))continue;
+    stato.piani[g]=[...(stato.piani[g]||[]),ids];v.inCalendario.push([g,firma(ids)]);
+  }
 }
 function inCalendario(){
   const v=inUso();
@@ -2269,7 +2290,7 @@ function calendarioDate(w){
 function barraAvanti(n,tot){const s=document.createElement('span');s.className='avanza';const i=document.createElement('i');i.style.width=(tot?n/tot*100:0)+'%';s.append(i);return s}
 function passi(){
   const w=bozza,vai=n=>{w.passo=n;disegnaValigia();scrollTo(0,0)};
-  const titolo=testaPagina(w.id?'Modifica viaggio':'Nuovo viaggio',()=>{if(w.passo===2)vai(1);else{bozza=null;disegnaValigia()}});
+  const titolo=testaPagina(w.id?'Modifica viaggio':'Nuovo viaggio',indietroViaggio);
   const barra=document.createElement('div');barra.className='passi';barra.append(...[1,2].map(n=>{const i=document.createElement('i');if(n<=w.passo)i.className='fatto';return i}));
   const grande=(t,f)=>{const b=primario(t,f);b.classList.add('azione');return b};
   if(w.passo===1)return [titolo,barra,itinerario(w),...calendarioDate(w),
@@ -2306,7 +2327,8 @@ function abituale(){
   return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||'Casual';
 }
 async function crea(){
-  const w=bozza,prima=stato.valigie.find(v=>v.id===w.id);
+  const w=bozza,originale=stato.valigie.find(v=>v.id===w.id);
+  const prima=propostaModificata||originale;
   if(w.stagione==='Auto'&&w.luogo&&meteoInCorso.has(kLuogo(w.luogo))){
     const b=$('valigia').querySelector(':scope > .azione');
     b.disabled=true;b.textContent='Attendo le previsioni…';
@@ -2321,35 +2343,49 @@ async function crea(){
     return del.length?del.filter(x=>!x.ids.length).map(x=>nome+' ('+x.stile+')'):[nome+' (nessuna occasione)'];
   });
   if(vuoti.length&&!await chiedi('Resterebbero senza outfit:\n'+vuoti.join('\n')+'\n\nVa bene lasciarli vuoti?','Va bene'))return;
-  const v=prima||{id:idViaggio(),spunte:[],inCalendario:[]};
-  if(prima&&v.confermato!==false)v.pianifica=nelCal(v);
-  togliDalCalendario(v);
-  v.nelCalendario=false;v.confermato=false;giornoViaggio=0;
+  // Generare una proposta non deve alterare il viaggio in corso, nemmeno
+  // quando si torna più volte a modificare le date prima della conferma.
+  const v={id:prima?.id||idViaggio(),spunte:prima?.spunte||[],inCalendario:[],
+    pianifica:prima&&prima.confermato!==false?nelCal(prima):prima?.pianifica!==false,
+    nelCalendario:false,confermato:false};
+  giornoViaggio=0;
   const {nome,inizio,stagione,maxTop,maxBottom,giacca,luogo,citta,partenza,destinazione}=w;
   Object.assign(v,{luogo,citta,partenza,destinazione,nome:nome.trim()||citta||'Viaggio '+(stato.valigie.length+1),inizio,giorni,durata:w.stili.length,obbligati:w.obbligati,opzioni:{stagione,maxTop,maxBottom,giacca}});
   v.spunte=v.spunte.filter(id=>capiValigia(v).some(c=>c.id===id));
-  if(!prima)stato.valigie.push(v);
+  if(!originale)stato.valigie.push(v);
+  else if(originale.confermato!==false)propostaModificata=v;
+  else Object.assign(originale,v);
   stato.aperta=v.id;bozza=null;linguetta='outfit';salvaStato();disegnaValigia();scrollTo(0,0);
 }
 let giornoViaggio=0;
 function pagina(v){
+  const originale=viaggioAperto(),inModifica=propostaModificata===v;
   const lista=capiValigia(v),fatti=lista.filter(c=>v.spunte.includes(c.id)).length,daConfermare=v.confermato===false;
   const altro=bottone('',()=>apriMenu([
     ...v.chiuso?[]:[['Modifica viaggio',()=>nuovoViaggio(v)]],
     ...!daConfermare&&!v.chiuso?[['Concludi viaggio',()=>apriRientro(v)]]:[],
     ...!daConfermare&&!v.chiuso&&!nelCal(v)?[['Metti nel calendario',inCalendario]]:[],
-    ['Elimina viaggio',()=>annullabile('Viaggio eliminato',()=>{togliDalCalendario(v);stato.valigie=stato.valigie.filter(x=>x!==v);stato.aperta=null;salvaStato();disegnaValigia()})]]));
+    ...inModifica?[]:[['Elimina viaggio',()=>annullabile('Viaggio eliminato',()=>{togliDalCalendario(v);stato.valigie=stato.valigie.filter(x=>x!==v);stato.aperta=null;salvaStato();disegnaValigia()})]]]));
   altro.className='tondo nudo altroViaggio';altro.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');altro.setAttribute('aria-label','Azioni del viaggio');
   const quando=elemento('p',periodo(v)+(v.chiuso?' · concluso':nelCal(v)&&!daConfermare?' · nel calendario':''));quando.className='nota';
   const linguette=document.createElement('div');linguette.className='giorni viaggioTab';
   linguette.append(...[['outfit','Outfit'],['lista','Valigia '+fatti+'/'+lista.length]].map(([k,t])=>{const b=bottone(t,()=>{linguetta=k;disegnaValigia()});if(k===linguetta)b.className='primary';return b}));
-  const nodi=[testaPagina(v.nome,()=>{stato.aperta=null;salvaStato();disegnaValigia()},altro),quando,linguette];
+  const nodi=[testaPagina(v.nome,indietroViaggio,altro),quando];
+  if(inModifica)nodi.push(avvisoModifiche());
+  nodi.push(linguette);
   const ammessi=new Set(disponibiliPer(v).map(c=>c.id));
   const nonDisponibili=usatiNelViaggio(v).some(id=>!ammessi.has(id));
   if(!v.chiuso&&nonDisponibili)nodi.push(elemento('p','Alcuni capi non sono più disponibili. Modifica il viaggio per aggiornare la proposta.'));
   const conferma=()=>{
     if(nonDisponibili||v.giorni.some(g=>coppieVietate(g.ids).length)){
       avvisa('Sostituisci i capi non disponibili o esclusi prima di confermare.');return;
+    }
+    if(inModifica){
+      aggiornaOggiInViaggio(originale);
+      if(v.inizio&&v.pianifica!==false)v.inCalendario=originale.inCalendario;
+      else togliDalCalendario(originale);
+      stato.valigie[stato.valigie.indexOf(originale)]=v;
+      propostaModificata=null;
     }
     v.confermato=true;
     if(v.inizio&&v.pianifica!==false)sincronizza(v);
@@ -2360,7 +2396,7 @@ function pagina(v){
     if(v.inizio)nodi.push(ingresso('Pianifica nel calendario','checkbox',v.pianifica!==false,attivo=>{
       v.pianifica=attivo;salvaStato();
     }));
-    const b=primario('Conferma viaggio',conferma);b.id='confermaViaggio';b.classList.add('azione');nodi.push(b);
+    const b=primario(inModifica?'Conferma modifiche':'Conferma viaggio',conferma);b.id='confermaViaggio';b.classList.add('azione');nodi.push(b);
   };
   if(linguetta==='lista'){
     nodi.push(...listaViaggio(v,lista));
@@ -2927,8 +2963,7 @@ function indietro(){
   if(vista==='vOutfit'&&!$('pannello').hidden)return void($('pannello').hidden=true);
   if(vista==='vArmadio'&&vistaSalvati)return cambiaRaccolta();
   if(vista==='vArmadio'&&armadioFiltrato())return armadioPrincipale();
-  if(vista==='vValigia'&&bozza){if(bozza.passo===2)bozza.passo=1;else bozza=null;return disegnaValigia()}
-  if(vista==='vValigia'&&inUso()){stato.aperta=null;salvaStato();return disegnaValigia()}
+  if(vista==='vValigia'&&(bozza||inUso()))return indietroViaggio();
   if(vista==='vImpostazioni')return mostraVista(vistaPrima);
   if(vista!=='vOutfit'){const t=percorso.pop()||'vOutfit';tornando=true;mostraVista(t);tornando=false;if(t==='vOutfit')percorso=[];scrollTo(0,0);entraDa($(t),-1);return}
   if(domani)$('quandoBox').querySelector('[data-d=""]').click();
@@ -2978,11 +3013,15 @@ function accompagna(p,arriva){
   p.giro=requestAnimationFrame(giro);
 }
 const subito=()=>{if(passo)concludi(passo,passo.arriva)};
-function vai(v){
+async function vai(v){
   subito();
   if(v===vista){
     if(v==='vCalendario'){disegnaCalendario(oggi());scrollTo(0,0)}
     return;
+  }
+  if(vista==='vValigia'&&modificheInCorso()){
+    if(!await scartaModifiche())return;
+    disegnaValigia();
   }
   if(!SEZIONI.includes(vista)||indice(v)===indice(vista)){mostraVista(v);scrollTo(0,0);return}
   const p=affianca(v);segui(p,0);accompagna(p,true);

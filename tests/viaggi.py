@@ -178,6 +178,106 @@ def verifica(browser, url, width, height):
     page.close()
 
 
+def verifica_modifiche(browser, url):
+    """Una modifica in sospeso deve convivere con l'originale anche offline."""
+    page = browser.new_page(viewport=dict(width=390, height=844),
+                            has_touch=True, is_mobile=True, timezone_id='Europe/Rome')
+    page.clock.set_fixed_time('2026-09-10T09:00:00+02:00')
+    page.set_default_timeout(7000)
+    errori = []
+    page.on('pageerror', lambda e: errori.append(str(e)))
+    page.route('https://**', lambda route: route.abort())
+    page.goto(url)
+    page.wait_for_selector('#vArmadio')
+    js, tap = page.evaluate, page.tap
+    js("""async () => {
+      await navigator.serviceWorker.ready;
+      await tx('readwrite',s=>{
+        for(const [id,categoria] of Object.entries({a:'Abito',t:'Top',b:'Bottom',
+             s:'Scarpe',x:'Accessori'}))
+          s.put({id,categoria,nome:id,stagione:'Tutte',stili:['Casual'],colore:'Blu'});
+      });
+      await carica();
+      stato.armadi=[{id:'ct',nome:'Catania',ids:['b']}];
+      stato.valigie=[{id:'v',inizio:oggi(),nome:'Catania',citta:'Catania',destinazione:'ct',
+        spunte:['t'],confermato:true,obbligati:['x'],durata:1,
+        giorni:[{n:0,stile:'Casual',ids:['b','t','s']}]}];
+      sincronizza(stato.valigie[0]);
+      stato.piani[sposta(oggi(),1)]=[['a','s']];
+      await salvaStato();
+    }""")
+    page.context.set_offline(True)
+
+    def apri():
+        page.reload()
+        page.wait_for_selector('#statoLook')
+        assert js("chiave(outfit)==='b+s+t' && viaggioIn(oggi()).nome==='Catania'")
+        tap('#barra [data-v=vValigia]')
+        page.wait_for_function("!passo && vista==='vValigia'")
+
+    def modifica(nome, estendi=False):
+        tap('.altroViaggio')
+        page.get_by_text('Modifica viaggio', exact=True).tap()
+        if estendi:
+            for giorno in ('10','11'):
+                tap(f'.griglia7 [data-g="2026-09-{giorno}"]')
+        page.fill('#valigia>label input',nome)
+        tap('#valigia>.azione')
+        tap('#valigia>.azione')
+        page.wait_for_selector('#scartaModifiche')
+
+    apri()
+    tap('.viaggio-card')
+    originale = js("JSON.stringify([viaggioAperto(),stato.piani])")
+    modifica('Nuovo nome')
+    tap('.viaggioTab button:nth-child(2)')
+    page.locator('#valigia .rigaBagaglio input').first.tap()
+    assert js("viaggioIn(oggi()).spunte.length===1 && inUso().spunte.length===2")
+    tap('#valigia .indietroPagina')
+    page.get_by_text('Continua a modificare', exact=True).tap()
+    assert js("inUso().nome==='Nuovo nome' && inUso().spunte.length===2")
+    tap('#barra [data-v=vOutfit]')
+    tap('#chiedi .primary')
+    page.wait_for_function("!passo && vista==='vOutfit'")
+    assert js("chiave(outfit)==='b+s+t' && !propostaModificata")
+    assert js("JSON.stringify([viaggioAperto(),stato.piani])") == originale
+    tap('#barra [data-v=vValigia]')
+    page.wait_for_function("!passo && vista==='vValigia'")
+    tap('.altroViaggio')
+    page.get_by_text('Modifica viaggio', exact=True).tap()
+    page.fill('#valigia>label input','Solo una prova')
+    page.wait_for_function("!ignora && guardie===profondita()")
+    js('history.back()')
+    tap('#chiedi .primary')
+    page.wait_for_function("!bozza && !ignora && guardie===profondita()")
+    assert js("JSON.stringify([viaggioAperto(),stato.piani])") == originale
+    modifica('Da scartare')
+    tap('#scartaModifiche')
+    tap('#chiedi .primary')
+    page.wait_for_selector('#scartaModifiche', state='hidden')
+    assert js("JSON.stringify([viaggioAperto(),stato.piani])") == originale
+    modifica('Catania esteso', estendi=True)
+    modifica('Due giorni')
+    assert js("durata(inUso())===2 && !viaggioIn('2026-09-11') && stato.piani[oggi()].length===1")
+    tap('#confermaViaggio')
+    assert js("""stato.valigie.length===1 && !propostaModificata &&
+      viaggioIn('2026-09-11').nome==='Due giorni' && stato.piani[oggi()].length===1 &&
+      stato.piani['2026-09-11'].filter(ids=>firma(ids)==='a+s').length===1 &&
+      inUso().spunte[0]==='t' && inUso().obbligati[0]==='x'""")
+    # Un outfit registrato nel frattempo non deve essere ripianificato.
+    js("registra(oggi(),['b','t','s','x'])")
+    modifica('Cambio nome')
+    tap('#confermaViaggio')
+    assert js("!stato.piani[oggi()] && stato.diario[oggi()].length===1")
+    modifica('Senza calendario')
+    tap('#valigia>.interruttore input')
+    assert js("nelCal(viaggioAperto()) && !stato.piani[oggi()]")
+    tap('#confermaViaggio')
+    assert js("!stato.piani[oggi()] && firma(stato.piani['2026-09-11'][0])==='a+s'")
+    assert not errori, errori
+    page.close()
+
+
 def verifica_destinazione(browser, url):
     page = browser.new_page(viewport=dict(width=414, height=896), has_touch=True,
                             is_mobile=True, timezone_id='Europe/Rome')
@@ -245,6 +345,8 @@ if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=which('chromium'))
+        verifica_modifiche(browser, f'http://127.0.0.1:{server.server_port}/')
+        print('OK modifiche, ripristino e conferma del viaggio')
         for size in [(390, 844), (320, 568)]:
             verifica(browser, f'http://127.0.0.1:{server.server_port}/', *size)
             print('OK viaggi offline', size)
