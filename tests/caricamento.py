@@ -20,6 +20,8 @@ def verifica(browser, url):
     page.goto(url)
     tap = page.tap
     tap('#aggiungi')
+    assert page.is_visible('#nome') and not page.is_visible('#campoCapo')
+    assert page.get_attribute('#nome', 'placeholder') == 'Facoltativo'
     tap('#salva')
     assert page.inner_text('#mancanti') == 'Scegli tipo, colore e stile.'
     assert not page.locator('#foto').is_visible()
@@ -65,8 +67,11 @@ def verifica(browser, url):
     tap('#stili label:first-of-type')
     tap('#stili label:nth-of-type(2)')
     tap('#stagioniCapo button:last-child')
-    tap('#apriDettagli')
+    assert page.get_attribute('#nome', 'placeholder') == 'Maglieria bordeaux'
     page.fill('#nome', 'Cardigan a righe')
+    page.press('#nome', 'Enter')
+    assert page.is_visible('#scheda') and not leggi()
+    tap('#apriDettagli')
     tap('#preferito')
     tap('#fattoCampo')
 
@@ -98,9 +103,11 @@ def verifica(browser, url):
     assert page.inner_text('#conta') == '3 di 3'
     assert page.inner_text('#salva') == 'Salva capo'
     scegli_tipo('Giacca')
+    nome_auto = page.get_attribute('#nome', 'placeholder')
+    assert nome_auto.startswith('Soprabito ')
     tap('#salva')
     page.wait_for_selector('#scheda', state='hidden')
-    assert len(leggi()) == 2
+    assert len(leggi()) == 2 and any(c["nome"] == nome_auto for c in leggi())
 
     # Una sostituzione fallita deve lasciare intatti lo scatto e i dettagli.
     page.evaluate("modifica(capi.find(c=>c.categoria==='Maglia'))")

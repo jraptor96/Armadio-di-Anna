@@ -533,94 +533,124 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 .spunta input[type=checkbox]:checked{background:var(--bordeaux);border-color:var(--bordeaux)}
 .spunta input[type=checkbox]:checked::after{opacity:1;translate:none}
 /* Nuovo capo e modifica */
+#scheda{
+  --carta:#fffdf9;--vino:#761d3b;--inchiostro:#291e1d;--muto:#70605c;--filo:#e6ded6;
+  --rosaTenue:#f7edef;--neutro:#f4f0ea;--testo:var(--inchiostro);--bordeaux:var(--vino);
+  --serif:Georgia,'Times New Roman',serif;--margine:clamp(16px,5vw,25px);
+  padding:env(safe-area-inset-top) var(--margine) 0;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom));
+  scrollbar-color:var(--filo) transparent;scrollbar-width:thin;caret-color:var(--vino)
+}
 #scheda,#campoCapo{
-  --carta:#fffefa;--vino:#751635;--filo:#dcd4cd;--inchiostro:#271c1b;
-  --muto:#695955;--bordeaux:var(--vino);--testo:var(--inchiostro);--serif:Georgia,'Times New Roman',serif;
   color:var(--inchiostro);background:var(--carta);box-shadow:none;border:0;overscroll-behavior:contain;
   -webkit-backdrop-filter:none;backdrop-filter:none
 }
-#scheda{padding:env(safe-area-inset-top) 18px 0;scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+#scheda ::selection{background:#eed4db}
 #form{display:flex;flex-direction:column;min-height:100%}
-#scheda header{display:flex;align-items:center;gap:8px;flex:none}
-#form>header{gap:6px;padding:8px 0;border-bottom:1px solid var(--filo)}
-#scheda h2{font:normal clamp(30px,8.5vw,38px)/1.08 var(--serif);letter-spacing:-.04em;margin:0 auto 0 0}
+#form>div{flex-shrink:0}
+#scheda header{display:flex;align-items:center;gap:12px;padding:8px 0;flex:none}
+#scheda h2{font:normal clamp(31px,8.5vw,38px)/1.08 var(--serif);letter-spacing:-.035em;margin:0 auto 0 0;outline:none}
 #scheda button,#scheda .btn{min-height:44px;background:none;border:0;box-shadow:none;border-radius:0;color:var(--vino);padding:0}
-#scheda button.primary{background:var(--vino);color:white;min-height:48px;border-radius:8px;font-weight:600}
+#scheda button.primary{background:var(--vino);color:white;min-height:50px;border-radius:10px;font-weight:600}
 #scheda button:disabled{opacity:.55}
-#scheda :is(button,a):focus-visible,#scheda label:has(input:focus-visible){outline:2px solid var(--vino);outline-offset:-2px}
-#scheda .chiudiCampo{width:44px;display:grid;place-items:center;color:var(--inchiostro);margin-left:-10px}
-#conta{font-variant-numeric:tabular-nums;font-size:14px}
-#areaFoto{padding-top:14px;flex:auto;display:flex;flex-direction:column;justify-content:center}
-#areaFoto h3{font:normal clamp(21px,5.7vw,26px)/1.2 var(--serif);letter-spacing:-.025em;margin:0}
-#areaFoto p{color:var(--muto);font-size:14px;line-height:1.35;margin:5px 0 12px;text-wrap:pretty}
-#azioniGem,#comandiFoto,#ritorno{display:flex;gap:8px}
-#azioniGem>*,#comandiFoto button,#ritorno button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px;line-height:1.15;min-height:44px}
-#azioniGem a,#azioniGem button,#scheda #importaGem{border-radius:8px;text-decoration:none;border:1px solid var(--vino);font-weight:550}
-#azioniGem:not(.copiato) button,#azioniGem.copiato a,#scheda #importaGem{background:var(--vino);color:var(--carta)}
-#comandiFoto{margin:3px 0;gap:0}
-#comandiFoto button+button{border-left:1px solid var(--filo)}
+#scheda :is(button,a,textarea):focus-visible,#scheda fieldset label:has(input:focus-visible){outline:2px solid var(--vino);outline-offset:-2px}
+#scheda .chiudiCampo{width:44px;display:grid;place-items:center;color:var(--inchiostro);margin-right:-10px}
+#conta{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muto)}
+#gemini,#ritorno{background:var(--rosaTenue);padding:13px 15px 10px;border-radius:14px}
+#areaFoto h3{display:flex;align-items:center;gap:8px;font:normal clamp(19px,5.25vw,23px)/1.2 var(--serif);letter-spacing:-.025em;margin:0}
+#areaFoto h3 svg{color:var(--vino);width:19px;height:19px;flex:none}
+#areaFoto p{color:#624e50;font-size:14px;line-height:1.4;margin:5px 0 9px;text-wrap:pretty}
+#azioniGem,#comandiFoto,#ritorno>div{display:flex;gap:8px}
+#azioniGem>*,#comandiFoto button,#ritorno button{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:14px;font-weight:550;line-height:1.15;min-height:44px;text-decoration:none;color:var(--vino)
+}
+#azioniGem button,#azioniGem a,#ritorno button{border-radius:8px}
+#azioniGem:not(.copiato) button,#azioniGem.copiato a,#scheda #importaGem{background:var(--carta);box-shadow:0 1px 3px #4c192017}
+#azioniGem.copiato button::before{content:'';width:10px;height:5px;border:solid currentColor;border-width:0 0 1.7px 1.7px;transform:translateY(-2px) rotate(-45deg)}
+#comandiFoto{padding:3px 0;gap:0;align-items:center}
+#comandiFoto:before{content:'';height:19px;width:1px;background:var(--filo)}
+#comandiFoto button{font-weight:500;gap:8px;color:var(--inchiostro)}
+#comandiFoto button:first-child{order:-1}
 #comandiFoto svg{width:19px}
-#ritorno{flex-wrap:wrap;gap:4px;padding-bottom:10px}
-#ritorno :is(h3,p){flex-basis:100%}
-#fotoScelta{display:flex;align-items:center;gap:14px;padding-bottom:12px}
-#anteprima{object-fit:contain;mix-blend-mode:multiply;flex:1;min-width:0;height:clamp(136px,19dvh,230px)}
-#fotoScelta>div{flex:0 0 39%;text-align:left}
-#fotoScelta button,#fotoScelta label{width:100%;margin:0;text-align:left;font-size:15px}
-#fotoScelta label{min-height:46px;border-block:1px solid var(--filo)}
+#testoPrompt{border-radius:8px;border-color:#c3a9af}
+#ritorno{margin-bottom:14px}
+#fotoScelta{display:flex;align-items:center;gap:6%;padding:0 0 14px}
+#anteprima{object-fit:contain;mix-blend-mode:multiply;flex:1;min-width:0;height:clamp(146px,20dvh,210px)}
+#fotoScelta>div{flex:0 0 45%;text-align:left}
+#fotoScelta button,#fotoScelta label{width:100%;margin:0;text-align:left;font-size:14px;display:flex;align-items:center;gap:8px}
+#fotoScelta button svg{width:18px}
+#fotoScelta label{min-height:48px;justify-content:space-between;border-block:1px solid var(--filo)}
 #areaFoto #statoFoto,#mancanti{font-size:14px;line-height:1.3;margin:4px 0;color:#982429}
 #statoFoto:empty,#notaSfondo:empty,#mancanti:empty{display:none}
-#campiCapo{border-block:1px solid var(--filo)}
-#campiCapo fieldset{margin:0;padding:0 0 8px;min-width:0}
-#campiCapo legend{width:100%;padding:10px 0 6px;margin:0;border-top:1px solid var(--filo);color:var(--inchiostro);font-size:16px;font-weight:600;line-height:1.25}
-#campiCapo #tipoCapo legend{border:0}
-#campiCapo legend span{float:right;max-width:78%;text-align:right;color:var(--muto);font-size:13px;font-weight:400;padding-top:2px}
+#nomeCapo{display:flex;align-items:center;gap:16px;border-block:1px solid var(--filo);padding:4px 0;margin:0}
+#nomeCapo,#campiCapo legend{color:var(--inchiostro);font-size:16px;line-height:1.25;font-weight:600}
+#nomeCapo svg{flex:none;color:var(--muto);width:17px}
+#nomeCapo:focus-within{border-bottom-color:var(--vino)}
+#nomeCapo:has(:focus-visible){box-shadow:0 1px var(--vino)}
+#nomeCapo:focus-within svg{color:var(--vino)}
+#nome{min-width:0;min-height:44px;padding:0;margin:0;border:0;font:inherit;font-weight:400;background:transparent;outline:none;box-shadow:none}
+#nome::placeholder{color:var(--muto);opacity:1}
+#campiCapo fieldset{margin:0;padding:0;min-width:0}
+#campiCapo legend{width:100%;padding:13px 0 7px;margin:0}
+#campiCapo legend span{float:right;max-width:76%;text-align:right;color:var(--muto);font-size:13px;font-weight:400;line-height:1.3;padding-top:2px}
 #campiCapo [aria-invalid=true] legend{color:#982429}
 #tipiCapo,#stagioniCapo,#campiCapo #stili,#campiCapo #colori{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 #tipiCapo button,#stagioniCapo button,#stili label{
-  display:flex;align-items:center;justify-content:center;gap:2px;flex-direction:column;position:relative;
-  margin:0;padding:3px 1px;border:1px solid var(--filo);border-radius:7px;box-shadow:none;
-  font-size:13px;text-align:center;line-height:1.1;background:transparent;color:var(--inchiostro)
+  display:flex;align-items:center;justify-content:center;position:relative;
+  margin:0;padding:4px 2px;border:0;border-radius:8px;box-shadow:none;
+  font-size:14px;text-align:center;line-height:1.2;background:var(--neutro);color:var(--inchiostro);touch-action:manipulation
 }
-#tipiCapo button{min-height:56px}
-#tipiCapo svg{width:20px;height:20px;stroke-width:1.5}
-#stili svg{display:none}
-#campiCapo #stili{grid-template-columns:repeat(5,minmax(0,1fr))}
-#stagioniCapo{grid-template-columns:.65fr 1.25fr 1.25fr}
-#campiCapo :is(#tipiCapo,#stagioniCapo) [aria-pressed=true],#campiCapo #stili label:has(input:checked){color:var(--vino);background:#f8edef;border-color:var(--vino);font-weight:600}
-#campiCapo #colori{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
-#campiCapo #colori legend{padding-bottom:2px}
+#tipiCapo button{background:transparent;min-height:62px;flex-direction:column;gap:5px;padding:5px 0;font-size:13px}
+#tipiCapo svg{width:30px;height:30px;stroke-width:1.15;flex:none}
+#tipiCapo button span{text-wrap:balance}
+#tipiCapo{margin-inline:-6px}
+#campiCapo #stili{grid-template-columns:1fr 1.65fr 1fr 1.2fr .9fr;gap:5px}
+#stagioniCapo{grid-template-columns:.6fr 1.25fr 1.25fr;gap:5px}
+#campiCapo :is(#tipiCapo,#stagioniCapo) [aria-pressed=true],#campiCapo #stili label:has(input:checked){
+  color:var(--vino);background:var(--rosaTenue);box-shadow:inset 0 0 0 1.3px var(--vino)
+}
+#campiCapo #colori{grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-inline:-6px}
+#campiCapo #colori legend{padding:10px 6px 2px}
 #colori label{background:none;border:0;justify-content:center;min-height:44px;margin:0;padding:0;font-size:0;gap:0}
-#colori .pallino{width:min(7vw,30px);height:min(7vw,30px);border:1px solid rgba(43,23,29,.18)}
+#colori .pallino{width:clamp(24px,7.3vw,32px);height:clamp(24px,7.3vw,32px);border:1px solid rgba(43,23,29,.13)}
 #colori label:has(input:checked) .pallino{outline:2px solid var(--vino);outline-offset:3px}
-#campiCapo #apriDettagli{display:flex;align-items:center;gap:6px;text-align:right;width:100%;border-top:1px solid var(--filo);color:var(--inchiostro)}
-#apriDettagli b{margin-right:auto;font-weight:600}
-#apriDettagli span{color:var(--muto);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#apriDettagli svg{flex:none;width:17px}
-.salvaRiga{position:sticky;bottom:0;flex:none;display:flex;flex-wrap:wrap;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--carta);gap:8px;z-index:1}
+#campiCapo{padding-bottom:8px}
+#scheda #apriDettagli{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;
+  padding-right:10px;font-size:15px;color:var(--inchiostro)
+}
+#apriDettagli svg{width:20px;stroke-width:1.55}
+#scheda #apriDettagli.attivo{color:var(--vino)}
+#apriDettagli.attivo:after{content:'';width:6px;height:6px;background:var(--vino);border-radius:50%}
+#scheda .salvaRiga:has(#salta:not([hidden])) #apriDettagli{padding-right:0}
+.salvaRiga:has(#salta:not([hidden])) #apriDettagli span{display:none}
+.salvaRiga{position:sticky;bottom:0;margin:auto calc(-1 * var(--margine)) 0;flex:none;display:flex;flex-wrap:wrap;padding:10px var(--margine) calc(10px + env(safe-area-inset-bottom));background:var(--carta);gap:8px;z-index:1;border-top:1px solid var(--filo)}
 #salva{flex:1}
-#scheda #salta{border-radius:8px;border:1px solid var(--vino);padding:0 16px}
+#scheda #salta{border-radius:10px;border:1px solid var(--filo);padding:0 16px}
 #mancanti{flex-basis:100%}
-#campoCapo{margin:auto auto 0;width:min(100%,520px);max-width:100%;max-height:90dvh;padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
-#campoCapo h2{font-size:30px;outline:none}
-#campoCapo header{padding-bottom:8px;border-bottom:1px solid var(--filo)}
-#campoCapo fieldset{margin:8px 0}
+#campoCapo{margin:auto auto 0;width:min(100%,520px);max-width:100%;max-height:90dvh;padding:8px var(--margine) calc(14px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+#campoCapo h2{font-size:29px}
+#campoCapo header{border-bottom:1px solid var(--filo)}
+#campoCapo #aggiungiNonCon{display:flex;align-items:center;width:100%;border-block:1px solid var(--filo);min-height:56px;color:var(--inchiostro)}
+#aggiungiNonCon span{margin-left:auto;font-size:14px;color:var(--vino)}
+#aggiungiNonCon svg{width:16px;margin-left:4px}
+#campoCapo #nonCon:empty{display:none}
 #campoCapo #fattoCampo{width:100%;margin-top:12px}
-#campoCapo #elimina{color:#a3231c}
-#campoCapo .interruttore{min-height:44px;margin:6px 0}
-#campoCapo #nome{border-radius:8px}
-#nonCon button{padding:0 10px;border:1px solid var(--filo);border-radius:8px}
-@media(max-height:710px),(max-width:365px){
-  #scheda{padding-inline:12px}
-  #scheda #titoloScheda{font-size:27px}
-  #form>header{padding:3px 0}
-  #areaFoto{padding-top:8px}
-  #campiCapo legend{padding:6px 0 4px;font-size:15px}
-  #campiCapo legend span{font-size:12px}
-  #campiCapo fieldset{padding-bottom:5px}
-  #tipiCapo button,#stagioniCapo button,#stili label{font-size:12px}
-  #tipiCapo button{min-height:50px}
-  #scheda #azioniGem>*,#comandiFoto button,#fotoScelta label,#fotoScelta button{font-size:14px}
-  .salvaRiga{padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+#campoCapo #elimina{color:#a3231c;margin-top:12px;font-size:15px}
+#campoCapo .interruttore{min-height:48px;margin:6px 0}
+#campoCapo #nonCon button{padding:0 10px;overflow-wrap:anywhere;border:1px solid var(--filo);border-radius:8px}
+@media(max-width:405px){
+  #stili label,#stagioniCapo button{font-size:13px}
+}
+@media(max-width:365px){
+  #scheda{--margine:14px}
+  #scheda #apriDettagli{gap:5px;font-size:14px;padding-right:2px}
+  #scheda #salta{padding-inline:10px}
+  #scheda #salva{font-size:15px}
+  #gemini,#ritorno{padding:12px}
+  #campiCapo #stili{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #stili label,#tipiCapo button,#stagioniCapo button{font-size:12px}
+  #scheda #azioniGem>*,#ritorno button,#fotoScelta button,#fotoScelta label{font-size:13px;gap:4px}
 }
 </style>
 </head>
@@ -750,14 +780,14 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 <dialog id="scheda" aria-labelledby="titoloScheda">
 <form id="form">
   <header>
-    <button type="button" class="chiudiCampo" id="chiudi" aria-label="Chiudi"></button>
-    <h2 id="titoloScheda">Nuovo capo</h2>
+    <h2 id="titoloScheda" tabindex="-1" autofocus>Nuovo capo</h2>
     <span id="conta" role="status"></span>
+    <button type="button" class="chiudiCampo" id="chiudi" aria-label="Chiudi"></button>
   </header>
   <div id="areaFoto">
     <div id="gemini">
       <h3>Foto da catalogo con Gemini</h3>
-      <p>In Gemini incolla le istruzioni e allega lo scatto. Salva il risultato in Foto e importalo qui.</p>
+      <p>Incolla le istruzioni in Gemini e allega lo scatto. Poi torna qui con la foto pronta.</p>
       <div id="azioniGem">
         <button type="button" id="copia">Copia istruzioni</button>
         <a id="apriGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Apri Gemini<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -768,8 +798,10 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
     <div id="ritorno" hidden>
       <h3>Foto pronta?</h3>
       <p>Salva il risultato di Gemini in Foto e importalo qui. Se lo sfondo è verde o magenta, l’armadio lo rimuove automaticamente.</p>
-      <button type="button" id="importaGem">Importa da Foto</button>
-      <button type="button" id="rivediGem">Rivedi le istruzioni</button>
+      <div>
+        <button type="button" id="importaGem">Importa da Foto</button>
+        <button type="button" id="rivediGem">Rivedi istruzioni</button>
+      </div>
     </div>
     <div id="fotoScelta" hidden>
       <img id="anteprima" alt="Foto del capo">
@@ -790,33 +822,34 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
     <p id="statoFoto" role="status"></p>
   </div>
   <div id="campiCapo">
+    <label id="nomeCapo">Nome
+      <input id="nome" placeholder="Facoltativo" aria-label="Nome del capo (facoltativo)" enterkeyhint="done" autocomplete="off">
+    </label>
     <fieldset id="tipoCapo">
       <legend>Tipo <span id="esempioTipo"></span></legend>
       <select id="categoria" hidden></select>
       <div id="tipiCapo"></div>
     </fieldset>
     <fieldset id="colori"><legend>Colore <span id="nomeColore" aria-live="polite"></span></legend></fieldset>
-    <fieldset id="stili"><legend>Stile <span>Anche più di uno</span></legend></fieldset>
+    <fieldset id="stili"><legend>Stile <span>Scelta multipla</span></legend></fieldset>
     <fieldset id="stagioneCapo">
       <legend>Stagione</legend>
       <select id="stagione" hidden><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select>
       <div id="stagioniCapo"></div>
     </fieldset>
-    <button type="button" id="apriDettagli" aria-haspopup="dialog"><b>Dettagli</b><span></span></button>
   </div>
   <div class="salvaRiga">
     <p id="mancanti" role="alert"></p>
+    <button type="button" id="apriDettagli" aria-haspopup="dialog"><span>Preferenze</span></button>
     <button type="button" id="salta" hidden>Salta</button>
     <button type="submit" class="primary" id="salva">Salva capo</button>
   </div>
   <dialog id="campoCapo" aria-labelledby="titoloCampo">
-    <header><h2 id="titoloCampo" tabindex="-1">Dettagli</h2><button type="button" id="chiudiCampo" class="chiudiCampo" aria-label="Chiudi"></button></header>
+    <header><h2 id="titoloCampo" tabindex="-1">Preferenze</h2><button type="button" id="chiudiCampo" class="chiudiCampo" aria-label="Chiudi"></button></header>
     <section id="dettagli">
-      <label>Nome del capo<input id="nome" placeholder="Generato automaticamente" autocomplete="off"></label>
       <label class="interruttore"><input type="checkbox" id="preferito">Capo preferito</label>
-      <fieldset><legend>Non abbinare con</legend><div class="chips" id="nonCon"></div>
-        <button type="button" id="aggiungiNonCon">Scegli capi</button>
-      </fieldset>
+      <button type="button" id="aggiungiNonCon" aria-haspopup="dialog">Non abbinare con<span>Scegli capi</span></button>
+      <div class="chips" id="nonCon"></div>
       <button type="button" id="elimina" class="pericolo">Elimina capo</button>
     </section>
     <button type="button" class="primary" id="fattoCampo">Fatto</button>
@@ -836,7 +869,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.39';
+const VERSIONE='0.40';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -993,10 +1026,10 @@ for(const b of $('subArmadio').children)b.onclick=()=>{vistaSalvati=!!b.dataset.
 // La scheda distingue il capo corrente dalle foto ancora da catalogare.
 const campoCapo=$('campoCapo');
 const tipoCapo={
-  Top:['Top','Maglietta, canotta o maglione a pelle'],
-  Maglia:['Maglieria','Cardigan, maglione o blazer sopra un top'],
+  Top:['Top','Maglietta, canotta o maglia a pelle'],
+  Maglia:['Maglieria','Cardigan, maglione o blazer'],
   Giacca:['Soprabito','Cappotto, pelliccia o giacca a vento'],
-  Bottom:['Pantaloni e gonne','Jeans, pantaloni, shorts o gonna'],
+  Bottom:['Bottom','Pantaloni, gonne o shorts'],
   Abito:['Abito','Vestito intero'],Scarpe:['Scarpe','Sandali, stivali o sneakers'],
   Accessori:['Accessori','Borsa, cintura o foulard'],Altro:['Altro','Escluso dalle proposte automatiche']
 };
@@ -1025,6 +1058,12 @@ function attendiGemini(attesa){
 function importazioneInCorso(){
   try{return Number(sessionStorage.getItem(ritornoGemini))>Date.now()}catch{return false}
 }
+function nomeAutomatico(tipo,colore){
+  const base=NOME(tipo)+' '+colore.toLowerCase();
+  let nome=base,n=1;
+  while(capi.some(c=>c.id!==corrente?.id&&c.nome===nome))nome=base+' '+(++n);
+  return nome;
+}
 function aggiornaScheda(){
   const multi=totaleFoto>1,occupato=elaborazione||salvataggio;
   $('conta').textContent=multi?(totaleFoto-daAggiungere.length)+' di '+totaleFoto:'';
@@ -1047,7 +1086,12 @@ function aggiornaScheda(){
   $('esempioTipo').textContent=tipoCapo[$('categoria').value]?.[1]||'';
   const colore=coloreScelto();
   $('nomeColore').textContent=colore+(coloreAuto?' · suggerito':'');
-  $('apriDettagli').querySelector('span').textContent=$('nome').value.trim()||($('preferito').checked?'Preferito':nonCon.length?'Esclusioni':'Nome e preferenze');
+  const tipo=$('categoria').value;
+  $('nome').placeholder=tipo&&colore?nomeAutomatico(tipo,colore):'Facoltativo';
+  const preferenze=[$('preferito').checked?'Preferito':'',nonCon.length?nonCon.length+(nonCon.length===1?' esclusione':' esclusioni'):''];
+  $('apriDettagli').classList.toggle('attivo',preferenze.some(Boolean));
+  $('apriDettagli').setAttribute('aria-label',['Preferenze',...preferenze].filter(Boolean).join(', '));
+  $('apriDettagli').disabled=salvataggio;
   if($('mancanti').textContent)verificaCampi();
 }
 function verificaCampi(){
@@ -1059,9 +1103,28 @@ function verificaCampi(){
   $('mancanti').textContent=mancanti.length?'Scegli '+mancanti.join(', ').replace(/, ([^,]+)$/,' e $1')+'.':'';
   return !mancanti.length;
 }
+// Icone della griglia, con dettagli leggibili anche senza un bordo attorno a ogni tipo.
+const disegniCapo={
+  Top:'M8 3 4 5 1 10l4 2 1-2v11h12V10l1 2 4-2-3-5-4-2Q12 7 8 3ZM8 3q4 8 8 0M6 19h12',
+  Maglia:'M9 3 5 5Q3 6 3 10L1 19l3 1 3-10-1 11h12l-1-11 3 10 3-1-2-9q0-4-2-5l-4-2Q12 5 9 3ZM9 3l3 8 3-8M12 11v10M6 19h12M2 17l3 1m14 0 3-1',
+  Giacca:'M9 3 5 5 2 16l3 1 2-7-2 11h14l-2-11 2 7 3-1-3-11-4-2-3-1ZM9 3l3 8 3-8M8 4 7 7h2L8 9l4 3 4-3-1-2h2l-1-3M12 11v10M7 12h10M7 17l2-2m6 0 2 2',
+  Bottom:'M6 3h12l2 18h-6L12 9l-2 12H4ZM6 5h12M6 9q3 0 3-4m6 0q0 4 3 4M12 5v4M5 19h5m4 0h5',
+  Abito:'M9 2 7 3v4l2 3-5 10q8 3 16 0l-5-10 2-3V3l-2-1q-3 7-6 0ZM9 10h6m-4 3-1 5m3-5 1 5',
+  Scarpe:'M2 11q5 3 8-3l6 5 5 1q2 1 2 4v1H2Q1 14 2 11ZM2 17h21M12 10l-2 2m4 0-2 2M2 13q3 0 4 4',
+  Accessori:'M5 8h14l2 13H3ZM8 10V7q0-5 4-5t4 5v3M5 12q7 3 14 0m-8 1.5v2h2v-2',
+  Altro:'M5 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0m8 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0m8 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0'
+};
 function preparaScheda(){
+  const stelle=icona('<path d="M10 3q0 11 10 11-10 0-10 9 0-9-9-9Q10 14 10 3ZM19 1v7m-3.5-3.5h7"/>');
+  $('gemini').querySelector('h3').insertAdjacentHTML('afterbegin',stelle);
+  $('usaGem').insertAdjacentHTML('afterbegin',stelle);
+  $('nomeCapo').insertAdjacentHTML('beforeend',icona('<path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/>'));
+  $('nome').onkeydown=e=>{
+    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur()}
+  };
   for(const b of document.querySelectorAll('#scheda .chiudiCampo'))b.innerHTML=icona('<path d="M5 5l14 14M19 5L5 19"/>');
-  $('apriDettagli').insertAdjacentHTML('beforeend',icona('<path d="m9 5 7 7-7 7"/>'));
+  $('apriDettagli').insertAdjacentHTML('afterbegin',icona('<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>'));
+  $('aggiungiNonCon').insertAdjacentHTML('beforeend',icona('<path d="m9 5 7 7-7 7"/>'));
   $('apriDettagli').onclick=()=>{
     campoCapo.showModal();campoCapo.scrollTop=0;$('titoloCampo').focus({preventScroll:true});
   };
@@ -1071,13 +1134,14 @@ function preparaScheda(){
       b.type='button';b.dataset.valore=o.value;
       if(k==='categoria'){
         const [nome,esempi]=tipoCapo[o.value];
-        b.setAttribute('aria-label',nome);b.title=esempi;
-        b.innerHTML=icona(ICONE_CAT[o.value]);b.append(elemento('span',nome));
+        b.setAttribute('aria-label',o.value==='Bottom'?'Bottom, pantaloni e gonne':nome);b.title=esempi;
+        b.innerHTML=icona('<path d="'+disegniCapo[o.value]+'"/>');b.append(elemento('span',nome));
       }else b.textContent=o.value.replace('/',' / ');
       $(id).append(b);
     }
   }
   $('libreria').innerHTML=icona('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/>')+'Scegli da Foto';
+  $('cambiaFoto').prepend($('libreria').querySelector('svg').cloneNode(true));
   $('fotocamera').insertAdjacentHTML('afterbegin',icona('<path d="M3 8h5l2-3h4l2 3h5v12H3Z"/><circle cx="12" cy="13" r="3.5"/>'));
   $('libreria').onclick=$('importaGem').onclick=$('cambiaFoto').onclick=()=>$('foto').click();
   $('fotocamera').onclick=()=>$('scatto').click();
@@ -1310,10 +1374,7 @@ $('form').onsubmit=async e=>{
     nome:$('nome').value.trim(),categoria:$('categoria').value,stagione:$('stagione').value,
     colore:coloreScelto(),stili:stileScelto(),preferito:$('preferito').checked,forma:1};
   if(fotoTaglio&&immagine===fotoTaglio)c.originale=fotoOrig;else delete c.originale;
-  if(!c.nome){
-    const base=NOME(c.categoria)+' '+c.colore.toLowerCase();let n=1;
-    c.nome=base;while(capi.some(x=>x.id!==c.id&&x.nome===c.nome))c.nome=base+' '+(++n);
-  }
+  if(!c.nome)c.nome=nomeAutomatico(c.categoria,c.colore);
   salvataggio=true;aggiornaScheda();
   const vietate=[...stato.vietate.filter(k=>!k.split('|').includes(c.id)),...nonCon.filter(x=>x!==c.id).map(x=>kCoppia(c.id,x))];
   try{
@@ -1764,7 +1825,8 @@ $('base').onchange=disegnaColori;
 $('apriColori').onclick=()=>{disegnaColori();$('coloriDlg').showModal();sincroScelte();$('coloriDlg').scrollTop=0};
 $('chiudiColori').onclick=()=>$('coloriDlg').close();
 $('ripristina').onclick=async()=>{if(!await chiedi('Ripristinare la tabella colori?','Ripristina'))return;stato.colori={};coda=[];salvaStato();disegnaColori()};
-for(const n of Object.keys(COLORI)){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='colore';i.value=n;i.setAttribute('aria-label',n);l.title=n;l.append(i,pallino(n));$('colori').append(l)}
+const paletteCapo=['Bianco','Grigio','Nero','Beige','Marrone','Bordeaux','Rosso','Rosa','Giallo','Arancione','Verde','Azzurro','Jeans','Blu','Viola','Fantasia'];
+for(const n of paletteCapo){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='colore';i.value=n;i.setAttribute('aria-label',n);l.title=n;l.append(i,pallino(n));$('colori').append(l)}
 $('versione').textContent='v'+VERSIONE;
 // --- Valigia ---
 const PESO={Top:1,Bottom:2.5,Abito:3,Maglia:2,Giacca:4,Scarpe:5,Accessori:.5};
