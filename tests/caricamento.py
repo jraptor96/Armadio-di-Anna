@@ -24,49 +24,56 @@ def verifica(browser, url):
     assert page.inner_text('#mancanti') == 'Scegli tipo, colore e stile.'
     assert not page.locator('#foto').is_visible()
 
-    def campo(k):
-        tap(f'[data-campo="{k}"]')
-
     def scegli_tipo(k):
-        campo('categoria')
         tap(f'#tipiCapo [data-valore="{k}"]')
 
     def leggi():
         return page.evaluate("tx('readonly',s=>s.getAll())")
 
     def colore(nome):
-        campo('colori')
-        page.locator('#colori label').get_by_text(nome, exact=True).tap()
+        tap(f'#colori label[title="{nome}"]')
 
     def pronto():
         page.wait_for_function('!elaborazione && !salvataggio')
 
     # Un file locale del progetto è sufficiente per esercitare il percorso delle immagini.
     png = Path(__file__).resolve().parents[1] / 'icon.png'
-    page.set_input_files('#foto', [png, png, png])
+    # Si verifica l'apertura del link senza inviare dati a Google.
+    assert page.is_visible('#gemini') and not page.evaluate('immagine')
+    page.context.grant_permissions(['clipboard-write', 'clipboard-read'])
+    tap('#copia')
+    page.wait_for_function("document.getElementById('copia').textContent==='Testo copiato'")
+    assert page.evaluate('async()=>await navigator.clipboard.readText()===PROMPT')
+    page.context.route('https://gemini.google.com/**', lambda route: route.fulfill(body='Test'))
+    assert page.get_attribute('#apriGemini', 'href') == 'https://gemini.google.com/app'
+    with page.expect_popup() as gemini:
+        tap('#apriGemini')
+    gemini.value.close()
+    assert page.is_visible('#importaGem')
+    # Se il browser scarica la pagina mentre Anna è in Gemini, il passo resta disponibile.
+    page.reload()
+    page.wait_for_selector('#importaGem')
+    with page.expect_file_chooser() as risultato:
+        tap('#importaGem')
+    assert risultato.value.is_multiple()
+    risultato.value.set_files([png, png, png])
     pronto()
     assert page.inner_text('#conta') == '1 di 3'
-    assert 'suggerito' in page.inner_text('[data-campo=colori]')
+    assert 'suggerito' in page.inner_text('#nomeColore')
     scegli_tipo('Maglia')
     colore('Bordeaux')
-    campo('stili')
     tap('#stili label:first-of-type')
     tap('#stili label:nth-of-type(2)')
-    tap('#fattoCampo')
-    campo('stagione')
     tap('#stagioniCapo button:last-child')
-    campo('dettagli')
+    tap('#apriDettagli')
     page.fill('#nome', 'Cardigan a righe')
     tap('#preferito')
     tap('#fattoCampo')
 
-    tap('#strumentiFoto')
     tap('#senzaSfondo')
     pronto()
-    tap('#apriGem')
-    assert 'Google' in page.inner_text('#gemini')
     with page.expect_file_chooser() as nuovo:
-        tap('#sostituisciFoto')
+        tap('#cambiaFoto')
     assert not nuovo.value.is_multiple()
     nuovo.value.set_files(png)
     pronto()
@@ -106,11 +113,17 @@ def verifica(browser, url):
 
     page.set_viewport_size(dict(width=320, height=568))
     tap('#aggiungi')
+    page.evaluate("()=>{Object.defineProperty(navigator,'clipboard',{value:undefined})}")
+    tap('#copia')
+    assert page.is_visible('#testoPrompt')
+    assert page.input_value('#testoPrompt') == page.evaluate('PROMPT')
+    with page.expect_file_chooser() as diretto:
+        tap('#libreria')
+    assert diretto.value.is_multiple()
+    diretto.value.set_files([])
     scegli_tipo('Top')
     colore('Bianco')
-    campo('stili')
     tap('#stili label:first-of-type')
-    tap('#fattoCampo')
     assert page.evaluate('document.getElementById("scheda").scrollWidth <= innerWidth')
     tap('#salva')
     page.wait_for_selector('#scheda', state='hidden')
@@ -118,6 +131,14 @@ def verifica(browser, url):
     page.reload()
     page.wait_for_function('capi.length===3')
     assert any(c['categoria'] == 'Top' and not c['immagine'] for c in leggi())
+    tap('[data-v="vArmadio"]')
+    tap('#aggiungi')
+    with page.expect_file_chooser() as foto:
+        tap('#libreria')
+    foto.value.set_files(png)
+    pronto()
+    assert page.is_visible('#anteprima') and not page.is_visible('#gemini')
+    assert page.get_attribute('#scatto', 'capture') == 'environment'
     assert not errori, errori
     page.close()
 
