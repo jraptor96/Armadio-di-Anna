@@ -102,8 +102,10 @@ def verifica(browser, url, width, height):
     page.fill('#nuovaSede', 'Roma')
     tap('#creaSede')
     page.locator('#armadiDlg [data-sede]').filter(has_text='Roma').tap()
+    assert page.inner_text('#titoloScegli') == 'Sposta a Roma'
     page.locator('#grigliaScegli button').filter(has_text='Milano').tap()
     tap('#fattoScegli')
+    assert 'nell’armadio a Roma' in page.inner_text('#chiedi')
     tap('#chiedi .primary')
     page.wait_for_function("nomeSede(sedeCapo('x'))==='Roma'")
     tap('#armadiDlg .indietroPagina')
@@ -138,6 +140,67 @@ def verifica(browser, url, width, height):
     page.close()
 
 
+def verifica_destinazione(browser, url):
+    page = browser.new_page(viewport=dict(width=414, height=896), has_touch=True,
+                            is_mobile=True, timezone_id='Europe/Rome')
+    page.clock.set_fixed_time("2027-01-02T18:21:00+01:00")
+    page.set_default_timeout(6000)
+    errori, richieste = [], []
+    page.on('pageerror', lambda e: errori.append(str(e)))
+    page.route('https://**', lambda route: route.abort())
+
+    def geocodifica(route):
+        richieste.append(route.request.url)
+        route.fulfill(json={'results':[
+            dict(name='Roma', country_code='RO', latitude=47.83, longitude=26.6),
+            dict(name='Roma', country_code='IT', latitude=41.8919, longitude=12.511),
+            dict(name='Romania', country_code='RO', latitude=45.66, longitude=24.99)]})
+
+    def meteo(route):
+        richieste.append(route.request.url)
+        route.fulfill(json={'daily':dict(time=[f'2027-01-{i:02}' for i in range(2,10)],
+                       weather_code=[1]*8,temperature_2m_min=[6]*8,temperature_2m_max=[14]*8)})
+
+    page.route('https://geocoding-api.open-meteo.com/**', geocodifica)
+    page.route('https://api.open-meteo.com/**', meteo)
+    page.goto(url)
+    page.wait_for_selector('#vArmadio')
+    js, tap = page.evaluate, page.tap
+    js("""async () => {
+      stato.armadi=[{id:'rm',nome:'Roma',ids:[]}];
+      await salvaStato();
+      mostraVista('vValigia');
+    }""")
+    tap('#nuovoViaggio')
+    page.fill('#cittaViaggio',' rOMa  ')
+    for giorno in ('04','14'):
+        tap(f'.griglia7 [data-g="2027-01-{giorno}"]')
+    assert page.locator('.griglia7 [aria-pressed=true]').count() == 11
+    for width in (320,390,414,430):
+        page.set_viewport_size(dict(width=width,height=844))
+        assert js("""[...document.querySelectorAll('.griglia7 button')].every(b=>{
+           const r=b.getBoundingClientRect();
+           return Math.abs(r.width-r.height)<1 && r.width>=40;
+        })""")
+    tap('#valigia>.azione')
+    page.wait_for_function("bozza.passo===2 && !meteoInCorso.size")
+    assert js("bozza.destinazione==='rm' && kLuogo(bozza.luogo)==='41.89,12.51'")
+    assert any('latitude=41.89&longitude=12.51' in u for u in richieste)
+    tap('details.altre summary')
+    assert '9 gen' in page.inner_text('#meteoViaggio')
+    page.select_option('#opzione-maxBottom','5')
+    page.select_option('#opzione-stagione','Autunno/Inverno')
+    assert 'manualmente' in page.inner_text('#meteoViaggio')
+    assert js("bozza.maxBottom==='5' && bozza.stagione==='Autunno/Inverno'")
+    tap('#valigia .indietroPagina')
+    tap('#valigia>.azione')
+    assert page.input_value('#opzione-maxBottom') == '5'
+    assert sum('geocoding' in u for u in richieste)==1
+    assert js("async () => (await tx('readonly',s=>s.get('stato'),'dati')).armadi[0].luogo.lat===41.89")
+    assert not errori, errori
+    page.close()
+
+
 if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
     handler = partial(Archivio, directory=str(root))
@@ -147,5 +210,7 @@ if __name__ == '__main__':
         for size in [(390, 844), (320, 568)]:
             verifica(browser, f'http://127.0.0.1:{server.server_port}/', *size)
             print('OK viaggi offline', size)
+        verifica_destinazione(browser, f'http://127.0.0.1:{server.server_port}/')
+        print('OK date, opzioni e meteo di Roma')
         browser.close()
         server.shutdown()

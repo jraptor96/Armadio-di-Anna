@@ -115,6 +115,7 @@ def verifica(browser, url, width, height):
     tap('#lometto')
     tap('#fattoAcc')
     assert js("firma(stato.diario[oggi()][0])==='a+s+z'")
+    page.wait_for_function("!ignora && guardie===profondita()")
     page.reload()
     page.wait_for_selector('#statoLook')
     assert js("chiave(outfit)==='b+t+x' && stato.diario[oggi()].length===1")
