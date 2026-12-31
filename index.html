@@ -64,7 +64,7 @@ fieldset label:has(input:checked){background:var(--bordeaux);border-color:var(--
 #barra{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:4px;border-radius:999px;z-index:2}
 #barra button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;padding:0;border:0;background:transparent;box-shadow:none;font-size:12px;color:var(--muto)}
 #barra button.primary{background:transparent;color:var(--bordeaux);font-weight:700}
-#barra::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 16px)/3);border-radius:999px;background:var(--cipria);translate:calc(var(--i,0)*(100% + 4px)) 0;opacity:var(--o,1);transition:translate .28s cubic-bezier(.3,1.25,.5,1),opacity .2s}
+#barra::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 20px)/4);border-radius:999px;background:var(--cipria);translate:calc(var(--i,0)*(100% + 4px)) 0;opacity:var(--o,1);transition:translate .28s cubic-bezier(.3,1.25,.5,1),opacity .2s}
 #barra.segue::before{transition:none}
 #meteoIco{display:block;width:24px;height:24px}
 #meteoIco svg{display:block;width:24px;height:24px}
@@ -88,19 +88,18 @@ fieldset label:has(input:checked){background:var(--bordeaux);border-color:var(--
 .nudo{background:none;border-color:transparent;box-shadow:none;color:var(--bordeaux)}
 .nudo.acceso{background:var(--cipria)}
 /* Oggi */
-body:is(.oggi,.armadio),#cambio,#vArmadio,#capoDlg{
+body:is(.oggi,.armadio,.calendario),#cambio,#vArmadio,#vCalendario,#capoDlg{
   --carta:#fffefa;--vino:#751635;--filo:#dcd4cd;--inchiostro:#271c1b;
   color:var(--inchiostro);background:var(--carta)
 }
-body.oggi{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-body:is(.oggi,.armadio)::before,body:is(.oggi,.armadio) #barra::before{display:none}
-body:is(.oggi,.armadio) #barra{
+body.oggi,body.calendario{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+body:is(.oggi,.armadio,.calendario)::before,body:is(.oggi,.armadio,.calendario) #barra::before{display:none}
+body:is(.oggi,.armadio,.calendario) #barra{
   inset:auto 16px 0;margin:auto;max-width:480px;padding:5px 0 calc(6px + env(safe-area-inset-bottom));
   background:var(--carta);box-shadow:none;border:0;border-top:1px solid var(--filo);border-radius:0
 }
-body:is(.oggi,.armadio) #barra button{color:var(--inchiostro)}
-body:is(.oggi,.armadio) #barra button.primary{color:var(--vino)}
-#vCalendario:not([hidden]){display:flex;flex-direction:column;gap:8px;height:calc(100dvh - 84px - env(safe-area-inset-top));position:relative}
+body:is(.oggi,.armadio,.calendario) #barra button{color:var(--inchiostro)}
+body:is(.oggi,.armadio,.calendario) #barra button.primary{color:var(--vino)}
 #vOutfit:not([hidden]){
   position:relative;display:flex;flex-direction:column;max-width:480px;margin:auto;
   height:calc(100dvh - 62px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:440px
@@ -128,6 +127,8 @@ body:is(.oggi,.armadio) #barra button.primary{color:var(--vino)}
 #meteoTempo small{font-size:14px}
 #oggiBox{display:flex;gap:16px;flex:none;overflow-x:auto;scrollbar-width:none}
 #oggiBox button{flex:none;min-height:32px;padding:0;border:0;background:none;box-shadow:none;font-size:13px;font-weight:600;color:var(--vino)}
+#oggiBox #statoLook{display:flex;align-items:center;gap:4px}
+#statoLook svg{width:16px;height:16px}
 #outfit{flex:1;min-height:0;display:flex;flex-direction:column}
 #righe{
   flex:1;min-height:240px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -263,8 +264,6 @@ body.armadio #titoloArmadio{top:env(safe-area-inset-top)}
 .pezzi button.bloccato{border:2px solid var(--bordeaux)}
 .pezzi img{width:100%;height:88px;object-fit:contain}
 .pezzi span{font-size:12px;line-height:1.2}
-.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.mini img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:var(--r1)}
 .foto{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .foto img{width:72px;height:96px;object-fit:cover;border-radius:var(--r1)}
 #fotoGrande{display:block;max-width:100%;max-height:70vh;margin:auto;border-radius:var(--r1)}
@@ -274,7 +273,7 @@ dialog{width:min(94vw,440px);padding:16px;border:1px solid var(--bordo);border-r
 dialog[open]{animation:sale .24s cubic-bezier(.2,.8,.2,1)}
 @keyframes sale{from{opacity:0;translate:0 24px}}
 dialog::backdrop{background:rgba(43,23,29,.38)}
-#condividiDlg,#capoDlg,#scheda,#scegli,#acc,#giornoDlg,#componi,#coloriDlg,#fotoDlg{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#condividiDlg,#capoDlg,#scheda,#scegli,#acc,#componi,#coloriDlg,#fotoDlg{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 .testa{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
 .testa h3{margin:0}
 #scegli[open],#acc[open],#capoDlg[open]{display:flex;flex-direction:column}
@@ -331,27 +330,68 @@ dialog::backdrop{background:rgba(43,23,29,.38)}
 #capoDlg .capo-piede .pericolo{color:#972727;font-size:15px}
 @media(max-height:600px){.capo-foto{flex-basis:34dvh;padding:8px 0}}
 
-/* calendario a mese */
-.meseBarra{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;flex:none}
-.meseBarra button{min-height:44px;height:44px;border:0;background:none;box-shadow:none}
+/* Calendario */
+#vCalendario{max-width:480px;margin:auto;padding-top:10px;font-variant-numeric:tabular-nums}
+#vCalendario :where(button,label.btn){display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0;border:none;border-radius:0;background:none;color:var(--vino);box-shadow:none}
+#vCalendario :is(button,label.btn):focus-visible,#meseNome:focus-within{outline:2px solid var(--vino);outline-offset:-2px}
+.meseBarra{display:flex;align-items:center;gap:0;margin:0 -8px 8px 0}
 .meseBarra .tondo{width:44px}
-#meseNome{position:relative;flex:1;margin:0;text-align:center;font:500 20px var(--serif);color:var(--testo);line-height:44px}
-#meseNome input{position:absolute;inset:0;margin:0;height:100%;min-height:0;opacity:0;padding:0}
-#settimanaNomi,#mese{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;flex:none}
-#settimanaNomi{text-align:center;font-size:12px;color:var(--muto)}
-#mese{touch-action:pan-y}
-#mese button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;height:50px;min-height:0;padding:2px 0;border-radius:var(--r1);border:2px solid transparent;background:rgba(255,255,255,.55);box-shadow:none;font-size:12px;line-height:14px}
-#mese button.fuori{opacity:.35}
-#mese button.oggi{color:var(--rosa);font-weight:700}
-#mese button.scelto{border-color:var(--bordeaux);background:#fff}
-#mese button img{width:30px;height:30px;object-fit:contain;border-radius:6px;background:#fff;pointer-events:none}
-#mese button i{width:6px;height:6px;margin-top:10px;border-radius:50%;background:var(--rosa)}
-#dettaglio{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
-#dettaglio h3{margin:4px 0 8px}
-#dettaglio .uno{margin-bottom:8px}
-#dettaglio .uno small{display:block;font-size:12px;color:var(--muto);margin-bottom:4px}
-#dettaglio .uno+.uno{border-top:1px solid var(--linea);padding-top:8px}
-#dettaglio>button{width:100%;min-height:44px}
+#meseNome{position:relative;flex:1;min-width:0;margin:0;font:normal clamp(27px,8.5vw,36px)/1.2 Georgia,serif;letter-spacing:-.03em;color:var(--inchiostro)}
+#meseNome label{margin:0;display:inline-flex;align-items:baseline;padding-top:4px;gap:8px;min-height:44px;font:inherit;color:inherit}
+#meseNome small{font:18px Georgia,serif;color:#75635f;letter-spacing:0}
+#meseNome input{position:absolute;inset:0;margin:0;height:100%;min-height:0;opacity:0;padding:0;cursor:pointer}
+#vaiOggi{width:50px;font-weight:600;font-size:14px}
+#settimanaNomi,#mese{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+#settimanaNomi{font-size:12px;color:#705f5a;padding:6px 0 9px}
+#mese{touch-action:pan-y;border-bottom:1px solid var(--filo)}
+#vCalendario #mese button{position:relative;flex-direction:column;gap:1px;height:clamp(48px,7.8dvh,70px);border-top:1px solid #eae4de;color:var(--inchiostro);font-size:15px}
+#mese button:not(:has(img,.traccia))::after{content:"";height:clamp(16px,3.55dvh,32px)}
+#mese button span{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;line-height:1}
+#vCalendario #mese .fuori{color:#82726e}
+#mese .fuori img{opacity:.55}
+#mese .oggi span{color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
+#mese .scelto span{background:var(--vino);color:white}
+#mese button img,#mese button .traccia{height:clamp(16px,3.55dvh,32px);width:84%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
+#mese button .traccia{display:grid;place-items:center;color:var(--vino)}
+#mese button .traccia svg{height:16px}
+#mese button .traccia:empty::after{content:"";width:5px;height:5px;background:var(--vino);border-radius:50%}
+#mese button .extra{position:absolute;right:0;bottom:4px;width:14px;height:14px;font:600 10px/14px -apple-system,Roboto,sans-serif;color:var(--vino);background:var(--carta);border-radius:50%}
+#dettaglio{padding:18px 0 16px}
+#titoloGiorno{margin:0;font:normal 26px/1.2 Georgia,serif;letter-spacing:-.02em}
+#meteoGiorno{font-size:14px;color:#705f5a;margin:5px 0 0}
+#meteoGiorno:empty{display:none}
+.voceCal+.voceCal{margin-top:16px;border-top:1px solid var(--filo);padding-top:8px}
+.statoCal{display:flex;align-items:center;margin-right:-8px}
+.statoCal strong{font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;margin-right:auto}
+.statoCal strong::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--vino)}
+.indossato strong::before{background:var(--vino)}
+.statoCal button{width:44px}
+#vCalendario .capiCal{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px;color:var(--inchiostro);font-size:14px}
+.capiCal img{display:block;width:100%;min-width:0;height:clamp(60px,10dvh,105px);object-fit:contain;mix-blend-mode:multiply}
+#vCalendario .confermaCal{margin-top:12px;background:var(--vino);color:#fff;border-radius:8px;font-weight:600;width:100%}
+#dettaglio .aggiunte{margin-top:16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--filo);gap:4px;padding-top:6px}
+#dettaglio .aggiunte :is(button,label.btn){font-size:15px;font-weight:500;flex-direction:row;height:auto;width:auto}
+#dettaglio .aggiunte svg{width:20px;height:20px}
+#dettaglio .nota{margin:10px 0 0;color:#705f5a}
+#fotoGiorno:not(:empty){margin-top:18px}
+#fotoGiorno b{font-size:14px;font-weight:500}
+#fotoGiorno img{border-radius:4px}
+@media(max-width:370px){
+  #meseNome small{font-size:15px}
+  #meseNome label{gap:4px;padding-top:7px}
+  #meseNome{font-size:24px}
+  #dettaglio .aggiunte :is(button,label.btn){font-size:14px;gap:4px}
+}
+@media(max-height:700px){
+  #vCalendario{padding-top:2px}
+  #vCalendario .confermaCal{margin-top:6px}
+  #vCalendario #mese button{height:46px}
+  #vCalendario .capiCal{gap:4px}
+  .meseBarra{margin-bottom:0}
+  #dettaglio{padding-top:10px}
+  #mese button span{height:24px;width:24px}
+  #mese button img,#mese button .traccia,#mese button:not(:has(img,.traccia))::after{height:19px}
+}
 
 /* viaggi e impostazioni */
 .viaggio-card{display:block;width:100%;height:auto;text-align:left;border-radius:var(--r2);padding:16px;margin-bottom:10px}
@@ -419,8 +459,8 @@ details.blocco{padding:4px 16px}
 .testaPagina svg{width:26px;height:26px}
 .azione{width:100%;min-height:56px;flex:none;font-size:17px;font-weight:600}
 .pieFisso{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));margin:auto -16px calc(-16px - env(safe-area-inset-bottom));padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--fondo) 30%);z-index:2}
-#componi[open],#giornoDlg[open],#coloriDlg[open]{display:flex;flex-direction:column}
-#componi>*,#giornoDlg>*,#coloriDlg>*{flex-shrink:0}
+#componi[open],#coloriDlg[open]{display:flex;flex-direction:column}
+#componi>*,#coloriDlg>*{flex-shrink:0}
 /* menù: si apre dal tasto toccato */
 #menu{padding:6px;width:max-content;min-width:220px;max-width:calc(100vw - 24px);border-radius:22px;margin:auto}
 #menu[open]{animation:spunta .18s cubic-bezier(.3,1.4,.5,1)}
@@ -480,13 +520,12 @@ details.blocco{padding:4px 16px}
 .pezzo>button{width:100%;height:176px;padding:8px;border-radius:var(--r2);background:#fff;border:2px solid #fff;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
 .pezzo img{flex:1;min-height:0;max-width:100%;object-fit:contain;pointer-events:none}
 .pezzo>button.via{position:absolute;top:6px;right:6px;width:34px;height:34px;min-height:34px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--fondo);border:0}
-.pezzi2 .nuovo,.aggiunte button,.aggiunte label.btn{height:96px;min-height:96px;width:100%;margin:0;padding:8px;border-radius:var(--r2);border:1.5px dashed var(--rosa);background:none;box-shadow:none;color:var(--bordeaux);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;text-align:center}
+.pezzi2 .nuovo{height:96px;min-height:96px;width:100%;margin:0;padding:8px;border-radius:var(--r2);border:1.5px dashed var(--rosa);background:none;box-shadow:none;color:var(--bordeaux);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;text-align:center}
 .pezzi2 .nuovo svg{width:28px;height:28px}
 /* giorno */
 #titoloGiorno{font-size:24px}
 #meteoGiorno{margin:-6px 0 8px;color:var(--muto)}
 #meteoGiorno:empty{display:none}
-.aggiunte{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:8px}
 .aggiunte #fotoAggiungi:empty{display:none}
 .scheda-outfit .riga{justify-content:flex-end}
 .scheda-outfit .riga button[aria-label="Salva outfit"]{flex:0 0 var(--alt);padding:0;margin-right:auto}
@@ -536,7 +575,7 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 #fotoCondividi{display:block;width:100%;max-height:calc(100dvh - 170px);min-height:200px;object-fit:contain;flex:1 1 0;filter:drop-shadow(0 8px 18px rgba(90,31,48,.18))}
 #mandaFoto{width:100%}
 /* ---- 0.35: chiarezza e coerenza ---- */
-#condividiDlg,#scheda,#scegli,#acc,#giornoDlg,#componi,#coloriDlg,#fotoDlg{padding-top:env(safe-area-inset-top)}
+#condividiDlg,#scheda,#scegli,#acc,#componi,#coloriDlg,#fotoDlg{padding-top:env(safe-area-inset-top)}
 #fotoDlg[open]{display:flex;flex-direction:column;gap:10px}
 #fotoDlg .testaPagina h3{font-size:28px}
 #fotoGrande{margin:auto}
@@ -559,7 +598,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 .chips.riquadri.n2{grid-template-columns:repeat(2,1fr)}
 .chips.riquadri.testo button{height:52px;min-height:52px}
 .voceImp.azioneSubito::after{content:none}
-#meseNome span::after{content:" ▾";font-size:13px;color:var(--muto)}
+
 .date .griglia7 small{font-size:11px}
 .date .mesi button{display:flex;align-items:center;justify-content:center}
 .spunta input[type=checkbox]{width:28px;height:28px;min-height:28px;border-radius:9px;background:#fff;border:2px solid var(--rosa)}
@@ -721,7 +760,6 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
     <span id="titoloOggi"></span>
     <button id="apriFiltri" aria-label="Filtri" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></button>
     <button id="altro" aria-label="Altre azioni" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
-    <button id="apriCalendario" class="tondo nudo" aria-label="Calendario"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></button>
     <button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div id="meteoRiga">
@@ -738,11 +776,21 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 </section>
 <section id="vValigia" hidden><button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><h1>Viaggi</h1><div id="valigia"></div></section>
 <section id="vCalendario" hidden>
-  <div class="testaPagina"><button type="button" class="tondo nudo" id="indietroCal" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Calendario</h1></div>
-  <div class="meseBarra vetro"><button class="tondo" id="mesePrima" aria-label="Mese prima"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><label id="meseNome"><span></span><input type="date" id="vaiData" aria-label="Vai a una data"></label><button id="vaiOggi">Oggi</button><button class="tondo" id="meseDopo" aria-label="Mese dopo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="meseBarra">
+    <h1 id="meseNome"><label><span id="nomeMese"></span><small id="annoMese"></small><input type="date" id="vaiData" aria-label="Vai a una data"></label></h1>
+    <button id="vaiOggi">Oggi</button>
+    <button class="tondo" id="mesePrima" aria-label="Mese precedente"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="tondo" id="meseDopo" aria-label="Mese successivo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
   <div id="settimanaNomi"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>
   <div id="mese"></div>
-  <div id="dettaglio"></div>
+  <div id="dettaglio">
+    <h2 id="titoloGiorno" aria-live="polite"></h2>
+    <p id="meteoGiorno"></p>
+    <div id="vociGiorno"></div>
+    <div id="fotoGiorno"></div>
+    <div class="aggiunte"><button id="nuovaVoce"></button><span id="fotoAggiungi"></span></div>
+  </div>
 </section>
 <section id="vImpostazioni" hidden>
   <div class="testaPagina"><button type="button" class="tondo nudo" id="indietroImp" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Impostazioni</h1></div>
@@ -758,8 +806,8 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
   <p>I dati restano solo su questo telefono. Esporta spesso e non pubblicare la copia online.</p></div>
 </section>
 </main>
-<div id="barra" class="vetro">
-  <button data-v="vOutfit"><span id="meteoIco"></span>Oggi</button><button data-v="vArmadio"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a2 2 0 1 1 2-2M12 8v2l9 7H3l9-7"/></svg>Armadio</button><button data-v="vValigia"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/></svg>Viaggi</button>
+<div id="barra" role="navigation" aria-label="Sezioni" class="vetro">
+  <button data-v="vOutfit"><span id="meteoIco"></span>Oggi</button><button data-v="vCalendario"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Calendario</button><button data-v="vArmadio"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a2 2 0 1 1 2-2M12 8v2l9 7H3l9-7"/></svg>Armadio</button><button data-v="vValigia"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/></svg>Viaggi</button>
 </div>
 
 
@@ -792,14 +840,6 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 </dialog>
 
 <dialog id="fotoDlg"><div class="testaPagina"><button type="button" class="tondo nudo" id="chiudiFoto" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Foto del giorno</h3></div><img id="fotoGrande" alt="Foto del giorno"><button type="button" id="eliminaFoto" class="eliminaRiga"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Elimina foto</button></dialog>
-
-<dialog id="giornoDlg">
-  <div class="testaPagina"><button type="button" class="tondo nudo" id="chiudiGiorno" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="titoloGiorno"></h3></div>
-  <p id="meteoGiorno"></p>
-  <div id="vociGiorno"></div>
-  <div id="fotoGiorno"></div>
-  <div class="aggiunte"><button id="nuovaVoce"></button><span id="fotoAggiungi"></span></div>
-</dialog>
 
 <dialog id="scegli">
   <div class="testaPagina"><button type="button" class="tondo nudo" id="chiudiScegli" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="titoloScegli"></h3></div>
@@ -915,7 +955,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.43';
+const VERSIONE='0.44';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1661,12 +1701,34 @@ function meteoCambiato(p,g){
 // la proposta di ogni giorno resta salvata, anche chiudendo l'app
 function salvaProposta(){
   dataOutfit=quando();if(!outfit)return;
+  // Il piano ha già una sede nel calendario e non sostituisce una proposta precedente.
+  if(pianoCaricato)return;
   const p={manuale:sceltaManuale,clima:firmaClima(dataOutfit),o:Object.values(outfit).map(c=>c.id),b:Object.entries(blocchi).map(([k,c])=>[k,c.id])};
   if(JSON.stringify(stato.proposte?.[dataOutfit])===JSON.stringify(p))return;
   stato.proposte={...Object.fromEntries(Object.entries(stato.proposte||{}).filter(([g])=>g>=oggi())),[dataOutfit]:p};
   tx('readwrite',s=>s.put(stato),'dati').catch(()=>{});
 }
+let pianoCaricato=null;
+function pianoDelLook(g,ids){
+  const piani=stato.piani[g]||[];
+  if(pianoCaricato&&piani.includes(pianoCaricato)&&corrispondeAlPiano(ids,pianoCaricato))return pianoCaricato;
+  return piani.find(p=>firma(p)===firma(ids))||piani.find(p=>corrispondeAlPiano(ids,p))||null;
+}
+function riprendiPiano(){
+  if(domani)return false;
+  for(const ids of stato.piani[oggi()]||[]){
+    const tutti=capiDi(ids),base=senzaAcc(tutti);
+    if(tutti.length!==ids.length||coppieVietate(ids).length)continue;
+    const o=recuperaLook(comeOutfit(base),true);
+    if(!o||Object.keys(o).length!==base.length)continue;
+    pianoCaricato=ids;outfit=o;sceltaManuale=true;blocchi={};storia=[];coda=[];
+    disegnaOutfit();return true;
+  }
+  return false;
+}
 function riprendi(){
+  pianoCaricato=null;
+  if(riprendiPiano())return true;
   const g=quando(),p=stato.proposte?.[g];if(!p||meteoCambiato(p,g))return false;
   const trova=id=>capi.find(c=>c.id===id),l=p.o.map(trova);
   if(!l.length||l.some(c=>!c))return false;
@@ -1704,7 +1766,7 @@ function escludiDa(ids,solo){
   const l=capiDi(ids),voci=l.flatMap((a,n)=>l.slice(n+1).filter(b=>!vietati(a.id,b.id)&&(!solo||a.id===solo||b.id===solo)).map(b=>[solo?'Mai con '+(a.id===solo?b:a).nome:a.nome+' ✕ '+b.nome,()=>
     annullabile('Non verranno più proposti insieme',()=>{stato.vietate.push(kCoppia(a.id,b.id));salvaStato();coda=[];storia=[];
       if(vista==='vOutfit'){if(outfit&&!ammesso(outfit)){outfit=null;prossima()}else disegnaOutfit();disegnaOggi()}
-      if(vista==='vArmadio')disegna();if(vista==='vValigia')disegnaValigia();if($('giornoDlg').open)disegnaGiorno()})]));
+      if(vista==='vArmadio')disegna();if(vista==='vValigia')disegnaValigia();if(vista==='vCalendario')disegnaGiorno()})]));
   if(voci.length)apriMenu(voci);else alert('Sono già tutti esclusi tra loro');
 }
 // le finestrelle si chiudono anche toccando fuori
@@ -1733,26 +1795,34 @@ function apriMenu(voci){
 const nomeQuando=g=>g===oggi()?'Oggi':g===sposta(oggi(),1)?'Domani':dataLunga(g,{weekday:'long',day:'numeric',month:'long'});
 // “Lo metto”: prima gli accessori (a mano), poi oggi va nel diario e i giorni dopo si pianificano
 function metto(g,ids){
-  scegliAccessori(ids,g>oggi()?'Metto domani':'Lo metto',tutti=>mettoDavvero(g,tutti));
+  const piano=g===oggi()&&vista==='vOutfit'?pianoDelLook(g,ids):null;
+  scegliAccessori(ids,g>oggi()?'Metto domani':'Lo metto',tutti=>mettoDavvero(g,tutti,piano),piano||[],g);
 }
-function mettoDavvero(g,ids){
+function mettoDavvero(g,ids,piano=null){
   if(g>oggi()&&contiene(stato.piani,g,ids)){alert('È già pianificato');return}
-  if(g<=oggi()&&contiene(stato.diario,g,ids)){alert('Già segnato per oggi');return}
+  if(g<=oggi()&&contiene(stato.diario,g,ids)&&!piano&&!contiene(stato.piani,g,ids)){alert('Già segnato per oggi');return}
   annullabile(g>oggi()?'Pianificato per '+nomeQuando(g).toLowerCase()+' ✓':'Segnato ✓',()=>{
-    if(g>oggi())stato.piani[g]=[...(stato.piani[g]||[]),ids];else registra(g,ids);
+    if(g>oggi())stato.piani[g]=[...(stato.piani[g]||[]),ids];
+    else{
+      registra(g,ids,piano);
+      if(pianoCaricato&&pianoCaricato===piano){pianoCaricato=null;salvaProposta()}
+    }
     coda=[];salvaStato();if(vista==='vOutfit')disegnaOggi()});
 }
 let accScelti=[],accFine=null,accBase=[],accEtichetta='';
-function scegliAccessori(ids,etichetta,fine){
-  const viaggio=viaggioIn(quando()),inValigia=new Set(viaggio?capiValigia(viaggio).map(c=>c.id):[]);
-  const disponibili=vista==='vOutfit'&&viaggio&&!tuttoArmadio?capiValigia(viaggio):capi;
+function scegliAccessori(ids,etichetta,fine,pianificati=[],giorno=quando()){
+  const viaggio=viaggioIn(giorno),inValigia=new Set(viaggio?capiValigia(viaggio).map(c=>c.id):[]);
+  const soloValigia=vista==='vCalendario'||(vista==='vOutfit'&&!tuttoArmadio);
+  const disponibili=soloValigia&&viaggio?capiValigia(viaggio):capi;
   const lista=disponibili.filter(c=>c.categoria==='Accessori'&&!ids.some(id=>vietati(c.id,id))).sort((a,b)=>inValigia.has(b.id)-inValigia.has(a.id)||!!b.preferito-!!a.preferito);
   if(!lista.length||capiDi(ids).some(c=>c.categoria==='Accessori')){fine(ids);return}
-  accScelti=[];accFine=fine;accBase=ids;accEtichetta=etichetta;
+  accScelti=[];
+  for(const c of lista)if(pianificati.includes(c.id)&&!accScelti.some(id=>vietati(c.id,id)))accScelti.push(c.id);
+  accFine=fine;accBase=ids;accEtichetta=etichetta;
   $('accScorri').replaceChildren(...lista.map(c=>{const b=bottone('',()=>{
       if(!accScelti.includes(c.id)&&accScelti.some(id=>vietati(c.id,id))){avvisa('Hai escluso questo abbinamento');return}
       accScelti=accScelti.includes(c.id)?accScelti.filter(x=>x!==c.id):[...accScelti,c.id];b.setAttribute('aria-pressed',b.classList.toggle('preso'));disegnaAcc()});
-    b.className='acc-voce';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',c.nome);b.append(miniatura(c),elemento('span',c.nome));return b}));
+    b.className='acc-voce';b.classList.toggle('preso',accScelti.includes(c.id));b.setAttribute('aria-pressed',String(accScelti.includes(c.id)));b.setAttribute('aria-label',c.nome);b.append(miniatura(c),elemento('span',c.nome));return b}));
   disegnaAcc();$('acc').showModal();$('accScorri').scrollTop=0;
 }
 function disegnaAcc(){
@@ -1903,7 +1973,8 @@ function scivola(verso){
   }
 }
 function disegnaOutfit(){
-  disegnaStrumenti();
+  if(pianoCaricato&&(domani||!outfit||!corrispondeAlPiano(idsDi(outfit),pianoCaricato)))pianoCaricato=null;
+  disegnaStatoOggi();disegnaStrumenti();
   if(!outfit){const p=elemento('p',''),manca=mancano(adatti);
     dataOutfit=quando();
     const filtrato=$('fStile').value!=='Qualsiasi'||$('fStagione').value!=='Auto';
@@ -1949,28 +2020,34 @@ function prepara(v){
   if(v==='vOutfit'){
     // scarta outfit e blocchi con capi modificati o eliminati
     for(const [cat,c] of Object.entries(blocchi)){const n=disponibiliOggi().find(x=>x.id===c.id);if(n&&n.categoria===cat)blocchi[cat]=n;else delete blocchi[cat]}
-    if(dataOutfit&&dataOutfit!==quando()){outfit=null;blocchi={};storia=[];coda=[]}
+    if(dataOutfit&&dataOutfit!==quando()){outfit=null;blocchi={};storia=[];coda=[];pianoCaricato=null}
+    if(pianoCaricato&&!stato.piani[quando()]?.includes(pianoCaricato)){
+      pianoCaricato=null;outfit=null;
+    }
     if(!sceltaManuale&&meteoCambiato(stato.proposte?.[quando()],quando()))outfit=null;
     outfit=recuperaLook(outfit,sceltaManuale);
     if(outfit){
       if(disegnato!==firmaOggi()||!$('righe'))disegnaOutfit()}
     else if(!riprendi())rigenera()}
   if(v==='vOutfit')disegnaOggi();
+  if(v==='vCalendario'){meteoCalendario();disegnaCalendario()}
   if(v==='vArmadio'){const f=revisione+'|'+capi.length;if(f!==armadioDisegnato||!$('ripiani').children.length){disegna();armadioDisegnato=f}}
   if(v==='vValigia')apriValigia();
 }
 function mostraVista(v,pronta){
   // ricorda da quale sezione si arriva, per il "indietro"
-  if(SEZIONI.includes(v)&&!tornando){const da=vista==='vCalendario'?'vOutfit':vista;
+  if(SEZIONI.includes(v)&&!tornando){const da=vista;
     if(v==='vOutfit')percorso=[];else if(da!==v&&SEZIONI.includes(da))percorso=[...percorso.filter(x=>x!==da&&x!==v),da]}
   if(v==='vImpostazioni'&&vista!==v)vistaPrima=vista;
   if(v!==vista){$('toast')?.remove();$('avviso')?.remove()}
-  vista=v;document.body.classList.toggle('oggi',v==='vOutfit');document.body.classList.toggle('armadio',v==='vArmadio');setTimeout(sincroStoria);for(const s of ['vArmadio','vOutfit','vValigia','vCalendario','vImpostazioni'])$(s).hidden=s!==v;
-  for(const b of $('barra').children)b.className=b.dataset.v===(v==='vCalendario'?'vOutfit':v)?'primary':'';
-  const posto=SEZIONI.indexOf(v==='vCalendario'?'vOutfit':v);$('barra').style.setProperty('--o',posto<0?0:1);if(posto>=0)$('barra').style.setProperty('--i',posto);
+  vista=v;document.body.classList.toggle('oggi',v==='vOutfit');document.body.classList.toggle('armadio',v==='vArmadio');document.body.classList.toggle('calendario',v==='vCalendario');setTimeout(sincroStoria);for(const s of ['vArmadio','vOutfit','vValigia','vCalendario','vImpostazioni'])$(s).hidden=s!==v;
+  for(const b of $('barra').children){
+    b.classList.toggle('primary',b.dataset.v===v);
+    if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  }
+  const posto=SEZIONI.indexOf(v);$('barra').style.setProperty('--o',posto<0?0:1);if(posto>=0)$('barra').style.setProperty('--i',posto);
   $('aggiungi').hidden=v!=='vArmadio'||vistaSalvati;iconaOggi();
   if(!pronta)prepara(v);
-  if(v==='vCalendario'){meteoCalendario();disegnaCalendario(centro)}
   if(v==='vImpostazioni')disegnaCasa();
   if(v==='vImpostazioni')disegnaColori();
 }
@@ -2059,7 +2136,7 @@ const nelCal=v=>v.nelCalendario??(v.inCalendario||[]).length>0;
 function sincronizza(v){
   togliDalCalendario(v);v.nelCalendario=true;
   v.giorni.forEach((x,i)=>{const g=sposta(v.inizio,nGiorno(x,i)),ids=capiDi(x.ids).map(c=>c.id);
-    if(!ids.length||contiene(stato.diario,g,ids)||contiene(stato.piani,g,ids))return;
+    if(!ids.length||(stato.diario[g]||[]).some(l=>corrispondeAlPiano(ids,l))||contiene(stato.piani,g,ids))return;
     stato.piani[g]=[...(stato.piani[g]||[]),ids];v.inCalendario.push([g,firma(ids)])});
 }
 function inCalendario(){
@@ -2275,7 +2352,21 @@ function iconaOggi(){
   const prima=box.dataset.cielo;box.dataset.cielo=nome;box.innerHTML=icona(CIELI[nome]);
   if(prima)box.animate([{filter:'blur(4px)',opacity:0,scale:.7},{filter:'blur(0)',opacity:1,scale:1}],{duration:320,easing:'ease-out'});
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db){aggiornaMeteo(luogoIn(oggi()));iconaOggi()}});
+// Su iPhone la PWA può ripartire il giorno dopo senza ricaricare la pagina.
+let dataSessione=oggi();
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||!db)return;
+  const g=oggi();
+  if(g!==dataSessione&&!document.querySelector('dialog[open]')){
+    if(centro===dataSessione)centro=g;
+    dataSessione=g;
+    if(vista==='vOutfit'){
+      domani=false;tuttoArmadio=false;outfit=null;blocchi={};storia=[];coda=[];
+      prepara(vista);
+    }else if(vista==='vCalendario')disegnaCalendario();
+  }
+  aggiornaMeteo(luogoIn(g));iconaOggi();
+});
 const ICONE=[[0,'Sereno'],[2,'Poco nuvoloso'],[3,'Nuvoloso'],[48,'Nebbia'],[67,'Pioggia'],[77,'Neve'],[82,'Pioggia'],[86,'Neve'],[99,'Temporale']];
 const kLuogo=l=>l.lat+','+l.lon;
 const previsione=(l,g)=>l&&g>=oggi()&&g<=sposta(oggi(),7)?stato.meteo[kLuogo(l)]?.giorni[g]:null;
@@ -2298,7 +2389,7 @@ async function aggiornaMeteo(l){
 }
 function meteoArrivato(){
   coda=[];iconaOggi();
-  if(vista==='vCalendario')disegnaCalendario();
+  if(vista==='vCalendario')meteoDelGiorno();
   if(vista==='vValigia'&&!bozza)disegnaValigia();
   if(vista==='vOutfit'){
     const g=quando();
@@ -2319,7 +2410,7 @@ function climaGiorno(luogo,g,stagione){
 const climaOggi=()=>climaGiorno(luogoIn(quando()),quando(),$('fStagione').value);
 const stagioneOutfit=()=>climaOggi().stagione;
 function disegnaOggi(){
-  const g=quando(),l=luogoIn(g),box=$('oggiBox'),nodi=[];
+  const g=quando(),l=luogoIn(g);
   meteoCalendario();
   for(const b of $('quandoBox').querySelectorAll('[data-d]')){
     const attivo=!!b.dataset.d===domani;b.className=attivo?'primary':'';b.setAttribute('aria-pressed',attivo);
@@ -2329,10 +2420,23 @@ function disegnaOggi(){
   if(l)$('meteoLuogo').textContent=l.nome+(p?' · '+ICONE.find(x=>(ora||p).codice<=x[0])[1]:'');
   else $('meteoLuogo').replaceChildren(bottone('Imposta città',()=>mostraVista('vImpostazioni')));
   $('meteoTempo').innerHTML=p?icona(CIELI[cielo((ora||p).codice,ora?.notte)])+'<b>'+Math.round(p.max)+'°</b><small>'+Math.round(p.min)+'°</small>':'';
-  const piani=(stato.piani[g]||[]).filter(ids=>capiDi(ids).length).length,fatti=(stato.diario[g]||[]).length;
-  if(piani)nodi.push(bottone('Pianificato: '+piani+' ›',()=>apriGiorno(g)));
-  if(fatti)nodi.push(bottone('Indossati: '+fatti+' ›',()=>apriGiorno(g)));
-  if(viaggioIn(g)){const d=elemento('span','');d.className='daDove';d.append(...[['Solo valigia',false],['Tutto l’armadio',true]].map(([t,v])=>{const b=bottone(t,()=>{if(tuttoArmadio===v)return;tuttoArmadio=v;blocchi={};disegnaOggi();rigenera()});if(tuttoArmadio===v)b.className='primary';return b}));nodi.unshift(d)}
+  disegnaStatoOggi();
+}
+function disegnaStatoOggi(){
+  const g=quando(),box=$('oggiBox'),nodi=[];
+  const piani=(stato.piani[g]||[]).filter(ids=>capiDi(ids).length),fatti=stato.diario[g]||[];
+  const piano=outfit&&pianoDelLook(g,idsDi(outfit));
+  const indossato=outfit&&fatti.some(ids=>corrispondeAlPiano(idsDi(outfit),ids));
+  if(piani.length||fatti.length){
+    const testo=piano?'Pianificato':indossato?'Indossato':'In calendario';
+    const totale=piani.length+fatti.length;
+    const statoLook=bottone(testo+(totale>1?' · '+totale+' outfit':''),()=>apriGiorno(g));
+    statoLook.id='statoLook';
+    statoLook.insertAdjacentHTML('beforeend',icona('<path d="M9 5l7 7-7 7"/>'));
+    nodi.push(statoLook);
+  }
+  if(viaggioIn(g)){const d=elemento('span','');d.className='daDove';d.append(...[['Solo valigia',false],['Tutto l’armadio',true]].map(([t,v])=>{const b=bottone(t,()=>{if(tuttoArmadio===v)return;tuttoArmadio=v;blocchi={};disegnaOggi();rigenera()});if(tuttoArmadio===v)b.className='primary';return b}));
+    if(piano)nodi.push(d);else nodi.unshift(d)}
   if(capi.length>=10&&(!stato.ultimoBackup||Date.now()-stato.ultimoBackup>14*864e5))nodi.push(bottone('Fai il backup',()=>{esporta();disegnaOggi()}));
   box.replaceChildren(...nodi);
 }
@@ -2367,7 +2471,7 @@ async function annullabile(testo,azione,capoEliminato,fotoEliminata){
   t.append(bottone('Annulla',async()=>{t.remove();stato=JSON.parse(prima);
     if(capoEliminato)await tx('readwrite',s=>s.put(capoEliminato));
     if(fotoEliminata)await tx('readwrite',s=>s.put(fotoEliminata),'dati');
-    await salvaStato();await carica();if($('giornoDlg').open)disegnaGiorno()}));
+    await salvaStato();await carica()}));
   // dentro il dialogo aperto, altrimenti resterebbe nascosto dietro
   (cima()||document.body).append(t);
   timerAnnulla=setTimeout(()=>t.remove(),5000);
@@ -2388,7 +2492,18 @@ function aggiornaGiornoDopo(g){
     if(dataOutfit===dopo){outfit=null;coda=[];storia=[];if(vista==='vOutfit')rigenera()}
   }
 }
-function registra(g,ids){
+// Aggiungere gli accessori al momento della conferma completa anche un piano senza accessori.
+function corrispondeAlPiano(piano,indossato){
+  if(firma(piano)===firma(indossato))return true;
+  if(indossato.length<=piano.length)return false;
+  const presenti=capiDi(indossato);
+  return presenti.length===indossato.length&&firma(piano)===firma(senzaAcc(presenti).map(c=>c.id));
+}
+function registra(g,ids,piano=null){
+  const piani=stato.piani[g]||[];
+  let n=piano?piani.indexOf(piano):piani.findIndex(p=>firma(p)===firma(ids));
+  if(!piano&&n<0)n=piani.findIndex(p=>corrispondeAlPiano(p,ids));
+  if(n>=0)togli(stato.piani,g,n);
   if(contiene(stato.diario,g,ids))return;
   stato.diario[g]=[...(stato.diario[g]||[]),ids];
   premia(comeOutfit(capiDi(ids)),1);
@@ -2405,7 +2520,6 @@ function togli(mappa,g,n){
 }
 let centro=oggi();
 const bottone=(testo,azione)=>{const b=elemento('button',testo);b.onclick=azione;return b};
-function fotoDi(ids){const l=capiDi(ids),d=document.createElement('div');d.className='mini';d.append(...l.map(miniatura));if(!l.length)d.textContent='Capi eliminati';return d}
 function cuoreDi(ids,dopo){
   const l=capiDi(ids),o=comeOutfit(l),id=chiave(o),pos=stato.preferiti.findIndex(f=>f.id===id);
   const b=bottone('',()=>{if(pos<0){stato.preferiti.push({id,ids:l.map(c=>c.id)});premia(o,2);stato.bocciati=stato.bocciati.filter(x=>x!==id)}
@@ -2421,63 +2535,112 @@ function seguiLegame(g,vecchia,nuova){
   }
 }
 function voce(g,ids,n,mappa){
-  const piano=mappa===stato.piani,azioni=[],voci=[];
-  if(capiDi(ids).length){
-    if(piano&&g<=oggi())azioni.push(primario('Lo metto',()=>{togli(mappa,g,n);registra(g,capiDi(ids).map(c=>c.id));aggiorna()}));
-    azioni.push(cuoreDi(ids,aggiorna));
-  }
-  voci.push(['Modifica',()=>componi('Modifica outfit',ids,nuovi=>{
+  const piano=mappa===stato.piani, presenti=capiDi(ids);
+  const sezione=document.createElement('article'),testa=document.createElement('div');
+  sezione.className='voceCal';testa.className='statoCal'+(piano?'':' indossato');
+  testa.append(elemento('strong',piano?'Pianificato':'Indossato'));
+  const modifica=()=>componi('Modifica outfit',ids,nuovi=>{
     if(firma(nuovi)===firma(ids))return;
-    if(mappa===stato.diario){togli(mappa,g,n);registra(g,nuovi)}
-    else{mappa[g][n]=nuovi;seguiLegame(g,firma(ids),firma(nuovi))}
-    aggiorna()})]);
-  if(capiDi(ids).length)voci.push(['Condividi',()=>condividi(nomeQuando(g),ids,g)]);
-  voci.push(['Elimina',()=>annullabile('Outfit eliminato',()=>{if(piano)seguiLegame(g,firma(ids),'');togli(mappa,g,n);aggiorna()})]);
-  return scheda({titolo:piano?'Pianificato':'Indossato',ids,azioni,voci});
+    if(contiene(mappa,g,nuovi)){avvisa('Questo outfit è già presente.');return}
+    if(piano){mappa[g][n]=nuovi;seguiLegame(g,firma(ids),firma(nuovi))}
+    else{togli(mappa,g,n);registra(g,nuovi)}
+    aggiorna();
+  });
+  const azioni=[['Modifica',modifica]];
+  if(presenti.length){
+    testa.append(cuoreDi(ids,aggiorna));
+    azioni.push(['Condividi',()=>condividi(nomeQuando(g),ids,g)]);
+    if(presenti.length>1)azioni.push(['Non abbinare due capi…',()=>escludiDa(ids)]);
+  }
+  azioni.push(['Elimina',()=>annullabile('Outfit eliminato',()=>{
+    if(piano)seguiLegame(g,firma(ids),'');
+    togli(mappa,g,n);aggiorna();
+  })]);
+  const menu=bottone('',()=>apriMenu(azioni));
+  menu.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');
+  menu.setAttribute('aria-label','Altre azioni');testa.append(menu);
+  const pezzi=bottone('',modifica);pezzi.className='capiCal';
+  pezzi.setAttribute('aria-label','Modifica outfit · '+presenti.map(c=>c.nome).join(', '));
+  pezzi.append(...presenti.map(miniatura));sezione.append(testa,pezzi);
+  if(presenti.length!==ids.length)sezione.append(elemento('p','Alcuni capi sono stati eliminati. Tocca l’outfit per modificarlo.'));
+  if(!presenti.length)pezzi.textContent='Scegli altri capi';
+  if(coppieVietate(ids).length)sezione.append(elemento('p','Hai scelto di non abbinare due di questi capi.'));
+  if(piano&&g<=oggi()&&presenti.length&&(!coppieVietate(ids).length||g<oggi())){
+    const conferma=bottone(g===oggi()?'Lo metto':'L’ho indossato',()=>{
+      const confermaCon=look=>annullabile('Outfit registrato',()=>{
+        registra(g,look,ids);aggiorna();
+      });
+      const base=senzaAcc(presenti);
+      if(g===oggi()&&base.length)scegliAccessori(base.map(c=>c.id),'Lo metto',confermaCon,ids,g);
+      else confermaCon(presenti.map(c=>c.id));
+    });
+    conferma.className='confermaCal';sezione.append(conferma);
+  }
+  return sezione;
 }
 const dataLunga=(g,opzioni={weekday:'short',day:'numeric',month:'short',year:'numeric'})=>{const [a,m,d]=g.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('it-IT',opzioni)};
-// data: giorno da mettere al centro; senza data la posizione resta dov'è
-function disegnaCalendario(data){
-  if(data)centro=data;centro=centro||oggi();
-  const [a,m]=centro.split('-').map(Number),primo=new Date(a,m-1,1),inizio=new Date(a,m-1,1-(primo.getDay()+6)%7).toLocaleDateString('sv');
-  const nome=primo.toLocaleDateString('it-IT',{month:'long',year:'numeric'});$('meseNome').firstElementChild.textContent=nome[0].toUpperCase()+nome.slice(1);
-  const vociDi=g=>[...(stato.diario[g]||[]).map(ids=>['Indossato',ids]),...(stato.piani[g]||[]).map(ids=>['Pianificato',ids])];
-  const settimane=Math.ceil(((primo.getDay()+6)%7+new Date(a,m,0).getDate())/7);
-  $('mese').replaceChildren(...Array.from({length:settimane*7},(_,n)=>{const g=sposta(inizio,n),b=bottone('',()=>{if(g===centro)apriGiorno(g);else disegnaCalendario(g)});
-    b.className=[g===oggi()&&'oggi',g===centro&&'scelto',g.slice(0,7)!==centro.slice(0,7)&&'fuori'].filter(Boolean).join(' ');b.dataset.g=g;
-    b.setAttribute('aria-label',dataLunga(g));b.append(elemento('span',String(+g.slice(8))));
-    const l=capiDi(vociDi(g)[0]?.[1]||[]),c=['Abito','Maglia','Top','Giacca','Bottom'].map(k=>l.find(x=>x.categoria===k)).find(Boolean)||l[0];
-    if(c)b.append(miniatura(c));if(vociDi(g).length>1||(stato.foto[g]&&!c))b.append(document.createElement('i'));return b}));
-  const g=centro,voci=vociDi(g),nodi=[elemento('h3',(g===oggi()?'Oggi · ':'')+dataLunga(g,{weekday:'long',day:'numeric',month:'long'})+'  '+testoMeteo(luogoIn(g),g))];
-  voci.forEach(([tipo,ids],i)=>{const v=document.createElement('div');v.className='uno tocca';v.onclick=()=>apriGiorno(g);
-    v.append(elemento('small',voci.length>1?'Outfit '+(i+1)+' · '+tipo.toLowerCase():tipo),fotoDi(ids));nodi.push(v)});
-  if(stato.foto[g]){const f=fotoReali(g);f.onclick=()=>apriGiorno(g);nodi.push(f)}
-  if(!voci.length){const p=elemento('p',g<oggi()?'Niente segnato in questo giorno.':'Nessun outfit pianificato.');p.className='nota';nodi.push(p)}
-  {const p=elemento('p','Tocca di nuovo il giorno per aprirlo.');p.className='nota';nodi.push(p)}
-  if(!voci.length){const b=bottone(g>oggi()?'Pianifica':'Aggiungi outfit',()=>apriGiorno(g));b.className='primary azione';nodi.push(b)}
-  $('dettaglio').replaceChildren(...nodi);
+const inizialeMaiuscola=s=>s.replace(/^./,x=>x.toUpperCase());
+const fotocamera='<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
+function giornoMese(g,adesso){
+  const b=bottone('',()=>{
+    if(g===centro)return;
+    disegnaCalendario(g);
+    $('mese').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  });
+  const diario=stato.diario[g]||[],piani=stato.piani[g]||[],foto=stato.foto[g]?.length||0;
+  b.className=[g===adesso&&'oggi',g===centro&&'scelto',g.slice(0,7)!==centro.slice(0,7)&&'fuori'].filter(Boolean).join(' ');
+  b.dataset.g=g;b.setAttribute('aria-pressed',String(g===centro));
+  if(g===adesso)b.setAttribute('aria-current','date');
+  const indicazioni=[dataLunga(g)];
+  if(diario.length)indicazioni.push(diario.length===1?'Un outfit indossato':diario.length+' outfit indossati');
+  if(piani.length)indicazioni.push(piani.length===1?'Un outfit pianificato':piani.length+' outfit pianificati');
+  if(foto)indicazioni.push(foto+' foto');
+  b.setAttribute('aria-label',indicazioni.join(', '));
+  b.append(elemento('span',String(+g.slice(8))));
+  const l=capiDi(diario[0]||piani[0]||[]);
+  const c=['Abito','Maglia','Top','Giacca','Bottom'].map(k=>l.find(x=>x.categoria===k)).find(Boolean)||l[0];
+  const totale=diario.length+piani.length;
+  if(c)b.append(miniatura(c));
+  else if(foto||totale){
+    const segno=document.createElement('i');segno.className='traccia';
+    if(foto)segno.innerHTML=icona(fotocamera);b.append(segno);
+  }
+  if(totale>1){const extra=elemento('small',String(totale));extra.className='extra';b.append(extra)}
+  return b;
+}
+function disegnaCalendario(data=centro){
+  centro=data;const adesso=oggi();
+  const [a,m]=centro.split('-').map(Number),primo=new Date(a,m-1,1),offset=(primo.getDay()+6)%7;
+  const inizio=sposta(centro.slice(0,8)+'01',-offset);
+  $('nomeMese').textContent=inizialeMaiuscola(primo.toLocaleDateString('it-IT',{month:'long'}));
+  $('annoMese').textContent=a;$('vaiData').value=centro;
+  const settimane=Math.ceil((offset+new Date(a,m,0).getDate())/7);
+  $('mese').replaceChildren(...Array.from({length:settimane*7},(_,n)=>giornoMese(sposta(inizio,n),adesso)));
+  disegnaGiorno();
+}
+function apriGiorno(g){
+  centro=g;
+  if(vista==='vCalendario'){disegnaCalendario(g);scrollTo(0,0)}
+  else vai('vCalendario');
 }
 function mese(v){const [a,m,d]=centro.split('-').map(Number),ultimo=new Date(a,m-1+v+1,0).getDate();
   disegnaCalendario(new Date(a,m-1+v,Math.min(d,ultimo)).toLocaleDateString('sv'));entraDa($('mese'),v)}
-let giornoAperto='';
-function apriGiorno(g){giornoAperto=g;disegnaGiorno();$('giornoDlg').showModal();$('giornoDlg').scrollTop=0}
 // le foto stanno in record separati, così non appesantiscono ogni salvataggio
 const leggiFoto=id=>tx('readonly',s=>s.get(id),'dati');
-function fotoReali(g){
-  const d=document.createElement('div');d.className='foto';
-  d.append(...(stato.foto[g]||[]).map(id=>{const i=new Image();i.alt='Foto del giorno';i.dataset.id=id;leggiFoto(id).then(r=>{if(r)i.src=r.immagine});return i}));
-  return d;
-}
 function sezioneFoto(g){
-  const l=fotoReali(g),nodi=[];
-  for(const i of l.children)i.onclick=()=>apriFoto(g,i.dataset.id);
+  const l=document.createElement('div'),nodi=[];l.className='foto';
+  for(const id of stato.foto[g]||[]){
+    const b=bottone('',()=>apriFoto(g,id)),i=new Image();
+    i.alt='Apri foto '+(l.children.length+1);leggiFoto(id).then(r=>{if(r)i.src=r.immagine});
+    b.append(i);l.append(b);
+  }
   if(l.children.length)nodi.push(elemento('b','Com’era dal vivo'),l);
-  if(g<=oggi()){const t=elemento('label','Aggiungi foto'),i=document.createElement('input');t.className='btn';i.type='file';i.accept='image/*';i.hidden=true;
+  if(g<=oggi()){const t=elemento('label','Foto'),i=document.createElement('input');t.className='btn';i.type='file';i.accept='image/*';i.hidden=true;t.tabIndex=0;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();i.click()}};
     i.onchange=async()=>{const f=i.files[0];if(!f)return;
       try{const id='foto:'+Date.now()+'-'+Math.random().toString(36).slice(2),immagine=await riduci(f);
         await tx('readwrite',s=>s.put({id,immagine}),'dati');stato.foto[g]=[...(stato.foto[g]||[]),id];aggiorna()}
       catch{alert('Foto non salvata: immagine non leggibile o spazio esaurito')}};
-    t.insertAdjacentHTML('afterbegin',icona('<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.500"/>'));t.append(i);nodi.push(t)}
+    t.insertAdjacentHTML('afterbegin',icona(fotocamera));t.append(i);nodi.push(t)}
   return nodi;
 }
 let fotoAperta=null;
@@ -2486,20 +2649,35 @@ $('chiudiFoto').onclick=()=>$('fotoDlg').close();
 $('eliminaFoto').onclick=()=>{const {g,r}=fotoAperta;$('fotoDlg').close();
   annullabile('Foto eliminata',async()=>{await tx('readwrite',s=>s.delete(r.id),'dati');
     stato.foto[g]=stato.foto[g].filter(x=>x!==r.id);if(!stato.foto[g].length)delete stato.foto[g];aggiorna()},null,r)};
-function disegnaGiorno(){
-  $('fotoGiorno').replaceChildren(...sezioneFoto(giornoAperto));
-  const g=giornoAperto,voci=[...(stato.diario[g]||[]).map((v,i)=>voce(g,v,i,stato.diario)),...(stato.piani[g]||[]).map((v,i)=>voce(g,v,i,stato.piani))];
-  $('titoloGiorno').textContent=dataLunga(g,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,x=>x.toUpperCase());$('meteoGiorno').textContent=testoMeteo(luogoIn(g),g)||'';
-  $('vociGiorno').replaceChildren(...voci.length?voci:[elemento('p','Nessun outfit in questo giorno.')]);
-  $('nuovaVoce').innerHTML=icona('<path d="M12 5v14M5 12h14"/>');$('nuovaVoce').append(elemento('span',g>oggi()?'Pianifica outfit':'Aggiungi outfit'));
-  const foto=$('fotoGiorno').querySelector('label.btn');$('fotoAggiungi').replaceChildren(...foto?[foto]:[]);
+function meteoDelGiorno(){
+  const luogo=luogoIn(centro),tempo=testoMeteo(luogo,centro);
+  $('meteoGiorno').textContent=tempo?luogo.nome+' · '+tempo:'';
 }
-function aggiorna(){salvaStato();coda=[];if(vista==='vCalendario')disegnaCalendario();if(vista==='vOutfit')disegnaOggi();if($('giornoDlg').open)disegnaGiorno()}
-$('chiudiGiorno').onclick=()=>$('giornoDlg').close();
-$('nuovaVoce').onclick=()=>{const g=giornoAperto,futuro=g>oggi();componi(futuro?'Cosa metterai?':'Cosa hai messo?',[],ids=>{
-  if(!futuro)registra(g,ids);
-  else if(!contiene(stato.piani,g,ids))stato.piani[g]=[...(stato.piani[g]||[]),ids];
-  aggiorna()})};
+function disegnaGiorno(){
+  const g=centro,adesso=oggi();
+  const voci=[stato.diario,stato.piani].flatMap(m=>(m[g]||[]).map((ids,i)=>voce(g,ids,i,m)));
+  $('titoloGiorno').textContent=inizialeMaiuscola(dataLunga(g,{weekday:'long',day:'numeric',month:'long'}));
+  meteoDelGiorno();
+  if(!voci.length){
+    const nota=elemento('p',g>adesso?'Nessun outfit pianificato.':'Nessun outfit registrato.');
+    nota.className='nota';voci.push(nota);
+  }
+  $('vociGiorno').replaceChildren(...voci);
+  $('fotoGiorno').replaceChildren(...sezioneFoto(g));
+  const foto=$('fotoGiorno').querySelector('label.btn');$('fotoAggiungi').replaceChildren(...foto?[foto]:[]);
+  $('nuovaVoce').innerHTML=icona('<path d="M12 5v14M5 12h14"/>');
+  $('nuovaVoce').append(elemento('span',g>adesso?'Pianifica outfit':'Aggiungi outfit'));
+}
+function aggiorna(){salvaStato();coda=[];if(vista==='vCalendario')disegnaCalendario();if(vista==='vOutfit')disegnaOggi()}
+$('nuovaVoce').onclick=()=>{
+  const g=centro,futuro=g>oggi();
+  componi(futuro?'Cosa metterai?':'Cosa hai messo?',[],ids=>{
+    if(contiene(futuro?stato.piani:stato.diario,g,ids)){avvisa('Questo outfit è già presente.');return}
+    if(futuro)stato.piani[g]=[...(stato.piani[g]||[]),ids];
+    else registra(g,ids);
+    aggiorna();
+  });
+};
 // --- Selettore di capi (usato ovunque) ---
 let sel=null;
 function corrisponde(c,q){
@@ -2597,11 +2775,8 @@ for(const b of $('quandoBox').querySelectorAll('[data-d]'))b.onclick=()=>{
   if(dataOutfit)sessione[dataOutfit]={storia};
   domani=!!b.dataset.d;blocchi={};tuttoArmadio=false;coda=[];storia=[];outfit=null;
   disegnaOggi();if(!riprendi())rigenera();scivola(domani?1:-1)};
-$('apriCalendario').onclick=()=>{centro=oggi();mostraVista('vCalendario');disegnaCalendario(centro)};
 for(const b of document.querySelectorAll('.ingranaggio'))b.onclick=()=>mostraVista('vImpostazioni');
 $('indietroImp').onclick=()=>mostraVista(vistaPrima);
-$('indietroCal').onclick=()=>mostraVista('vOutfit');
-
 // ---- avvisi e domande disegnati nell'app (al posto di quelli di sistema)
 const pila=[];
 const cima=()=>pila.filter(d=>d.open).at(-1);
@@ -2648,8 +2823,7 @@ function armadioPrincipale(){
 }
 function profondita(){
   let n=pila.filter(d=>d.open).length+($('bolla').hidden?0:1)+($('pannello').hidden||vista!=='vOutfit'?0:1)+(domani?1:0);
-  if(vista==='vCalendario')n++;
-  else if(vista==='vImpostazioni')n+=1+percorso.length+(vistaPrima==='vCalendario'?1:0);
+  if(vista==='vImpostazioni')n+=1+percorso.length;
   else{n+=percorso.length;if(vista!=='vOutfit'&&!percorso.length)n++}
   if(vista==='vArmadio')n+=Number(armadioFiltrato())+Number(vistaSalvati);
   if(vista==='vValigia'&&(bozza||inUso()))n++;
@@ -2670,7 +2844,6 @@ function indietro(){
   if(vista==='vValigia'&&bozza){bozza=null;return disegnaValigia()}
   if(vista==='vValigia'&&inUso()){stato.aperta=null;salvaStato();return disegnaValigia()}
   if(vista==='vImpostazioni')return mostraVista(vistaPrima);
-  if(vista==='vCalendario')return mostraVista('vOutfit');
   if(vista!=='vOutfit'){const t=percorso.pop()||'vOutfit';tornando=true;mostraVista(t);tornando=false;if(t==='vOutfit')percorso=[];scrollTo(0,0);entraDa($(t),-1);return}
   if(domani)$('quandoBox').querySelector('[data-d=""]').click();
 }
@@ -2691,14 +2864,14 @@ function scorrimento(el,{puo,fine}){
   el.addEventListener('touchend',chiudi);el.addEventListener('touchcancel',chiudi);
 }
 const entraDa=(el,verso)=>el.animate([{transform:'translateX('+verso*60+'px)',opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
-const SEZIONI=['vOutfit','vArmadio','vValigia'];
-const indice=v=>SEZIONI.indexOf(v==='vCalendario'?'vOutfit':v);
+const SEZIONI=['vOutfit','vCalendario','vArmadio','vValigia'];
+const indice=v=>SEZIONI.indexOf(v);
 let passo=null;
 function segui(p,dx){
   const W=$('pagine').clientWidth,fatto=Math.min(1,Math.abs(dx)/W);
   p.da.style.transform='translateX('+dx+'px)';p.a.style.transform='translateX('+(p.verso*W+dx)+'px)';
-  $('barra').style.setProperty('--i',p.i+p.verso*fatto);
-  $('aggiungi').hidden=vistaSalvati;
+  $('barra').style.setProperty('--i',p.i+(indice(p.v)-p.i)*fatto);
+  $('aggiungi').hidden=true;
 }
 // prepara la sezione di arrivo accanto a quella che si vede
 function affianca(v){
@@ -2721,8 +2894,12 @@ function accompagna(p,arriva){
 }
 const subito=()=>{if(passo)concludi(passo,passo.arriva)};
 function vai(v){
-  subito();if(v===vista)return;
-  if(!SEZIONI.includes(vista)||indice(v)===indice(vista))return mostraVista(v);
+  subito();
+  if(v===vista){
+    if(v==='vCalendario'){disegnaCalendario(oggi());scrollTo(0,0)}
+    return;
+  }
+  if(!SEZIONI.includes(vista)||indice(v)===indice(vista)){mostraVista(v);scrollTo(0,0);return}
   const p=affianca(v);segui(p,0);accompagna(p,true);
 }
 function sfoglia(el){
@@ -2748,7 +2925,7 @@ function sfoglia(el){
 for(const id of ['vOutfit','vCalendario','vArmadio','vValigia'])sfoglia($(id));
 scorrimento($('mese'),{puo:()=>true,fine:v=>{mese(v);return true}});
 // ---- trascinare in giù per chiudere le schermate
-for(const id of ['capoDlg','giornoDlg','scegli','acc','cambio','menu','componi','fotoDlg']){
+for(const id of ['capoDlg','scegli','acc','cambio','menu','componi','fotoDlg']){
   const d=$(id);let y=0,x=0,dy=0,att=false,preso=false;
   d.addEventListener('touchstart',e=>{const s=e.target.closest('#grigliaScegli,#accScorri,.capo-corpo')||d;att=s.scrollTop<=0&&d.scrollTop<=0&&e.touches.length===1;preso=false;dy=0;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
   d.addEventListener('touchmove',e=>{if(!att)return;dy=e.touches[0].clientY-y;
