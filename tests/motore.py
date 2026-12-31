@@ -1,0 +1,189 @@
+"""Verifica il motore nel browser con archivio, date e meteo controllati."""
+from functools import partial
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from shutil import which
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+from oggi import Archivio
+
+
+def verifica(browser, url):
+    page = browser.new_page(viewport=dict(width=390, height=844), has_touch=True, is_mobile=True)
+    errori = []
+    page.on('pageerror', lambda e: errori.append(str(e)))
+    page.route('https://**', lambda route: route.abort())
+    page.set_default_timeout(6000)
+    page.goto(url)
+    page.wait_for_selector('#vArmadio')
+    page.evaluate("""() => {
+      const verifica=(ok,t)=>{if(!ok)throw Error(t)};
+      const c=(id,categoria,colore='Blu',stile='Casual')=>({
+        id,categoria,colore,nome:id,stagione:'Tutte',stili:[stile]
+      });
+      const gruppo=(n,cat,stile)=>Array.from({length:n},(_,i)=>c(cat+i,cat,'Nero',stile));
+      const t=c('t','Top','Rosso'),b=c('b','Bottom','Jeans'),s=c('s','Scarpe','Bianco'),
+            x=c('x','Top','Verde'),a=c('a','Abito','Blu'),m=c('m','Maglia','Bianco'),
+            j=c('j','Giacca','Nero'),z=c('z','Accessori','Beige');
+      const inizia=lista=>{
+        $('fStagione').value='Tutte';$('fStile').value='Qualsiasi';
+        capi=lista;stato=vuotoStato();blocchi={};outfit=null;coda=[];storia=[];
+      };
+      const proposte=()=>{genera();return coda};
+      const prima=()=>proposte()[0];
+      const rara=c('a1','Abito','Blu','Ufficio'),scarpe=c('s1','Scarpe','Nero','Ufficio');
+      inizia([...gruppo(40,'Top','Sport'),...gruppo(40,'Bottom','Elegante'),
+              ...gruppo(20,'Scarpe','Casual'),rara,scarpe]);
+      for(let i=0;i<20;i++)verifica(chiave(prima())==='a1+s1','Unica combinazione valida');
+      inizia([a,t,b,s,x,m,j,z]);
+      const tutte=proposte();
+      verifica(tutte.some(o=>o.Abito)&&tutte.some(o=>o.Top&&o.Bottom),'Entrambe le basi');
+      verifica(tutte.every(o=>completoOggi(o)&&!o.Accessori&&coerente(o)),'Struttura');
+      verifica(new Set(tutte.map(chiave)).size===tutte.length,'Nessun doppione');
+      blocchi={Top:t,Giacca:j};
+      verifica(proposte().length&&coda.every(o=>o.Top===t&&o.Giacca===j&&!o.Abito),'Capi fissi');
+      stato.vietate=['j|t'];
+      verifica(!proposte().length,'Divieto fra capi fissi');
+      inizia([t,b,s,x]);
+      stato.colori[coppiaColori('Verde','Jeans')]=-1;
+      x.preferito=true;
+      verifica(proposte().length===1&&coda[0].Top===t,'Evita con alternativa');
+      stato.vietate=['b|t'];
+      verifica(!proposte().length,'Nessuna deroga al colore senza una coppia amata');
+      verifica(!combinazioni('Casual','Tutte',false,false,[]).length,'Evita anche per le nuove proposte di viaggio');
+      stato.preferiti=[{ids:['x','b','s']}];
+      verifica(prima().Top===x,'La coppia salvata prevale sul colore');
+      const scarpe2=c('s2','Scarpe','Blu'),simile=c('simile','Top','Verde');
+      capi.push(scarpe2,simile);
+      verifica(proposte().length===2&&coda.every(o=>o.Top===x),'Solo quella coppia, anche con scarpe diverse');
+      stato.vietate.push('b|x');
+      verifica(!proposte().length,'Non abbinare prevale sul salvataggio');
+      stato.vietate=['b|t'];stato.preferiti=[];
+      registra(sposta(oggi(),-5),['x','b','s']);
+      registra(sposta(oggi(),-5),['x','b','s2']);
+      verifica(!proposte().length,'Una data non basta anche con due registrazioni');
+      registra(sposta(oggi(),-3),['x','b','s']);
+      verifica(prima().Top===x,'Coppia indossata due volte in date diverse');
+      togli(stato.diario,sposta(oggi(),-3),0);
+      verifica(!proposte().length,'Una registrazione eliminata non conta più');
+      inizia([t,b,s,x,z]);
+      x.preferito=false;
+      stato.preferiti=[{ids:['t','b','s','z']}];
+      premia(comeOutfit([t,b,s,z]),2);
+      registra(sposta(oggi(),-2),['t','b','s']);
+      verifica(prima().Top===t,'Il gusto prevale dopo un giorno di pausa');
+      registra(sposta(oggi(),-1),['t','b','s']);
+      verifica(proposte().length===1&&coda[0].Top===x,'Rotazione prima del gusto per il top di ieri');
+      blocchi={Top:t};
+      verifica(prima().Top===t,'Un capo fissato prevale sulla rotazione');
+      blocchi={};capi=[t,b,s];
+      verifica(prima().Top===t,'Riuso se manca una base alternativa');
+      capi=[t,b,s,x];
+      stato.bocciati=['b+s+x'];
+      verifica(prima().Top===t,'Look rifiutato');
+      stato.proposte={[oggi()]:{o:['b','s','x']}};
+      verifica(!riprendi(),'Niente ripristino di un look rifiutato');
+      inizia([a,t,b,s,m,j]);
+      const m2=c('m2','Maglia','Bianco');
+      capi.push(m2);
+      registra(sposta(oggi(),-1),['a','s','m','j']);
+      $('fStagione').value='Autunno/Inverno';
+      verifica(prima().Top===t&&coda[0].Maglia===m2&&coda[0].Giacca===j,'Ruotano abito e maglia, restano scarpe e soprabito');
+      verifica(coda.every(o=>!o.Abito&&o.Maglia!==m),'Niente ripetizioni nelle alternative');
+      const giornoDopo=sposta(oggi(),1);
+      stato.proposte={[giornoDopo]:{o:['t','b','s'],manuale:false}};
+      registra(oggi(),['t','b','s']);
+      verifica(!stato.proposte[giornoDopo],'Ricalcola la proposta di domani dopo la conferma');
+      domani=true;
+      verifica(prima().Abito===a,'Domani usa oggi come giorno precedente');
+      stato.proposte[giornoDopo]={o:['t','b','s'],manuale:true};
+      registra(oggi(),['t','b','s','m']);
+      verifica(stato.proposte[giornoDopo]?.manuale,'Nessuna cancellazione di una scelta esplicita');
+      domani=false;
+      inizia([a,t,b,s,m,j]);
+      const luogo={nome:'Milano',lat:45,lon:9};
+      stato.casa=luogo;$('fStagione').value='Auto';
+      function meteo(min,max){
+        stato.meteo[kLuogo(luogo)]={giorni:{[oggi()]:{min,max,codice:0}}};
+        return prima();
+      }
+      verifica(meteo(23,31)&&coda.every(o=>!o.Maglia&&!o.Giacca),'Caldo');
+      verifica(meteo(11,24).Maglia&&!coda[0].Giacca,'Mattina fresca');
+      verifica(meteo(1,7).Maglia&&coda[0].Giacca,'Freddo');
+      const primaVista=vista;
+      vista='vOutfit';sceltaManuale=false;outfit=meteo(23,31);disegnaOutfit();
+      meteo(1,7);meteoArrivato();
+      verifica(outfit.Maglia&&outfit.Giacca,'Previsione arrivata dopo la proposta');
+      sceltaManuale=true;disegnaOutfit();
+      meteo(23,31);meteoArrivato();
+      verifica(outfit.Maglia&&outfit.Giacca,'Il meteo non modifica il look manuale');
+      vista=primaVista;sceltaManuale=false;outfit=null;
+      registra(sposta(oggi(),-1),['t','b','s','m','j']);
+      verifica(meteo(1,7).Maglia===m&&coda.every(o=>o.Abito===a&&o.Giacca===j),'Al freddo si riusa solo lo strato necessario');
+      capi.push(m2);
+      verifica(meteo(1,7).Maglia===m2&&coda.every(o=>o.Maglia===m2),'Con una seconda maglia si cambia');
+      blocchi={Giacca:j};
+      verifica(meteo(23,31).Giacca===j,'Scelta esplicita di Anna');
+      blocchi={};$('fStagione').value='Autunno/Inverno';
+      verifica(prima().Giacca,'Stagione manuale');
+      stato.valigie=[{inizio:oggi(),giorni:[{ids:['a','s']}],obbligati:[]}];
+      stato.proposte={[oggi()]:{o:['t','b','s']}};
+      verifica(!riprendi()&&chiave(prima())==='a+s','Capi a casa esclusi durante il viaggio');
+      stato.vietate=['a|s'];
+      verifica(!proposte().length,'Divieti anche in viaggio');
+      inizia(['Top','Bottom','Abito','Scarpe','Maglia','Giacca'].flatMap(k=>gruppo(21,k,'Casual')));
+      const ids=['Top20','Bottom20','Scarpe20'];
+      stato.preferiti=[{ids}];premia(comeOutfit(capiDi(ids)),2);
+      verifica(chiave(prima())===firma(ids),'Look salvato in armadio grande');
+      verifica(coda.length===60&&coda.some(o=>o.Abito),'Alternative in armadio grande');
+    }""")
+    # Prova anche salvataggio, ripristino e funzionamento offline della PWA.
+    page.evaluate("""async () => {
+      await navigator.serviceWorker.ready;
+      await tx('readwrite',s=>s.put(vuotoStato()),'dati');
+      await tx('readwrite',s=>{
+        for(const [id,categoria] of [['a','Abito'],['s','Scarpe']])
+          s.put({id,categoria,nome:id,stili:['Casual'],stagione:'Tutte',colore:'Blu'});
+      });
+    }""")
+    page.context.set_offline(True)
+    page.reload()
+    page.wait_for_selector('#righe')
+    page.tap('#altra')
+    assert page.evaluate('chiave(outfit)') == 'a+s'
+    assert page.evaluate('storia.length') == 0
+    page.evaluate('nonMiPiace()')
+    page.wait_for_selector('#righe', state='hidden')
+    page.wait_for_function('!outfit && stato.bocciati.includes("a+s")')
+    page.reload()
+    page.wait_for_function('capi.length===2 && stato.bocciati.includes("a+s")')
+    assert page.evaluate('outfit===null')
+    page.get_by_role('button', name='Componi a mano').tap()
+    for capo in ['Abito', 'Scarpe']:
+        page.locator('#scelta button.nuovo').filter(has_text=capo).tap()
+        page.locator('#grigliaScegli button').tap()
+    page.tap('#salvaComponi')
+    page.wait_for_selector('#righe')
+    page.reload()
+    page.wait_for_selector('#righe')
+    assert page.evaluate('sceltaManuale && chiave(outfit)==="a+s"')
+    page.evaluate('nonMiPiace()')
+    page.wait_for_selector('#righe', state='hidden')
+    page.reload()
+    page.wait_for_selector('#outfit button')
+    assert page.evaluate('!outfit && stato.bocciati.length===1')
+    assert not errori, errori
+    page.close()
+
+
+if __name__ == '__main__':
+    root = Path(__file__).resolve().parents[1]
+    handler = partial(Archivio, directory=str(root))
+    with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
+        Thread(target=server.serve_forever, daemon=True).start()
+        browser = pw.chromium.launch(executable_path=which('chromium'))
+        verifica(browser, f'http://127.0.0.1:{server.server_port}/')
+        print('OK motore e PWA offline')
+        browser.close()
+        server.shutdown()
