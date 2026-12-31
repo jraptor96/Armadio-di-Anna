@@ -8,6 +8,30 @@ const sedeCapo=id=>stato.armadi.find(a=>a.ids.includes(id))?.id||CASA;
 const inSede=sede=>sede?capi.filter(c=>sedeCapo(c.id)===sede):[];
 const partenzaDi=v=>v.partenza||CASA;
 const normalizzaCitta=s=>(s||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('it');
+const aCitta=nome=>nome==='Casa'||nome==='La mia posizione'?'a casa':'a '+nome;
+const nomeLocalita=l=>[l.nome,l.regione,l.paese].filter(Boolean).join(', ');
+async function cercaLocalita(nome){
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=it&format=json&name='+encodeURIComponent(nome),
+    {signal:AbortSignal.timeout(4500)});
+  if(!r.ok)throw new Error('Ricerca città non disponibile');
+  const j=await r.json();
+  return (j.results||[]).map(x=>({nome:x.name,lat:+x.latitude.toFixed(2),lon:+x.longitude.toFixed(2),
+    regione:x.admin1,paese:x.country,codice:x.country_code}));
+}
+// Non usare il primo suggerimento parziale. Tra omonimi privilegia
+// una sola corrispondenza italiana. La scelta esplicita ha sempre precedenza.
+async function cercaCittaEsatta(nome){
+  nome=nome.trim().replace(/\s+/g,' ');
+  if(nome.length<2||!navigator.onLine)return [];
+  try{
+    const esatte=(await cercaLocalita(nome)).filter(x=>normalizzaCitta(x.nome)===normalizzaCitta(nome));
+    const italiane=esatte.filter(x=>x.codice==='IT');
+    return italiane.length===1?italiane:esatte;
+  }catch{return []}
+}
+function luogoMeta(v){
+  return v.luogo||sedi().find(a=>a.id===destinazioneDi(v))?.luogo||null;
+}
 function sedePer(nome,luogo){
   const elenco=sedi();
   const trovata=luogo&&elenco.find(a=>a.luogo&&kLuogo(a.luogo)===kLuogo(luogo));
@@ -60,8 +84,8 @@ async function spostaCapi(ids,dove){
 // Nessun punteggio dipende dal numero di capi in valigia o dalla sede.
 function proposteViaggio(v,stile,n,altre=[],escludi=[]){
   const o=v.opzioni||v,giorno=sposta(v.inizio||oggi(),n);
-  const stagione=climaGiorno(v.luogo,giorno,o.stagione||'Auto').stagione;
-  const meteo=!o.stagione||o.stagione==='Auto'?previsione(v.luogo,giorno):null;
+  const stagione=climaGiorno(luogoMeta(v),giorno,o.stagione||'Auto').stagione;
+  const meteo=!o.stagione||o.stagione==='Auto'?previsione(luogoMeta(v),giorno):null;
   const strati=MotoreOggi.stratiPer(stagione,meteo);
   const giacca=modoGiacca(o.giacca);
   if(giacca!=='auto')strati.giacca=giacca==='si';
@@ -115,11 +139,11 @@ function pulsanteViaggio(testo,azione,classe=''){
 function rigaSede(a){
   const lista=inSede(a.id);
   const b=pulsanteViaggio('',()=>scegli({
-    titolo:'Sposta in '+a.nome,multiplo:true,mostraSedi:true,
+    titolo:'Sposta '+aCitta(a.nome),multiplo:true,mostraSedi:true,
     ammessi:new Set(capi.filter(c=>sedeCapo(c.id)!==a.id).map(c=>c.id)),
     fatto:async ids=>{
       if(!ids.length)return;
-      if(!await chiedi('Spostare '+quantiCapi(ids.length)+' nell’armadio '+a.nome+'?','Sposta'))return;
+      if(!await chiedi('Spostare '+quantiCapi(ids.length)+' nell’armadio '+aCitta(a.nome)+'?','Sposta'))return;
       if(await spostaCapi(ids,a.id))apriArmadi();
     }
   }),'rigaSede');
@@ -141,22 +165,38 @@ function apriArmadi(){
       nodi.push(foto);
     }else if(a.id!==CASA&&!stato.valigie.some(v=>partenzaDi(v)===a.id||destinazioneDi(v)===a.id)){
       nodi.push(bottone('Elimina armadio vuoto',async()=>{
-        if(await chiedi('Eliminare l’armadio '+a.nome+'?','Elimina')&&
+        if(await chiedi('Eliminare l’armadio '+aCitta(a.nome)+'?','Elimina')&&
            await aggiornaSedi(stato.armadi.filter(x=>x.id!==a.id)))apriArmadi();
       }));
     }
   }
   let luogo=null;
   const campo=campoCitta('Nuovo armadio',null,l=>{luogo=l;input.value=l.nome;campo.querySelector('.chips').replaceChildren()});
-  const input=campo.querySelector('input');input.placeholder='Es. Catania';input.id='nuovaSede';input.oninput=()=>luogo=null;
+  const input=campo.querySelector('input');input.placeholder='Es. Catania';input.id='nuovaSede';input.oninput=()=>{luogo=null;campo.querySelector('.chips').replaceChildren()};
   const aggiungi=pulsanteViaggio('Crea armadio',async()=>{
     const nome=input.value.trim();
     if(!nome){input.focus();return}
     if(sedePer(nome,luogo)||sedi().some(a=>normalizzaCitta(a.nome)===normalizzaCitta(nome))){
       avvisa('Esiste già un armadio in questa città.');return;
     }
-    const a={id:'s'+(crypto.randomUUID?.()||Date.now()),nome,luogo,ids:[]};
-    if(await aggiornaSedi([...stato.armadi,a]))apriArmadi();
+    aggiungi.disabled=true;aggiungi.textContent='Verifico la città…';
+    try{
+      const esiti=luogo?[luogo]:await cercaCittaEsatta(nome);
+      if(!d.open||!input.isConnected||nome!==input.value.trim())return;
+      if(esiti.length>1){
+        apriMenu([...esiti.map(l=>[nomeLocalita(l),()=>salva(l)]),['Crea senza meteo',()=>salva(null)]]);
+        return;
+      }
+      await salva(esiti[0]||null);
+    }finally{aggiungi.disabled=false;aggiungi.textContent='Crea armadio'}
+    async function salva(posizione){
+      if(posizione&&sedePer(nome,posizione)){avvisa('Esiste già un armadio in questa città.');return}
+      const a={id:'s'+(crypto.randomUUID?.()||Date.now()),nome,luogo:posizione,ids:[]};
+      if(await aggiornaSedi([...stato.armadi,a])){
+        apriArmadi();
+        avvisa(posizione?'Meteo collegato · '+nomeLocalita(posizione):'Armadio creato. Riproverò a collegare il meteo quando pianifichi il viaggio.');
+      }
+    }
   },'primary azione');
   aggiungi.id='creaSede';
   d.replaceChildren(...nodi,campo,aggiungi);
@@ -193,9 +233,54 @@ function itinerario(w){
     d.append(c);
   }else{
     const n=inSede(w.destinazione).length;
-    const nota=elemento('p',quantiCapi(n)+' già a '+nomeMeta(w));nota.className='locale';d.append(nota);
+    const nota=elemento('p',quantiCapi(n)+' già '+aCitta(nomeMeta(w)));nota.className='locale';d.append(nota);
   }
   return d;
+}
+
+// Anche gli armadi creati senza la lente nelle versioni precedenti
+// acquisiscono le coordinate al primo viaggio con una città riconoscibile.
+async function preparaDestinazione(w,bottoneAvanti,continua){
+  const richiesta=w.citta,nome=richiesta.trim();
+  const sede=sedePer(nome,w.luogo);
+  const luogoNoto=w.luogo||sede?.luogo;
+  const attuale=()=>bozza===w&&w.passo===1&&bottoneAvanti.isConnected&&w.citta===richiesta;
+  function procedi(luogo){
+    if(!attuale())return;
+    const a=sedePer(nome,luogo);
+    w.luogo=luogo;w.citta=nome;w.destinazione=null;
+    if(a&&a.id!==w.partenza){
+      w.destinazione=a.id;w.citta=a.nome;
+      if(luogo&&!a.luogo&&a.id!==CASA){a.luogo=luogo;salvaStato()}
+    }
+    continua();
+    if(luogo&&w.inizio<=sposta(oggi(),7)&&w.fine>=oggi())aggiornaMeteo(luogo);
+  }
+  if(luogoNoto||!nome)return procedi(luogoNoto||null);
+  bottoneAvanti.disabled=true;bottoneAvanti.textContent='Verifico la città…';
+  const esiti=await cercaCittaEsatta(nome);
+  bottoneAvanti.disabled=false;bottoneAvanti.textContent='Avanti';
+  if(!attuale())return;
+  if(esiti.length>1){
+    apriMenu([...esiti.map(l=>[nomeLocalita(l),()=>procedi(l)]),['Usa solo la stagione',()=>procedi(null)]]);
+    return;
+  }
+  procedi(esiti[0]||null);
+}
+function statoMeteoViaggio(w){
+  if(w.stagione!=='Auto')return 'Stagione scelta manualmente per tutto il viaggio.';
+  if(!w.luogo)return 'Meteo non disponibile. La stagione dipende dal mese.';
+  const date=w.stili.map((_,n)=>sposta(w.inizio,n)).filter(g=>previsione(w.luogo,g));
+  if(!date.length){
+    if(meteoInCorso.has(kLuogo(w.luogo)))return 'Cerco le previsioni per '+w.luogo.nome+'…';
+    return w.inizio>sposta(oggi(),7)?'Date oltre le previsioni. La stagione dipende dal mese.':
+      'Previsioni non disponibili. La stagione dipende dal mese.';
+  }
+  if(date.length===w.stili.length)return 'Previsioni per '+w.luogo.nome+' su tutto il viaggio.';
+  return 'Previsioni fino al '+dataLunga(date.at(-1),{day:'numeric',month:'short'})+'. Per gli altri giorni conta il mese.';
+}
+function notaMeteoViaggio(w){
+  const p=elemento('p',statoMeteoViaggio(w));p.id='meteoViaggio';p.className='meteoViaggio';p.setAttribute('role','status');return p;
 }
 
 function rigaBagaglio(c,spunta){
@@ -219,7 +304,7 @@ function listaViaggio(v,lista,fatti){
     };
     nodi.push(rigaBagaglio(c,i));
   }
-  if(locali.length)nodi.push(elemento('h2','Già a '+nomeMeta(v)),...locali.map(c=>rigaBagaglio(c)));
+  if(locali.length)nodi.push(elemento('h2','Già '+aCitta(nomeMeta(v))),...locali.map(c=>rigaBagaglio(c)));
   if(v.chiuso){
     const {lasciati,ripresi}=v.chiuso;
     nodi.push(elemento('h2','Rientro'),elemento('p',quantiCapi(lasciati.length)+' lasciati · '+quantiCapi(ripresi.length)+' riportati'));
@@ -246,8 +331,8 @@ function apriRientro(v){
   const nome=v.citta||v.luogo?.nome;
   if(meta||nome&&normalizzaCitta(nome)!==normalizzaCitta(nomeSede(origine))){
     nodi.push(elemento('p','Seleziona solo i capi che cambiano armadio. Gli altri restano dove erano prima del viaggio.'));
-    gruppo('Lascio a '+nomeMeta(v),valigia,lasciati);
-    gruppo('Porto a '+nomeSede(origine),inSede(meta),ripresi);
+    gruppo('Lascio '+aCitta(nomeMeta(v)),valigia,lasciati);
+    gruppo('Porto '+aCitta(nomeSede(origine)),inSede(meta),ripresi);
   }else nodi.push(elemento('p','Per lasciare dei capi sul posto, indica prima la destinazione in Modifica viaggio.'));
   const totale=elemento('p','');
   function riepilogo(){
@@ -291,7 +376,7 @@ function lookViaggio(v,g,n,metti,modifica){
   if(!v.chiuso)azioni.push(['Modifica',modifica]);
   if(capiLook.length){
     const data=v.inizio?sposta(v.inizio,n):oggi();
-    azioni.push(['Condividi',()=>condividi(nomeQuando(data),g.ids,data,v.luogo||stato.casa)]);
+    azioni.push(['Condividi',()=>condividi(nomeQuando(data),g.ids,data,luogoMeta(v))]);
     if(!v.chiuso&&capiLook.length>1)azioni.push(['Non abbinare due capi…',()=>escludiDa(g.ids)]);
   }
   if(azioni.length){
@@ -313,11 +398,38 @@ function lookViaggio(v,g,n,metti,modifica){
         metti(nuovi);
       }}));
     b.disabled=!!v.chiuso;b.dataset.id=c.id;
-    b.append(miniatura(c),elemento('span',c.nome),elemento('small',locali.has(c.id)?'A '+nomeMeta(v):
+    b.append(miniatura(c),elemento('span',c.nome),elemento('small',locali.has(c.id)?aCitta(nomeMeta(v)).replace(/^a /,'A '):
       v.chiuso||ammessi.has(c.id)?'In valigia':'Non disponibile'));
     griglia.append(b);
   }
   d.append(griglia);
   if(coppieVietate(g.ids).length)d.append(elemento('p','Hai escluso due capi di questo outfit.'));
+  return d;
+}
+
+// Una riga per scelta. Il selettore nativo copre tutta la riga, anche su iPhone.
+function opzioniViaggio(w){
+  const d=document.createElement('details');d.className='altre';d.open=!!w.altre;
+  d.ontoggle=()=>{if(d.isConnected)w.altre=d.open};
+  function opzione(titolo,chiave,voci){
+    const l=elemento('label',titolo),s=document.createElement('select'),valore=elemento('span','');
+    l.className='opzioneViaggio';s.id='opzione-'+chiave;valore.setAttribute('aria-hidden','true');
+    s.append(...voci.map(([k,t])=>new Option(t,k)));
+    s.value=chiave==='giacca'?modoGiacca(w.giacca):String(w[chiave]);
+    if(s.selectedIndex<0)s.selectedIndex=0;
+    const mostra=()=>valore.textContent=s.selectedOptions[0].textContent;
+    mostra();s.onchange=()=>{w[chiave]=s.value;mostra();if(chiave==='stagione')$('meteoViaggio').textContent=statoMeteoViaggio(w)};
+    l.append(valore,s);return l;
+  }
+  const giorni=n=>[String(n),n===1?'1 giorno':n+' giorni'];
+  const limiti=elemento('p','Giorni massimi per capo');limiti.className='limiti';
+  d.append(elemento('summary','Altre opzioni'),
+    opzione('Stagione','stagione',[['Auto','Automatica'],['Tutte','Tutte'],['Primavera/Estate','Primavera / estate'],['Autunno/Inverno','Autunno / inverno']]),
+    notaMeteoViaggio(w),
+    opzione('Soprabito','giacca',[['auto','Automatico'],['si','Sempre'],['no','Mai']]),
+    limiti,
+    opzione('Top e abiti','maxTop',[['0','Auto'],...[1,2].map(giorni)]),
+    opzione('Pantaloni e gonne','maxBottom',[['0','Auto'],...[1,2,3,5].map(giorni)]));
+  if(w.id)d.append(ingresso('Mantieni gli outfit dei giorni invariati','checkbox',w.mantieni,x=>w.mantieni=x));
   return d;
 }
