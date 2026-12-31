@@ -1,0 +1,23 @@
+{
+  "name": "Armadio di Anna · Prova 0.45",
+  "short_name": "Anna · Prova",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffdfa",
+  "theme_color": "#fffdfa",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "scope": "./",
+  "id": "./"
+}
