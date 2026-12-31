@@ -836,7 +836,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.38';
+const VERSIONE='0.39';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -848,7 +848,15 @@ const BENE=['Azzurro|Marrone','Beige|Verde','Marrone|Verde','Rosa|Azzurro','Bord
 const iniziale=(a,b)=>{const k=coppiaColori(a,b);return EVITA.includes(k)?-1:BENE.includes(k)||(a!==b&&(NEUTRI.includes(a)||NEUTRI.includes(b)))?1:0};
 const relazione=(a,b)=>stato.colori[coppiaColori(a,b)]??iniziale(a,b);
 const pallino=n=>{const i=document.createElement('span');i.className='pallino';i.style.background=COLORI[n];return i};
-const PROMPT="Trasforma questa foto in un'immagine da catalogo: solo il capo, visto di fronte, senza pieghe e con luce uniforme. Sfondo a tinta unita piatta, verde acceso (#00FF00); se il capo contiene del verde usa invece magenta (#FF00FF). Nessuna ombra, nessun riflesso, nessun pavimento, lascia margine attorno al capo. Mantieni identici colore, tessuto, fantasia, cuciture, bottoni e taglio. Non aggiungere e non inventare nulla.";
+// La copia precede la scelta del tipo di capo. Gemini vede la foto e sceglie la posa.
+const PROMPT=`Crea una sola foto realistica da catalogo del prodotto nella foto allegata. Isolalo da persone, grucce, supporti e altri oggetti. Conserva proporzioni, colori, materiali, trama, cuciture, scritte e loghi originali. Non inventare dettagli.
+
+Scegli una sola posa in base al prodotto.
+- Scarpe, sandali o stivali. Mostra il paio in vista di tre quarti anteriore (3/4), leggermente dall’alto. Disponi le due scarpe parallele, con i talloni a sinistra e le punte rivolte verso destra e leggermente verso chi guarda. Una scarpa in primo piano a sinistra, l’altra poco dietro e spostata a destra. Lascia visibili entrambe le punte. Della scarpa in primo piano mostra bene il lato esterno, la tomaia e il profilo della suola. Rispetta la distinzione tra scarpa destra e sinistra.
+- Abbigliamento. Mostra il capo di fronte, disteso nella sua forma naturale. Attenua solo le pieghe accidentali e conserva plissé, drappeggi e volumi del modello.
+- Borse e altri accessori. Mantieni l’angolazione della foto originale e mostra l’intera sagoma, compresi eventuali manici e cinturini.
+
+Centra il prodotto per intero con un margine libero su tutti i lati. Usa luce morbida e conserva le ombre naturali sul prodotto. Per lo scontorno usa uno sfondo uniforme verde acceso (#00FF00). Se il prodotto contiene verde, usa invece magenta (#FF00FF). Nessuna ombra o sfumatura sullo sfondo, nessun riflesso colorato sul prodotto.`;
 const $=id=>document.getElementById(id);
 let db,capi=[],filtro='Tutti',corrente=null,immagine='';
 
