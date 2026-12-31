@@ -670,6 +670,11 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 #tipiCapo svg{width:30px;height:30px;stroke-width:1.15;flex:none}
 #tipiCapo button span{text-wrap:balance}
 #tipiCapo{margin-inline:-6px}
+#sottotipi{display:flex;align-items:center;gap:18px;margin-top:8px;overflow-x:auto;scrollbar-width:none;border-block:1px solid var(--filo);overscroll-behavior-x:contain}
+#sottotipi::before{content:'Facoltativo';color:var(--muto);font-size:12px;padding-right:14px;border-right:1px solid var(--filo)}
+#sottotipi::-webkit-scrollbar{display:none}
+#scheda #sottotipi button{flex:none;padding-inline:1px;color:var(--muto);font-size:14px;min-width:44px}
+#scheda #sottotipi [aria-pressed=true]{color:var(--vino);font-weight:600;box-shadow:inset 0 -2px var(--vino)}
 #campiCapo #stili{grid-template-columns:1fr 1.65fr 1fr 1.2fr .9fr;gap:5px}
 #stagioniCapo{grid-template-columns:.6fr 1.25fr 1.25fr;gap:5px}
 #campiCapo :is(#tipiCapo,#stagioniCapo) [aria-pressed=true],#campiCapo #stili label:has(input:checked){
@@ -1016,6 +1021,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
       <legend>Tipo <span id="esempioTipo"></span></legend>
       <select id="categoria" hidden></select>
       <div id="tipiCapo"></div>
+      <div id="sottotipi" role="group" aria-label="Tipo di capo, facoltativo" hidden></div>
     </fieldset>
     <fieldset id="colori"><legend>Colore <span id="nomeColore" aria-live="polite"></span></legend></fieldset>
     <fieldset id="stili"><legend>Stile <span>Scelta multipla</span></legend></fieldset>
@@ -1058,7 +1064,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.48';
+const VERSIONE='0.49';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1096,7 +1102,7 @@ const salvaStato=()=>(revisione++,tx('readwrite',s=>s.put(stato),'dati').catch((
 async function carica(){coda=[];capi=(await tx('readonly',s=>s.getAll())).map(norm);
   stato={...vuotoStato(),...await tx('readonly',s=>s.get('stato'),'dati')};revisione++;disegna();outfit=null;storia=[];mostraVista(!capi.length&&vista==='vOutfit'?'vArmadio':vista);
   uniformaTutte().then(async n=>{await preparaMiniature();if(n){revisione++;mostraVista(vista)}})}
-const NOME=c=>({Bottom:'Pantaloni',Maglia:'Maglieria',Giacca:'Soprabito'}[c]||c);
+const NOME=c=>({Bottom:'Pantaloni e gonne',Maglia:'Maglieria',Giacca:'Soprabito'}[c]||c);
 const RIPIANI={Giacca:'Soprabiti',Maglia:'Maglieria',Top:'Top',Abito:'Abiti',Bottom:'Pantaloni e gonne',Scarpe:'Scarpe',Accessori:'Accessori',Altro:'Altro'};
 function tessera(c){
   const b=document.createElement('button');b.className='tessera';b.setAttribute('aria-label',c.nome+(c.preferito?', preferito':''));b.dataset.id=c.id;
@@ -1255,7 +1261,7 @@ function disegnaCapo(c){
   const titolo=elemento('h2',c.nome);titolo.id='titoloCapo';
   const et=document.createElement('p');et.className='dati';
   if(COLORI[c.colore])et.append(pallino(c.colore));
-  et.append([c.colore,c.stagione==='Tutte'?'Tutte le stagioni':c.stagione].filter(Boolean).join(' · '));
+  et.append([c.sottotipo,c.colore,c.stagione==='Tutte'?'Tutte le stagioni':c.stagione].filter(Boolean).join(' · '));
   const stili=elemento('p',c.stili.join(' · '));stili.className='dati';
   const g=stato.indossati[c.id],giorni=g?Math.round((new Date(oggi())-new Date(g))/864e5):null;
   const quanto=elemento('p',g===undefined?'Non ancora segnato come indossato.':giorni<=0?'Indossato oggi.':giorni===1?'Indossato ieri.':'Messo l’ultima volta '+giorni+' giorni fa.');quanto.className='nota';
@@ -1292,10 +1298,38 @@ const tipoCapo={
   Top:['Top','Maglietta, canotta o maglia a pelle'],
   Maglia:['Maglieria','Cardigan, maglione o blazer'],
   Giacca:['Soprabito','Cappotto, pelliccia o giacca a vento'],
-  Bottom:['Bottom','Pantaloni, gonne o shorts'],
-  Abito:['Abito','Vestito intero'],Scarpe:['Scarpe','Sandali, stivali o sneakers'],
+  Bottom:['Pantaloni e gonne','Jeans, pantaloni, gonne o shorts'],
+  Abito:['Abito','Abito o tuta intera'],Scarpe:['Scarpe','Sandali, stivali o sneakers'],
   Accessori:['Accessori','Borsa, cintura o foulard'],Altro:['Altro','Escluso dalle proposte automatiche']
 };
+// La categoria determina il ruolo nell'outfit. Il tipo è facoltativo e
+// descrive il capo senza modificare le regole del motore o i vecchi archivi.
+const tipiPerCategoria={
+  Top:['Maglietta','Camicia','Blusa','Canotta','Maglione','Polo','Body','Dolcevita'],
+  Maglia:['Cardigan','Maglione','Blazer','Felpa','Gilet','Giacca elegante'],
+  Giacca:['Cappotto','Trench','Piumino','Pelliccia','Giacca a vento','Impermeabile','Parka'],
+  Bottom:['Pantaloni','Jeans','Gonna','Shorts','Leggings','Bermuda'],
+  Abito:['Abito corto','Abito midi','Abito lungo','Tuta intera'],
+  Scarpe:['Sneakers','Ballerine','Stivali','Sandali','Mocassini','Stivaletti','Décolleté','Stringate','Ciabatte'],
+  Accessori:['Borsa','Cintura','Foulard','Sciarpa','Cappello','Gioielli','Occhiali','Guanti','Calze']
+};
+let sottotipo='';
+function mostraSottotipi(categoria){
+  const riga=$('sottotipi'),tipi=tipiPerCategoria[categoria]||[];
+  riga.hidden=!tipi.length;
+  if(riga.dataset.categoria!==categoria){
+    riga.dataset.categoria=categoria;
+    riga.replaceChildren(...tipi.map(t=>{
+      const b=bottone(t,()=>{
+        sottotipo=sottotipo===t?'':t;modificato=true;aggiornaScheda();
+        b.scrollIntoView({block:'nearest',inline:'nearest'});
+      });
+      b.type='button';b.dataset.valore=t;return b;
+    }));
+    riga.scrollLeft=0;
+  }
+  for(const b of riga.children)b.setAttribute('aria-pressed',String(b.dataset.valore===sottotipo));
+}
 let daAggiungere=[],totaleFoto=0,nonCon=[],coloreAuto=false,sessioneCapo=0,elaborazione=false,salvataggio=false,modificato=false;
 const partner=id=>stato.vietate.map(k=>k.split('|')).filter(p=>p.includes(id)).map(p=>p[0]===id?p[1]:p[0]);
 const stileScelto=()=>[...$('stili').querySelectorAll('input:checked')].map(i=>i.value);
@@ -1322,7 +1356,15 @@ function importazioneInCorso(){
   try{return Number(sessionStorage.getItem(ritornoGemini))>Date.now()}catch{return false}
 }
 function nomeAutomatico(tipo,colore){
-  const base=NOME(tipo)+' '+colore.toLowerCase();
+  const nomeTipo=sottotipo||(tipo==='Bottom'?'Bottom':NOME(tipo));
+  const femminili=['Maglietta','Camicia','Blusa','Canotta','Polo','Felpa','Giacca elegante','Pelliccia','Giacca a vento','Gonna','Tuta intera','Borsa','Cintura','Sciarpa','Maglieria'];
+  const plurali=['Pantaloni','Jeans','Shorts','Leggings','Bermuda','Stivali','Sandali','Mocassini','Stivaletti','Gioielli','Occhiali','Guanti','Accessori'];
+  const femminiliPlurali=['Scarpe','Sneakers','Ballerine','Décolleté','Stringate','Ciabatte','Calze'];
+  const genere=femminili.includes(nomeTipo)?1:plurali.includes(nomeTipo)?2:femminiliPlurali.includes(nomeTipo)?3:0;
+  const varianti={Bianco:['bianco','bianca','bianchi','bianche'],Nero:['nero','nera','neri','nere'],
+    Rosso:['rosso','rossa','rossi','rosse'],Grigio:['grigio','grigia','grigi','grigie'],Azzurro:['azzurro','azzurra','azzurri','azzurre'],
+    Arancione:['arancione','arancione','arancioni','arancioni'],Giallo:['giallo','gialla','gialli','gialle'],Verde:['verde','verde','verdi','verdi'],Marrone:['marrone','marrone','marroni','marroni']};
+  const base=nomeTipo===colore?nomeTipo:nomeTipo+' '+(varianti[colore]?.[genere]||colore.toLowerCase());
   let nome=base,n=1;
   while(capi.some(c=>c.id!==corrente?.id&&c.nome===nome))nome=base+' '+(++n);
   return nome;
@@ -1346,7 +1388,9 @@ function aggiornaScheda(){
   for(const [k,id] of [['categoria','tipiCapo'],['stagione','stagioniCapo']]){
     for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.valore===$(k).value);
   }
-  $('esempioTipo').textContent=tipoCapo[$('categoria').value]?.[1]||'';
+  const categoria=$('categoria').value;
+  mostraSottotipi(categoria);
+  $('esempioTipo').textContent=({Top:'A contatto con la pelle',Maglia:'Sopra il top o l’abito',Giacca:'Lo strato più esterno',Altro:tipoCapo.Altro[1]})[categoria]||'';
   const colore=coloreScelto();
   $('nomeColore').textContent=colore+(coloreAuto?' · suggerito':'');
   const tipo=$('categoria').value;
@@ -1393,11 +1437,14 @@ function preparaScheda(){
   };
   for(const [k,id] of [['categoria','tipiCapo'],['stagione','stagioniCapo']]){
     for(const o of $(k).options){
-      const b=bottone('',()=>{$(k).value=o.value;modificato=true;aggiornaScheda()});
+      const b=bottone('',()=>{
+        if(k==='categoria'&&$(k).value!==o.value)sottotipo='';
+        $(k).value=o.value;modificato=true;aggiornaScheda();
+      });
       b.type='button';b.dataset.valore=o.value;
       if(k==='categoria'){
         const [nome,esempi]=tipoCapo[o.value];
-        b.setAttribute('aria-label',o.value==='Bottom'?'Bottom, pantaloni e gonne':nome);b.title=esempi;
+        b.setAttribute('aria-label',nome);b.title=esempi;
         b.innerHTML=icona('<path d="'+disegniCapo[o.value]+'"/>');b.append(elemento('span',nome));
       }else b.textContent=o.value.replace('/',' / ');
       $(id).append(b);
@@ -1445,6 +1492,8 @@ function preparaCapo(c,stili=[],stagione='Tutte'){
   nonCon=c?partner(c.id):[];disegnaNonCon();
   $('nome').value=c?.nome||'';
   $('categoria').value=c?.categoria||'';
+  sottotipo=tipiPerCategoria[c?.categoria]?.includes(c?.sottotipo)?c.sottotipo:'';
+  delete $('sottotipi').dataset.categoria;
   $('stagione').value=c?.stagione||stagione;
   for(const i of $('stili').querySelectorAll('input'))i.checked=(c?.stili||stili).includes(i.value);
   $('preferito').checked=!!c?.preferito;
@@ -1463,6 +1512,8 @@ function preparaCapo(c,stili=[],stagione='Tutte'){
 function modifica(c){
   sessioneCapo++;corrente=c;daAggiungere=[];totaleFoto=0;elaborazione=salvataggio=false;
   preparaCapo(c);$('scheda').showModal();$('scheda').scrollTop=0;
+  const riga=$('sottotipi'),attivo=riga.querySelector('[aria-pressed=true]');
+  if(attivo)riga.scrollLeft+=attivo.getBoundingClientRect().right-riga.getBoundingClientRect().right+12;
 }
 async function esciScheda(){
   if(salvataggio)return;
@@ -1639,6 +1690,7 @@ $('form').onsubmit=async e=>{
     nome:$('nome').value.trim(),categoria:$('categoria').value,stagione:$('stagione').value,
     colore:coloreScelto(),stili:stileScelto(),preferito:$('preferito').checked,forma:1};
   if(fotoTaglio&&immagine===fotoTaglio)c.originale=fotoOrig;else delete c.originale;
+  if(sottotipo)c.sottotipo=sottotipo;else delete c.sottotipo;
   if(!c.nome)c.nome=nomeAutomatico(c.categoria,c.colore);
   salvataggio=true;aggiornaScheda();
   const vietate=[...stato.vietate.filter(k=>!k.split('|').includes(c.id)),...nonCon.filter(x=>x!==c.id).map(x=>kCoppia(c.id,x))];
@@ -2806,7 +2858,7 @@ $('nuovaVoce').onclick=()=>{
 let sel=null;
 function corrisponde(c,q){
   if(!q)return true;
-  const testo=[c.nome,c.colore,...c.stili,RIPIANI[c.categoria],tipoCapo[c.categoria]?.[0]].join(' ').toLowerCase();
+  const testo=[c.nome,c.sottotipo,c.colore,...c.stili,RIPIANI[c.categoria],tipoCapo[c.categoria]?.[0]].join(' ').toLowerCase();
   return q.split(/\s+/).every(parola=>testo.includes(parola));
 }
 function scegli(opzioni){
