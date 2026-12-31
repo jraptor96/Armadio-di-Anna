@@ -64,6 +64,19 @@ def verifica(browser, url, width, height):
     assert page.locator('#valigia .rigaBagaglio').count() == 3
     page.locator('#valigia .rigaBagaglio input').first.tap()
     assert js("inUso().spunte.length===1 && document.documentElement.scrollWidth<=innerWidth")
+    # Fissare un capo già usato non deve duplicarlo o cancellarne la spunta.
+    spuntato = js("inUso().spunte[0]")
+    tap('#modificaSempre')
+    assert page.locator('#grigliaScegli button').count() == 2
+    assert page.locator('#grigliaScegli small').all_inner_texts() == ['Negli outfit'] * 2
+    tap(f'#grigliaScegli img[alt="{spuntato}"]')
+    tap('#fattoScegli')
+    assert js("inUso().obbligati[0]===inUso().spunte[0] && capiValigia(inUso()).length===2")
+    tap('#modificaSempre')
+    tap('#presi button')
+    tap('#fattoScegli')
+    assert js("inUso().spunte.length===1 && !inUso().obbligati.length && capiValigia(inUso()).length===2")
+    assert js("inUso().confermato && firma(stato.piani[oggi()][0])==='b+s+t'")
     sezione('vOutfit')
     assert page.inner_text('#statoLook').startswith('Pianificato')
     assert js("chiave(outfit)==='b+s+t'")
@@ -79,6 +92,7 @@ def verifica(browser, url, width, height):
     tap('#confermaRientro')
     page.wait_for_function('!!inUso().chiuso')
     page.wait_for_function('!ignora && guardie===profondita()')
+    assert page.is_hidden('#modificaSempre')
     assert js("!viaggioIn(oggi()) && sedeCapo('x')===CASA && sedeCapo('t')==='ct'")
     assert js("capiValigia(inUso()).length===2 && sulPosto(inUso()).length===1")
     page.reload()
@@ -97,6 +111,30 @@ def verifica(browser, url, width, height):
     tap('#confermaViaggio')
     assert js("!stato.piani['2026-09-11'] && !capiValigia(inUso()).length && sulPosto(inUso()).length===3")
     assert page.locator('#valigia .rigaBagaglio input').count() == 0
+    # Anche una valigia vuota si può integrare dopo aver confermato il viaggio.
+    prima = js("[inUso().giorni,stato.piani]")
+    tap('#modificaSempre')
+    assert page.locator('#grigliaScegli button').count() == 1
+    tap('#grigliaScegli img[alt="x"]')
+    tap('#chiudiScegli')
+    assert js("!capiValigia(inUso()).length")
+    tap('#modificaSempre')
+    tap('#grigliaScegli img[alt="x"]')
+    tap('#fattoScegli')
+    assert js("inUso().confermato && capiValigia(inUso())[0].id==='x'")
+    assert js("[inUso().giorni,stato.piani]") == prima
+    tap('#valigia .rigaBagaglio input')
+    page.wait_for_function('!ignora && guardie===profondita()')
+    page.reload()
+    page.wait_for_function("inUso()?.spunte.includes('x')")
+    sezione('vValigia')
+    tap('.viaggioTab button:nth-child(2)')
+    assert page.is_checked('#valigia .rigaBagaglio input')
+    tap('#modificaSempre')
+    tap('#presi button')
+    tap('#fattoScegli')
+    assert js("!inUso().spunte.length && !capiValigia(inUso()).length")
+    assert js("[inUso().giorni,stato.piani]") == prima
     tap('#valigia .indietroPagina')
     tap('#gestisciArmadi')
     page.fill('#nuovaSede', 'Roma')
