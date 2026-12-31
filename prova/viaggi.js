@@ -289,21 +289,53 @@ function rigaBagaglio(c,spunta){
   if(spunta)r.append(spunta);
   return r;
 }
-function listaViaggio(v,lista,fatti){
+function scegliSempre(v,fatto){
+  const ammessi=new Set(inSede(partenzaDi(v)).map(c=>c.id));
+  const scelti=(v.obbligati||[]).filter(id=>ammessi.has(id));
+  scegli({titolo:'Sempre in valigia',ammessi,scelti,multiplo:true,
+    negliOutfit:new Set(v.giorni?.flatMap(g=>g.ids)),fatto});
+}
+function modificaSempre(v){
+  if(v.chiuso)return;
+  scegliSempre(v,obbligati=>{
+    if(inUso()!==v||v.chiuso)return;
+    // Si aggiornano solo i capi da portare e le relative spunte.
+    // Un capo tolto da «Sempre» resta in lista se è usato da un outfit.
+    v.obbligati=obbligati;
+    const presenti=new Set(capiValigia(v).map(c=>c.id));
+    v.spunte=v.spunte.filter(id=>presenti.has(id));
+    coda=[];storia=[];
+    salvaStato();disegnaValigia();
+  });
+}
+function listaViaggio(v,lista){
   const nodi=[],locali=sulPosto(v);
-  const titolo=elemento('h2','Da portare');
-  if(lista.length)titolo.append(elemento('small',fatti+' / '+lista.length));
-  nodi.push(titolo);
-  if(!lista.length)nodi.push(elemento('p','Nessun capo da mettere in valigia.'));
-  for(const c of lista){
+  const sempre=new Set(v.obbligati||[]);
+  const fissi=lista.filter(c=>sempre.has(c.id)),altri=lista.filter(c=>!sempre.has(c.id));
+  function riga(c){
     const i=document.createElement('input');i.type='checkbox';i.checked=v.spunte.includes(c.id);
     i.disabled=!!v.chiuso;
     i.onchange=()=>{
       v.spunte=i.checked?[...v.spunte,c.id]:v.spunte.filter(x=>x!==c.id);
       salvaStato();disegnaValigia();
     };
-    nodi.push(rigaBagaglio(c,i));
+    return rigaBagaglio(c,i);
   }
+  if(!v.chiuso||fissi.length){
+    const testa=elemento('h2','Sempre in valigia');testa.className='titoloBagaglio';
+    if(!v.chiuso){
+      const scegli=pulsanteViaggio(sempre.size?'Modifica':'Aggiungi',()=>modificaSempre(v));
+      scegli.id='modificaSempre';
+      if(!sempre.size)scegli.insertAdjacentHTML('afterbegin',icona('<path d="M12 5v14M5 12h14"/>'));
+      testa.append(scegli);
+    }
+    nodi.push(testa,...fissi.map(riga));
+    if(!sempre.size)nodi.push(elemento('p','Scegli cosa portare anche se cambi gli outfit.'));
+  }
+  if(altri.length){
+    const titolo=elemento('h2','Per gli outfit');titolo.className='titoloBagaglio';
+    nodi.push(titolo,...altri.map(riga));
+  }else if(!lista.length&&v.chiuso)nodi.push(elemento('p','Nessun capo in valigia.'));
   if(locali.length)nodi.push(elemento('h2','Già '+aCitta(nomeMeta(v))),...locali.map(c=>rigaBagaglio(c)));
   if(v.chiuso){
     const {lasciati,ripresi}=v.chiuso;
