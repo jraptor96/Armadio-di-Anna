@@ -51,7 +51,7 @@ def verifica(browser, url):
       verifica(proposte().length===1&&coda[0].Top===t,'Evita con alternativa');
       stato.vietate=['b|t'];
       verifica(!proposte().length,'Nessuna deroga al colore senza una coppia amata');
-      verifica(!combinazioni('Casual','Tutte',false,false,[]).length,'Evita anche per le nuove proposte di viaggio');
+      verifica(!proposteViaggio({inizio:oggi(),stagione:'Tutte',giacca:'no'},'Casual',0).length,'Evita anche per le nuove proposte di viaggio');
       stato.preferiti=[{ids:['x','b','s']}];
       verifica(prima().Top===x,'La coppia salvata prevale sul colore');
       const scarpe2=c('s2','Scarpe','Blu'),simile=c('simile','Top','Verde');

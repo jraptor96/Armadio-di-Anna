@@ -88,18 +88,18 @@ fieldset label:has(input:checked){background:var(--bordeaux);border-color:var(--
 .nudo{background:none;border-color:transparent;box-shadow:none;color:var(--bordeaux)}
 .nudo.acceso{background:var(--cipria)}
 /* Oggi */
-body:is(.oggi,.armadio,.calendario),#cambio,#vArmadio,#vCalendario,#capoDlg{
+body:is(.oggi,.armadio,.calendario,.viaggi),#cambio,#vArmadio,#vCalendario,#vValigia,#armadiDlg,#rientroDlg,#capoDlg{
   --carta:#fffefa;--vino:#751635;--filo:#dcd4cd;--inchiostro:#271c1b;
   color:var(--inchiostro);background:var(--carta)
 }
 body.oggi,body.calendario{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-body:is(.oggi,.armadio,.calendario)::before,body:is(.oggi,.armadio,.calendario) #barra::before{display:none}
-body:is(.oggi,.armadio,.calendario) #barra{
+body:is(.oggi,.armadio,.calendario,.viaggi)::before,body:is(.oggi,.armadio,.calendario,.viaggi) #barra::before{display:none}
+body:is(.oggi,.armadio,.calendario,.viaggi) #barra{
   inset:auto 16px 0;margin:auto;max-width:480px;padding:5px 0 calc(6px + env(safe-area-inset-bottom));
   background:var(--carta);box-shadow:none;border:0;border-top:1px solid var(--filo);border-radius:0
 }
-body:is(.oggi,.armadio,.calendario) #barra button{color:var(--inchiostro)}
-body:is(.oggi,.armadio,.calendario) #barra button.primary{color:var(--vino)}
+body:is(.oggi,.armadio,.calendario,.viaggi) #barra button{color:var(--inchiostro)}
+body:is(.oggi,.armadio,.calendario,.viaggi) #barra button.primary{color:var(--vino)}
 #vOutfit:not([hidden]){
   position:relative;display:flex;flex-direction:column;max-width:480px;margin:auto;
   height:calc(100dvh - 62px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:440px
@@ -204,7 +204,7 @@ body.oggi #acc{background:var(--carta)}
 #conteggioArmadio{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #vArmadio .testata button,#vArmadio>.ingranaggio{height:44px;width:44px;color:var(--vino);top:0}
 #vArmadio .testata button.acceso{background:#f7edef;border-radius:8px}
-#vArmadio #cambiaRaccolta{display:flex;align-items:center;gap:6px;margin-right:auto;width:auto;font-size:15px}
+#vArmadio #cambiaRaccolta{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin-right:auto;width:auto;font-size:15px}
 #cambiaRaccolta svg{width:18px;stroke-width:1.55}
 #titoloArmadio{
   display:flex;align-items:center;gap:12px;justify-content:space-between;padding:11px 16px;margin-inline:-16px;
@@ -215,7 +215,7 @@ body.armadio #titoloArmadio{top:env(safe-area-inset-top)}
 #vArmadio .tessera{scroll-margin:calc(88px + env(safe-area-inset-top)) 4px calc(88px + env(safe-area-inset-bottom))}
 #titoloArmadio h1{margin:0;font:normal clamp(40px,12vw,52px)/1.13 var(--serif);letter-spacing:-.04em}
 #vArmadio #aggiungi{display:flex;align-items:center;gap:3px;color:var(--vino);font-size:15px;font-weight:500}
-#aggiungi svg{width:20px;height:20px;stroke-width:1.55}
+#aggiungi svg{width:22px;height:22px;stroke-width:1.55}
 #cercaArmadio{margin:0 0 12px;border:1px solid var(--filo);border-radius:8px}
 #cercaArmadio:focus{outline-color:var(--vino)}
 #vArmadio #filtri{
@@ -725,6 +725,87 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
   #stili label,#tipiCapo button,#stagioniCapo button{font-size:12px}
   #scheda #azioniGem>*,#ritorno button,#fotoScelta button,#fotoScelta label{font-size:13px;gap:4px}
 }
+/* Viaggi e armadi condividono la carta e la tipografia di Armadio. */
+#vValigia,#armadiDlg,#rientroDlg{--serif:Georgia,'Times New Roman',serif;--muto:#695955;--bordeaux:var(--vino);--raggio:8px}
+#vValigia{max-width:480px;margin:auto;padding-bottom:24px}
+#armadiDlg,#rientroDlg{width:100%;height:100dvh;max-height:100dvh;max-width:520px;margin:0 auto;border:0;border-radius:0;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));box-shadow:none;background:var(--carta)}
+:is(#vValigia,#armadiDlg,#rientroDlg) :where(button,select,input:not([type=checkbox])){min-height:44px;background:transparent;color:var(--vino);padding:0;border:0;border-radius:0;box-shadow:none}
+:is(#vValigia,#armadiDlg,#rientroDlg) :focus-visible{outline:2px solid var(--vino);outline-offset:-2px}
+:is(#vValigia,#armadiDlg,#rientroDlg) :is(select,input:not([type=checkbox])){font-size:16px;border-bottom:1px solid var(--filo);color:var(--inchiostro);margin:0;width:100%;min-width:0}
+:is(#vValigia,#armadiDlg,#rientroDlg) :is(.testaPagina, .strumentiViaggio, .titoloViaggi){display:flex;align-items:center;justify-content:space-between}
+:is(#vValigia,#armadiDlg,#rientroDlg) .testaPagina{margin:0 -8px}
+:is(#vValigia,#armadiDlg,#rientroDlg) :is(h1,h2,h3){font-weight:400;letter-spacing:-.025em;overflow-wrap:anywhere}
+:is(#vValigia,#armadiDlg,#rientroDlg) h2{display:flex;align-items:center;justify-content:space-between;font-size:25px;margin-top:22px}
+:is(#vValigia,#armadiDlg,#rientroDlg) p{font-size:15px;color:var(--muto);line-height:1.45}
+:is(#vValigia,#armadiDlg,#rientroDlg) .azione{position:static;background:var(--vino);border-radius:8px;color:#fff;box-shadow:none;min-height:48px;margin-top:20px;font-size:16px}
+#valigia>.interruttore{min-height:48px;margin:12px 0 0}
+#valigia .azione:not(.primary){background:none;color:var(--vino);border:1px solid var(--filo)}
+#vValigia>.ingranaggio{top:0;width:44px;height:44px}
+.strumentiViaggio{height:45px;border-bottom:1px solid var(--filo)}
+#gestisciArmadi,#valigia #nuovoViaggio,.giornoCorrente>button,.testaLook button{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.titoloViaggi{padding:11px 0;border-bottom:1px solid var(--filo)}
+.titoloViaggi h1{font-size:clamp(40px,12vw,52px);line-height:1.13;margin:0;letter-spacing:-.04em}
+#valigia #nuovoViaggio{position:static;width:auto;height:44px;margin:0;gap:3px}
+#nuovoViaggio svg{width:22px;height:22px}
+#valigia .viaggio-card{width:100%;text-align:left;padding:20px 0;margin:0;border-bottom:1px solid var(--filo);color:var(--inchiostro)}
+#valigia .viaggio-card b{display:flex;align-items:center;justify-content:space-between;font:normal 27px/1.2 var(--serif);overflow-wrap:anywhere;letter-spacing:-.02em}
+#valigia .viaggio-card b svg{color:var(--vino);flex:none}
+.viaggio-card .foto-capi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+#valigia .foto-capi img{height:86px;width:100%;object-fit:contain;mix-blend-mode:multiply;padding:0}
+#armadiDlg .rigaSede{display:flex;align-items:center;gap:10px;border-top:1px solid var(--filo);width:100%;margin-top:16px;min-height:58px;text-align:left}
+.rigaSede b{font:normal 23px var(--serif);color:var(--inchiostro);overflow-wrap:anywhere}
+.rigaSede span{font-size:14px;color:var(--muto);flex:none}
+.rigaSede strong{margin-left:auto;font-weight:500;flex:none;font-size:14px}
+.elencoSede button{flex:none}
+.elencoSede img{width:62px;height:72px;object-fit:contain;mix-blend-mode:multiply}
+#armadiDlg .citta{margin-top:24px}
+#valigia .passi i{height:2px}
+.itinerario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;margin:8px 0 16px}
+.itinerario label{min-width:0}
+.itinerario>div,.itinerario>p{grid-column:1/-1}
+#valigia .locale{margin:0;color:var(--vino);font-size:14px}
+#valigia .periodo{border-top:1px solid var(--filo);padding-top:16px;font-weight:500;color:var(--inchiostro)}
+#valigia .date{padding:0;background:none}
+.date .mesi b{font:normal 21px var(--serif)}
+#valigia .griglia7{row-gap:2px}
+#valigia .griglia7 button{color:var(--inchiostro)}
+#valigia .griglia7 button.capo{color:white;background:var(--vino);border-radius:50%}
+#valigia .griglia7 button.in{background:#f6e8eb}
+#valigia .medaglie{margin:10px 0}
+#valigia .medaglie button{font-size:13px;font-weight:400;min-height:80px;color:var(--muto)}
+#valigia .medaglie svg{width:44px;height:44px;padding:10px;border:0;box-shadow:none;background:none}
+#valigia .medaglie .primary{font-weight:600;color:var(--vino)}
+#valigia .medaglie .primary svg{color:white;background:var(--vino)}
+#valigia .medaglie .primary::after{display:none}
+#valigia .giornoRiga{border-bottom:1px solid var(--filo);min-height:48px;margin:0;color:var(--inchiostro)}
+#valigia .giornoRiga b{font-weight:500}
+#valigia .giornoRiga span{text-align:right}
+#valigia .giornoRiga+div:not(.medaglie){margin-top:20px}
+#valigia details.altre{margin-top:12px;padding:8px 0;background:none;box-shadow:none;border:0;border-block:1px solid var(--filo);border-radius:0}
+#valigia .riquadri button.primary{background:var(--vino);color:white;border-radius:8px}
+#valigia .viaggioTab{display:flex;border-block:1px solid var(--filo);gap:22px;margin-top:16px}
+#valigia .viaggioTab button{height:46px;color:var(--muto);font-size:15px}
+#valigia .viaggioTab button.primary{color:var(--vino);box-shadow:inset 0 -2px var(--vino);font-weight:600}
+#valigia .striscia.settimana{position:relative;display:flex;gap:4px;padding:6px 0 12px;border-bottom:1px solid var(--filo)}
+#valigia .striscia.settimana button{min-width:44px;color:var(--muto);border-radius:8px;height:54px}
+#valigia .striscia.settimana button.primary{background:var(--vino);color:#fff}
+#valigia h3{font-size:24px;margin:18px 0 6px}
+.testaLook{display:flex;align-items:center;gap:14px}
+.testaLook b{margin-right:auto;font-size:15px;font-weight:500}
+.testaLook button{font-size:14px;min-width:44px;justify-content:center}
+.lookViaggio{padding:0 0 14px;border-bottom:1px solid var(--filo);margin-bottom:8px}
+.grigliaViaggio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#valigia .grigliaViaggio button{display:grid;gap:3px;color:var(--inchiostro);text-align:left}
+.grigliaViaggio img{min-width:0;width:100%;height:clamp(92px,16dvh,152px);object-fit:contain;mix-blend-mode:multiply}
+.grigliaViaggio span{font:18px/1.2 var(--serif);overflow-wrap:anywhere}
+.grigliaViaggio small{font-size:13px;color:var(--vino)}
+.rigaBagaglio{display:flex;align-items:center;gap:14px;padding:10px 0;margin:0;border-bottom:1px solid var(--filo);color:var(--inchiostro);font-size:16px}
+.rigaBagaglio img{width:54px;height:62px;object-fit:contain;mix-blend-mode:multiply}
+.rigaBagaglio span{flex:1;overflow-wrap:anywhere}
+.rigaBagaglio input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:24px;height:24px;min-height:24px;accent-color:var(--vino);background:none}
+.rigaBagaglio input::after{display:none}
+#valigia h2 small{font:15px -apple-system,Roboto,sans-serif;letter-spacing:0;color:var(--vino)}
+@media(max-width:350px){#valigia .medaglie button{font-size:12px}#valigia .griglia7 button{min-height:40px;height:40px}.testaLook{gap:4px}}
 </style>
 </head>
 <body>
@@ -741,7 +822,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 </header>
 <div id="titoloArmadio">
   <h1 id="nomeRaccolta">Armadio</h1>
-  <button hidden id="aggiungi" aria-label="Aggiungi capo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi</button>
+  <button id="aggiungi" aria-label="Aggiungi capo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi</button>
 </div>
 <div id="capiBox">
 <input type="search" id="cercaArmadio" placeholder="Nome, colore, categoria o stile" aria-label="Cerca capi" hidden>
@@ -774,7 +855,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 </div>
 <div id="outfit"></div>
 </section>
-<section id="vValigia" hidden><button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><h1>Viaggi</h1><div id="valigia"></div></section>
+<section id="vValigia" hidden><button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div id="valigia"></div></section>
 <section id="vCalendario" hidden>
   <div class="meseBarra">
     <h1 id="meseNome"><label><span id="nomeMese"></span><small id="annoMese"></small><input type="date" id="vaiData" aria-label="Vai a una data"></label></h1>
@@ -811,6 +892,8 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 </div>
 
 
+<dialog id="armadiDlg" aria-label="Armadi"></dialog>
+<dialog id="rientroDlg" aria-label="Rientro"></dialog>
 <dialog id="menu"></dialog>
 <dialog id="coloriDlg"><div class="testaPagina"><button type="button" class="tondo nudo" id="chiudiColori" aria-label="Indietro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Abbinamento colori</h3></div>
   <label>Colore<select id="base"></select></label>
@@ -943,6 +1026,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 </dialog>
 
 <script src="motore.js"></script>
+<script src="viaggi.js"></script>
 <script>
 const CATEGORIE=['Top','Bottom','Abito','Maglia','Giacca','Scarpe','Accessori','Altro'];
 const STILI=['Casual','Smart casual','Ufficio','Elegante','Sport'];
@@ -955,7 +1039,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.44';
+const VERSIONE='0.45';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -977,7 +1061,7 @@ Scegli una sola posa in base al prodotto.
 
 Centra il prodotto per intero con un margine libero su tutti i lati. Usa luce morbida e conserva le ombre naturali sul prodotto. Per lo scontorno usa uno sfondo uniforme verde acceso (#00FF00). Se il prodotto contiene verde, usa invece magenta (#FF00FF). Nessuna ombra o sfumatura sullo sfondo, nessun riflesso colorato sul prodotto.`;
 const $=id=>document.getElementById(id);
-let db,capi=[],filtro='Tutti',corrente=null,immagine='';
+let db,capi=[],filtroSede='',filtro='Tutti',corrente=null,immagine='';
 
 const apri=()=>new Promise((ok,ko)=>{const r=indexedDB.open('armadio',2);
   r.onupgradeneeded=()=>{for(const n of ['capi','dati'])if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:'id'})};
@@ -987,7 +1071,7 @@ const tx=(modo,azione,nome='capi')=>new Promise((ok,ko)=>{const t=db.transaction
   t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)});
 
 const norm=c=>{const {stile,...x}=c;x.colore=colore(c.colore);if(x.categoria==='Calze')x.categoria='Accessori';x.stili=Array.isArray(c.stili)?c.stili:stile?[stile]:[];return x};
-const vuotoStato=()=>({id:'stato',preferiti:[],coppie:{},indossati:{},bocciati:[],diario:{},piani:{},valigie:[],aperta:null,casa:null,meteo:{},colori:{},valigia:null,vietate:[],foto:{}});
+const vuotoStato=()=>({id:'stato',preferiti:[],coppie:{},indossati:{},bocciati:[],diario:{},piani:{},valigie:[],armadi:[],aperta:null,casa:null,meteo:{},colori:{},valigia:null,vietate:[],foto:{}});
 let stato=vuotoStato();
 const salvaStato=()=>(revisione++,tx('readwrite',s=>s.put(stato),'dati').catch(()=>alert('Salvataggio non riuscito')));
 async function carica(){coda=[];capi=(await tx('readonly',s=>s.getAll())).map(norm);
@@ -1006,14 +1090,16 @@ function disegna(){
   const q=$('cercaArmadio').value.trim().toLowerCase();
   const posizioni=new Map([...$('ripiani').querySelectorAll('.ripiano')].map(r=>[r.dataset.tipo,r.scrollLeft]));
   const conta=n=>$('conteggioArmadio').textContent=n+(n===1?' capo':' capi');
-  const piatta=filtro!=='Tutti'||q||soloCuore||soloDimenticati;
+  if(filtroSede&&!sedi().some(a=>a.id===filtroSede))filtroSede='';
+  const raccolta=filtroSede?inSede(filtroSede):capi;
+  const piatta=filtroSede||filtro!=='Tutti'||q||soloCuore||soloDimenticati;
   $('nomeRaccolta').textContent=vistaSalvati?'Salvati':'Armadio';
   const cambio=$('cambiaRaccolta');
   cambio.querySelector('span').textContent=vistaSalvati?'Armadio':'Salvati';
   cambio.setAttribute('aria-label',vistaSalvati?'Torna all’armadio':'Outfit salvati');
   cambio.querySelector('path').setAttribute('d',vistaSalvati?'M15 5l-7 7 7 7':'M6 3.5h12v17l-6-4-6 4z');
   $('capiBox').hidden=vistaSalvati;$('salvati').hidden=!vistaSalvati;
-  $('apriCerca').hidden=$('apriFiltriArm').hidden=vistaSalvati;$('aggiungi').hidden=vistaSalvati||vista!=='vArmadio';
+  $('apriCerca').hidden=$('apriFiltriArm').hidden=vistaSalvati;$('aggiungi').hidden=vistaSalvati;
   if(vistaSalvati){
     disegnaSalvati();
     const n=$('salvati').querySelectorAll('.scheda-outfit').length;
@@ -1021,12 +1107,12 @@ function disegna(){
     return;
   }
   $('apriCerca').setAttribute('aria-expanded',!$('cercaArmadio').hidden);
-  $('apriFiltriArm').classList.toggle('acceso',soloCuore||soloDimenticati);$('apriCerca').classList.toggle('acceso',!$('cercaArmadio').hidden);
-  $('filtri').hidden=!capi.length;$('filtriArm').hidden=!soloCuore&&!soloDimenticati;
+  $('apriFiltriArm').classList.toggle('acceso',!!filtroSede||soloCuore||soloDimenticati);$('apriCerca').classList.toggle('acceso',!$('cercaArmadio').hidden);
+  $('filtri').hidden=!capi.length;$('filtriArm').hidden=!filtroSede&&!soloCuore&&!soloDimenticati;
   const prima=$('filtri').scrollLeft;
-  $('filtri').replaceChildren(...['Tutti',...Object.keys(RIPIANI).filter(c=>c===filtro||capi.some(x=>x.categoria===c))].map(c=>{
+  $('filtri').replaceChildren(...['Tutti',...Object.keys(RIPIANI).filter(c=>c===filtro||raccolta.some(x=>x.categoria===c))].map(c=>{
     const b=bottone(RIPIANI[c]||c,()=>{filtro=c;disegna()});
-    if(c==='Tutti')b.append(elemento('small',capi.length));
+    if(c==='Tutti')b.append(elemento('small',raccolta.length));
     b.dataset.tipo=c;b.classList.toggle('scelto',c===filtro);b.setAttribute('aria-pressed',c===filtro);
     return b;
   }));
@@ -1037,10 +1123,10 @@ function disegna(){
     if(left<box.left||right>box.right-22)riga.scrollLeft+=(left+right-box.left-box.right)/2;
   }
   const attivo=(t,f)=>{const b=bottone(t+'  ✕',()=>{f();disegna()});b.className='primary';return b};
-  $('filtriArm').replaceChildren(...[soloCuore&&attivo('Preferiti',()=>soloCuore=false),soloDimenticati&&attivo('Non messi da un mese',()=>soloDimenticati=false)].filter(Boolean));
+  $('filtriArm').replaceChildren(...[filtroSede&&attivo(nomeSede(filtroSede),()=>filtroSede=''),soloCuore&&attivo('Preferiti',()=>soloCuore=false),soloDimenticati&&attivo('Non messi da un mese',()=>soloDimenticati=false)].filter(Boolean));
   $('griglia').hidden=!piatta;$('ripiani').hidden=!!piatta;
   if(piatta){
-    const lista=capi.filter(c=>(filtro==='Tutti'||c.categoria===filtro)&&(!soloCuore||c.preferito)&&(!soloDimenticati||dimenticato(c))&&corrisponde(c,q));
+    const lista=raccolta.filter(c=>(filtro==='Tutti'||c.categoria===filtro)&&(!soloCuore||c.preferito)&&(!soloDimenticati||dimenticato(c))&&corrisponde(c,q));
     conta(lista.length);
     $('griglia').replaceChildren(...lista.map(tessera));
     if(!lista.length&&capi.length){
@@ -1159,7 +1245,14 @@ function disegnaCapo(c){
   const abbinamenti=bottone('Non abbinare con',()=>nonAbbinare(c,()=>disegnaCapo(c)));
   abbinamenti.className='abbinamenti';abbinamenti.append(elemento('span',escluse.childElementCount?'Modifica':'Scegli capi'));
   abbinamenti.insertAdjacentHTML('beforeend',icona('<path d="m9 5 7 7-7 7"/>'));
-  corpo.append(titolo,et,stili,quanto,abbinamenti,escluse);
+  corpo.append(titolo,et,stili,quanto);
+  if(stato.armadi.length){
+    const luogo=bottone('Armadio',()=>apriMenu(sedi().map(a=>[(sedeCapo(c.id)===a.id?'✓ ':'')+a.nome,async()=>{
+      await spostaCapi([c.id],a.id);disegnaCapo(c);
+    }])));
+    luogo.className='abbinamenti';luogo.append(elemento('span',nomeSede(sedeCapo(c.id))));corpo.append(luogo);
+  }
+  corpo.append(abbinamenti,escluse);
   const piede=document.createElement('div');piede.className='capo-piede';
   const elimina=bottone('Elimina',()=>{$('capoDlg').close();eliminaCapo(c)});
   elimina.className='pericolo';elimina.insertAdjacentHTML('afterbegin',icona(CESTINO));
@@ -1338,7 +1431,7 @@ function preparaCapo(c,stili=[],stagione='Tutte'){
   $('preferito').checked=!!c?.preferito;
   $('senzaSfondo').checked=!c||!!c.originale;
   $('elimina').hidden=!c;
-  $('titoloScheda').textContent=c?'Modifica capo':'Nuovo capo';
+  $('titoloScheda').textContent=c?'Modifica capo':filtroSede?'Nuovo capo · '+nomeSede(filtroSede):'Nuovo capo';
   $('copia').textContent='Copia istruzioni';$('testoPrompt').hidden=true;
   $('azioniGem').classList.remove('copiato');$('avvisoCopia').hidden=true;
   faseFoto=!c&&!totaleFoto&&importazioneInCorso()?'ritorno':'gemini';
@@ -1385,7 +1478,9 @@ $('categoria').append(...Object.keys(tipoCapo).map(c=>new Option(tipoCapo[c][0],
 $('aggiungi').onclick=()=>modifica(null);
 $('apriCerca').onclick=()=>{const c=$('cercaArmadio');c.hidden=!c.hidden;if(c.hidden)c.value='';disegna();if(!c.hidden)c.focus()};
 $('apriFiltriArm').onclick=()=>apriMenu([[(soloCuore?'✓ ':'')+'Solo preferiti',()=>{soloCuore=!soloCuore;disegna()}],
-  [(soloDimenticati?'✓ ':'')+'Non messi da un mese',()=>{soloDimenticati=!soloDimenticati;disegna()}]]);
+  [(soloDimenticati?'✓ ':'')+'Non messi da un mese',()=>{soloDimenticati=!soloDimenticati;disegna()}],
+  ...stato.armadi.length?sedi().map(a=>[(filtroSede===a.id?'✓ ':'')+a.nome,()=>{filtroSede=filtroSede===a.id?'':a.id;disegna()}]):[],
+  ['Gestisci armadi',apriArmadi]]);
 $('aggiungiNonCon').onclick=()=>scegli({titolo:'Non abbinare con',multiplo:true,scelti:capiDi(nonCon).map(c=>c.id),
   categorie:CATEGORIE.filter(k=>k!==$('categoria').value),fatto:ids=>{nonCon=ids;modificato=true;disegnaNonCon();aggiornaScheda()}});
 // toglie uno sfondo a tinta unita e ritaglia; null se lo sfondo non si riconosce
@@ -1528,17 +1623,18 @@ $('form').onsubmit=async e=>{
   if(!c.nome)c.nome=nomeAutomatico(c.categoria,c.colore);
   salvataggio=true;aggiornaScheda();
   const vietate=[...stato.vietate.filter(k=>!k.split('|').includes(c.id)),...nonCon.filter(x=>x!==c.id).map(x=>kCoppia(c.id,x))];
+  const armadi=!corrente&&filtroSede?conTrasferimenti(stato.armadi,new Map([[c.id,filtroSede]])):stato.armadi;
   try{
     // Capo e abbinamenti esclusi devono restare coerenti anche a memoria piena.
     await new Promise((ok,ko)=>{
       const t=db.transaction(['capi','dati'],'readwrite');
       t.oncomplete=ok;t.onabort=()=>ko(t.error);
-      t.objectStore('capi').put(c);t.objectStore('dati').put({...stato,vietate});
+      t.objectStore('capi').put(c);t.objectStore('dati').put({...stato,vietate,armadi});
     });
   }catch{
     salvataggio=false;aggiornaScheda();avvisa('Salvataggio non riuscito. Controlla lo spazio disponibile e riprova.');return;
   }
-  stato.vietate=vietate;modificato=false;coda=[];storia=[];
+  stato.armadi=armadi;stato.vietate=vietate;modificato=false;coda=[];storia=[];
   try{await carica()}catch{avvisa('Capo salvato. Riapri l’app per aggiornare l’armadio.')}
   salvataggio=false;
   if(daAggiungere.length)await successiva();
@@ -1580,11 +1676,11 @@ const coppie=o=>{const i=Object.values(o).filter(c=>c.categoria!=='Accessori').m
 const premia=(o,p)=>coppie(o).forEach(k=>stato.coppie[k]=(stato.coppie[k]||0)+p);
 let tuttoArmadio=false,sceltaManuale=false;
 const quando=()=>domani?sposta(oggi(),1):oggi();
-const viaggioIn=g=>stato.valigie.find(v=>v.inizio&&g>=v.inizio&&g<=sposta(v.inizio,durata(v)-1)&&capiValigia(v).length);
+const viaggioIn=g=>stato.valigie.find(v=>!v.chiuso&&v.confermato!==false&&v.inizio&&g>=v.inizio&&g<=sposta(v.inizio,durata(v)-1));
 function adatti(cat){const st=$('fStile').value,v=!tuttoArmadio&&viaggioIn(quando());
-  if(v)return capiValigia(v).filter(c=>c.categoria===cat&&(st==='Qualsiasi'||c.stili.includes(st)));
+  if(v)return disponibiliInViaggio(v).filter(c=>c.categoria===cat&&(st==='Qualsiasi'||c.stili.includes(st)));
   const sg=stagioneOutfit();
-  return capi.filter(c=>c.categoria===cat&&(st==='Qualsiasi'||c.stili.includes(st))&&stagioneOk(c,sg,st))}
+  return disponibiliOggi().filter(c=>c.categoria===cat&&(st==='Qualsiasi'||c.stili.includes(st))&&stagioneOk(c,sg,st))}
 // i capi principali devono avere almeno uno stile in comune (gli accessori no)
 const coerente=o=>{const p=Object.values(o).filter(c=>c.categoria!=='Accessori');return STILI.some(s=>p.every(c=>c.stili.includes(s)))};
 const kCoppia=(a,b)=>[a,b].sort().join('|');
@@ -1592,44 +1688,10 @@ const vietati=(a,b)=>stato.vietate.includes(kCoppia(a,b));
 const coppieVietate=ids=>ids.flatMap((a,n)=>ids.slice(n+1).filter(b=>vietati(a,b)).map(b=>[a,b]));
 const ammesso=o=>!coppieVietate(Object.values(o).map(c=>c.id)).length;
 const coloriOggi=(a,b)=>Object.hasOwn(COLORI,a)&&Object.hasOwn(COLORI,b)?relazione(a,b):0;
-// Il pianificatore dei viaggi mantiene il proprio criterio di scelta.
-let spingi=false;
-function punti(o){const l=Object.values(o).filter(c=>c.categoria!=='Accessori');// l'apprendimento pesa al massimo ±3, così non escono sempre gli stessi
-  let p=Math.max(-3,Math.min(3,coppie(o).reduce((t,k)=>t+(stato.coppie[k]||0),0)));
-  // media sulle coppie: un outfit con più capi non parte avvantaggiato
-  let colori=0,quante=0;l.forEach((a,n)=>l.slice(n+1).forEach(b=>{quante++;if(Object.hasOwn(COLORI,a.colore)&&Object.hasOwn(COLORI,b.colore)){const v=relazione(a.colore,b.colore);colori+=v<0?-2:v*.5}}));
-  if(quante)p+=colori/quante*3;
-  p-=2*l.filter(c=>stato.indossati[c.id]&&(Date.now()-new Date(stato.indossati[c.id]))<3*864e5).length;
-  if(stato.preferiti.some(f=>f.id===chiave(o)))p+=1;
-  if(spingi&&l.some(c=>c.preferito))p+=2;
-  return p+Math.random()*1.5}
-// base = top + bottom oppure abito; maglia, giacca e accessorio sono strati ('no', 'si' o 'auto')
-function enumera(lista,{blocchi={},giacca='auto',maglia='auto',accessorio='no'}={}){
-  const regole=MotoreOggi.abbinamenti(stato,coloriOggi);
-  const di=cat=>blocchi[cat]?[blocchi[cat]]:lista(cat);
-  const coppieBase=blocchi.Abito?[]:di('Top').flatMap(t=>di('Bottom').map(b=>[t,b]));
-  const abiti=blocchi.Top||blocchi.Bottom?[]:di('Abito').map(a=>[a]);
-  const slot=[[...coppieBase,...abiti],di('Scarpe').map(c=>[c])],penali={};
-  for(const [cat,modo] of [['Maglia',maglia],['Giacca',giacca],['Accessori',accessorio]]){
-    if(modo==='no'&&!blocchi[cat])continue;
-    const l=di(cat).map(c=>[c]);if(!l.length)continue;
-    if(modo==='auto'&&!blocchi[cat]){penali[cat]=2*Math.log(l.length)+(cat==='Maglia'?.8:0);slot.push(l.concat(l.map(()=>[])))}
-    else slot.push(l);
-  }
-  // le coppie sono molte più degli abiti: senza correzione un abito non uscirebbe mai
-  const nT=new Set(coppieBase.map(x=>x[0])).size,nB=new Set(coppieBase.map(x=>x[1])).size,penaleCoppia=abiti.length&&coppieBase.length?2*Math.log(Math.max(nT,nB)):0;
-  const totale=slot.reduce((t,l)=>t*l.length,1),visti=new Map();
-  for(let n=0;n<Math.min(totale,3000);n++){const o={};let k=n;
-    for(const l of slot){for(const c of l[totale<=3000?k%l.length:Math.floor(Math.random()*l.length)])o[c.categoria]=c;k=Math.floor(k/l.length)}
-    const id=chiave(o);if(visti.has(id)||!coerente(o)||!regole.ammesso(Object.values(o))||stato.bocciati.includes(id))continue;
-    let p=punti(o)-(o.Abito?0:penaleCoppia);for(const cat in penali)if(o[cat])p-=penali[cat];
-    visti.set(id,{o,id,p})}
-  return [...visti.values()];
-}
-const stratoPer=stag=>stag==='Primavera/Estate'?'no':'auto';
 function disponibiliOggi(){
-  const v=!tuttoArmadio&&viaggioIn(quando());
-  return v?capiValigia(v):capi;
+  const v=viaggioIn(quando());
+  if(!v)return inSede(CASA);
+  return tuttoArmadio?disponibiliPer(v):disponibiliInViaggio(v);
 }
 function recuperaLook(o,manuale=false){
   if(!o)return null;
@@ -1813,7 +1875,7 @@ let accScelti=[],accFine=null,accBase=[],accEtichetta='';
 function scegliAccessori(ids,etichetta,fine,pianificati=[],giorno=quando()){
   const viaggio=viaggioIn(giorno),inValigia=new Set(viaggio?capiValigia(viaggio).map(c=>c.id):[]);
   const soloValigia=vista==='vCalendario'||(vista==='vOutfit'&&!tuttoArmadio);
-  const disponibili=soloValigia&&viaggio?capiValigia(viaggio):capi;
+  const disponibili=viaggio?(soloValigia?disponibiliInViaggio(viaggio):disponibiliPer(viaggio)):inSede(CASA);
   const lista=disponibili.filter(c=>c.categoria==='Accessori'&&!ids.some(id=>vietati(c.id,id))).sort((a,b)=>inValigia.has(b.id)-inValigia.has(a.id)||!!b.preferito-!!a.preferito);
   if(!lista.length||capiDi(ids).some(c=>c.categoria==='Accessori')){fine(ids);return}
   accScelti=[];
@@ -2040,13 +2102,13 @@ function mostraVista(v,pronta){
     if(v==='vOutfit')percorso=[];else if(da!==v&&SEZIONI.includes(da))percorso=[...percorso.filter(x=>x!==da&&x!==v),da]}
   if(v==='vImpostazioni'&&vista!==v)vistaPrima=vista;
   if(v!==vista){$('toast')?.remove();$('avviso')?.remove()}
-  vista=v;document.body.classList.toggle('oggi',v==='vOutfit');document.body.classList.toggle('armadio',v==='vArmadio');document.body.classList.toggle('calendario',v==='vCalendario');setTimeout(sincroStoria);for(const s of ['vArmadio','vOutfit','vValigia','vCalendario','vImpostazioni'])$(s).hidden=s!==v;
+  vista=v;document.body.classList.toggle('oggi',v==='vOutfit');document.body.classList.toggle('armadio',v==='vArmadio');document.body.classList.toggle('calendario',v==='vCalendario');document.body.classList.toggle('viaggi',v==='vValigia');setTimeout(sincroStoria);for(const s of ['vArmadio','vOutfit','vValigia','vCalendario','vImpostazioni'])$(s).hidden=s!==v;
   for(const b of $('barra').children){
     b.classList.toggle('primary',b.dataset.v===v);
     if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   }
   const posto=SEZIONI.indexOf(v);$('barra').style.setProperty('--o',posto<0?0:1);if(posto>=0)$('barra').style.setProperty('--i',posto);
-  $('aggiungi').hidden=v!=='vArmadio'||vistaSalvati;iconaOggi();
+  iconaOggi();
   if(!pronta)prepara(v);
   if(v==='vImpostazioni')disegnaCasa();
   if(v==='vImpostazioni')disegnaColori();
@@ -2066,35 +2128,7 @@ const paletteCapo=['Bianco','Grigio','Nero','Beige','Marrone','Bordeaux','Rosso'
 for(const n of paletteCapo){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='colore';i.value=n;i.setAttribute('aria-label',n);l.title=n;l.append(i,pallino(n));$('colori').append(l)}
 $('versione').textContent='v'+VERSIONE;
 // --- Valigia ---
-const PESO={Top:1,Bottom:2.5,Abito:3,Maglia:2,Giacca:4,Scarpe:5,Accessori:.5};
 const stagioneOk=(c,stag,stile)=>stag==='Tutte'||c.stagione==='Tutte'||c.stagione===stag||c.categoria==='Giacca'||stile==='Sport'||(c.stili.length===1&&c.stili[0]==='Sport');
-// i capi da portare per forza valgono anche fuori stagione
-const vaBene=(c,stile,stag,forzati=[])=>c.stili.includes(stile)&&(forzati.includes(c.id)||stagioneOk(c,stag,stile));
-function combinazioni(stile,stag,giacca,accessorio,forzati){
-  return enumera(cat=>capi.filter(c=>c.categoria===cat&&vaBene(c,stile,stag,forzati)),
-    {giacca:giacca?'si':'no',maglia:stratoPer(stag),accessorio:accessorio?'si':'no'});
-}
-// sceglie giorno per giorno l'outfit che aggiunge meno roba; ripete più volte e tiene il risultato migliore
-function pianifica(occasioni,max,obbligati,pool,giornoDi){
-  let migliore=null;
-  for(let prova=0;prova<40;prova++){
-    const usi={},dentro=new Set(obbligati),messi=new Set(obbligati),visti=new Set(),giorni=occasioni.map(stile=>({stile,o:null}));
-    const ordine=giorni.map((g,i)=>i).sort(()=>Math.random()-.5);let costo=0,vuoti=0;
-    for(const i of ordine){let scelta=null,min=Infinity;
-      for(const x of pool[giorni[i].stile]){const l=Object.values(x.o);
-        if(l.some(c=>usi[c.id]&&!usi[c.id].has(giornoDi[i])&&usi[c.id].size>=(max[c.categoria]||99)))continue;
-        let v=(visti.has(x.id)?4:0)-x.p*.3+Math.random();
-        for(const c of l){if(!dentro.has(c.id))v+=PESO[c.categoria];else if(messi.has(c.id)&&!usi[c.id])v-=3}
-        if(v<min){min=v;scelta=x}}
-      if(!scelta){vuoti++;continue}
-      giorni[i].o=scelta.o;visti.add(scelta.id);
-      for(const c of Object.values(scelta.o)){(usi[c.id]||=new Set()).add(giornoDi[i]);if(!dentro.has(c.id)){dentro.add(c.id);costo+=PESO[c.categoria]}}
-      costo-=scelta.p*.05}
-    costo+=vuoti*1000+[...messi].filter(id=>!usi[id]).length*3;
-    if(!migliore||costo<migliore.costo)migliore={costo,giorni};
-  }
-  return migliore.giorni;
-}
 const minis=new Map();
 // I capi in attesa di foto restano riconoscibili per tipo e colore.
 function segnaposto(c){
@@ -2120,11 +2154,11 @@ const giorniTra=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
 const nGiorno=(x,i)=>x.n??i;
 const durata=v=>v.durata||v.giorni.length;
 const periodo=v=>{if(!v.inizio)return durata(v)+' giorni';const c={day:'numeric',month:'short'};return dataLunga(v.inizio,c)+' – '+dataLunga(sposta(v.inizio,durata(v)-1),c)};
-const capiValigia=v=>[...new Set([...v.giorni.flatMap(g=>g.ids),...v.obbligati])].map(id=>capi.find(c=>c.id===id)).filter(Boolean).sort((a,b)=>CATEGORIE.indexOf(a.categoria)-CATEGORIE.indexOf(b.categoria));
 function nuovoViaggio(v){
-  bozza={passo:1,id:v?v.id:null,luogo:v&&v.luogo||null,nome:v?v.nome:'',inizio:v&&v.inizio||'',fine:v&&v.inizio?sposta(v.inizio,durata(v)-1):'',
-    stili:v?Array.from({length:durata(v)},(_,d)=>v.giorni.filter((x,i)=>nGiorno(x,i)===d&&x.stile!=='Extra').map(x=>x.stile)):[],stagione:'',maxTop:'1',maxBottom:'3',giacca:'auto',accessorio:false,mantieni:true,...v&&v.opzioni,
-    obbligati:v?[...v.obbligati]:[]};
+  bozza={passo:1,id:v?v.id:null,partenza:v?partenzaDi(v):CASA,destinazione:v?destinazioneDi(v):null,
+    citta:v?.citta||v?.luogo?.nome||'',luogo:v&&v.luogo||null,nome:v?v.nome:'',inizio:v&&v.inizio||'',fine:v&&v.inizio?sposta(v.inizio,durata(v)-1):'',
+    stili:v?Array.from({length:durata(v)},(_,d)=>v.giorni.filter((x,i)=>nGiorno(x,i)===d&&x.stile!=='Extra').map(x=>x.stile)):[],stagione:'',maxTop:'0',maxBottom:'0',giacca:'auto',mantieni:true,...v&&v.opzioni,
+    obbligati:v?[...(v.obbligati||[])]:[]};
   disegnaValigia();scrollTo(0,0);
 }
 // toglie i pianificati messi da questa valigia (quelli già indossati restano)
@@ -2133,7 +2167,12 @@ function togliDalCalendario(v){
   v.inCalendario=[];
 }
 const nelCal=v=>v.nelCalendario??(v.inCalendario||[]).length>0;
+function aggiornaOggiInViaggio(v){
+  if(viaggioIn(quando())!==v)return;
+  tuttoArmadio=false;outfit=null;blocchi={};pianoCaricato=null;storia=[];coda=[];
+}
 function sincronizza(v){
+  aggiornaOggiInViaggio(v);
   togliDalCalendario(v);v.nelCalendario=true;
   v.giorni.forEach((x,i)=>{const g=sposta(v.inizio,nGiorno(x,i)),ids=capiDi(x.ids).map(c=>c.id);
     if(!ids.length||(stato.diario[g]||[]).some(l=>corrispondeAlPiano(ids,l))||contiene(stato.piani,g,ids))return;
@@ -2157,18 +2196,34 @@ const primario=(t,f)=>{const b=bottone(t,f);b.className='primary';return b};
 function disegnaValigia(){
   const nodi=bozza?passi():inUso()?pagina(inUso()):elenco();
   $('valigia').replaceChildren(...nodi);
-  document.querySelector('#vValigia h1').hidden=document.querySelector('#vValigia>.ingranaggio').hidden=!!(bozza||inUso());
+  document.querySelector('#vValigia>.ingranaggio').hidden=!!(bozza||inUso());
 }
 function elenco(){
-  const nuovo=primario('',()=>nuovoViaggio());nuovo.id='nuovoViaggio';nuovo.setAttribute('aria-label','Nuovo viaggio');nuovo.innerHTML=icona('<path d="M12 5v14M5 12h14"/>');
-  const nodi=[];
-  if(!stato.valigie.length){const p=elemento('p','Nessun viaggio in programma. Creane uno e preparo gli outfit giorno per giorno.');p.className='nota';nodi.push(p)}
-  for(const v of [...stato.valigie].sort((a,b)=>(b.inizio||'').localeCompare(a.inizio||''))){
-    const l=capiValigia(v),fatti=l.filter(c=>v.spunte.includes(c.id)).length;
+  const strumenti=document.createElement('div');strumenti.className='strumentiViaggio';
+  const armadi=pulsanteViaggio('Armadi',apriArmadi);armadi.id='gestisciArmadi';
+  armadi.insertAdjacentHTML('afterbegin',icona('<path d="M12 8a2 2 0 1 1 2-2M12 8v2l9 7H3l9-7"/>'));
+  strumenti.append(armadi);
+  const testa=document.createElement('div');testa.className='titoloViaggi';
+  const nuovo=bottone('Nuovo',()=>nuovoViaggio());nuovo.id='nuovoViaggio';nuovo.setAttribute('aria-label','Nuovo viaggio');
+  nuovo.insertAdjacentHTML('afterbegin',icona('<path d="M12 5v14M5 12h14"/>'));
+  testa.append(elemento('h1','Viaggi'),nuovo);
+  const nodi=[strumenti,testa];
+  if(!stato.valigie.length){
+    const p=elemento('p','Scegli una meta e le date per preparare gli outfit e la valigia.');p.className='nota';nodi.push(p);
+  }
+  for(const v of [...stato.valigie].sort((a,b)=>Number(!!a.chiuso)-Number(!!b.chiuso)||(b.inizio||'').localeCompare(a.inizio||''))){
+    const l=capiValigia(v),locali=sulPosto(v),fatti=l.filter(c=>v.spunte.includes(c.id)).length;
     const b=bottone('',()=>{stato.aperta=v.id;linguetta='outfit';giornoViaggio=0;salvaStato();disegnaValigia();scrollTo(0,0)});b.className='viaggio-card';
-    const foto=document.createElement('span');foto.className='foto-capi';foto.append(...l.slice(0,5).map(miniatura));
-    b.append(elemento('b',v.nome),elemento('small',periodo(v)+(v.confermato===false?' · da confermare':'')),foto,barraAvanti(fatti,l.length),elemento('small',fatti+' di '+l.length+' capi in valigia'));nodi.push(b)}
-  return [...nodi,nuovo];
+    const foto=document.createElement('span');foto.className='foto-capi';
+    foto.append(...[...l,...locali].slice(0,5).map(miniatura));
+    const titolo=elemento('b',v.nome);titolo.insertAdjacentHTML('beforeend',icona('<path d="m9 5 7 7-7 7"/>'));
+    b.append(titolo,elemento('small',periodo(v)+(v.chiuso?' · concluso':v.confermato===false?' · da confermare':'')));
+    if(foto.childElementCount)b.append(foto);
+    const testo=l.length?fatti+' di '+l.length+' in valigia':'Nessun capo da portare';
+    if(!v.chiuso)b.append(elemento('small',testo+(locali.length?' · '+locali.length+' sul posto':'')));
+    nodi.push(b);
+  }
+  return nodi;
 }
 function testaPagina(titolo,torna,destra){
   const d=document.createElement('div');d.className='testaPagina';
@@ -2203,16 +2258,22 @@ function passi(){
   const titolo=testaPagina(w.id?'Modifica viaggio':'Nuovo viaggio',()=>{if(w.passo===2)vai(1);else{bozza=null;disegnaValigia()}});
   const barra=document.createElement('div');barra.className='passi';barra.append(...[1,2].map(n=>{const i=document.createElement('i');if(n<=w.passo)i.className='fatto';return i}));
   const grande=(t,f)=>{const b=primario(t,f);b.classList.add('azione');return b};
-  if(w.passo===1)return [titolo,barra,ingresso('Nome del viaggio','text',w.nome,x=>w.nome=x),campoCitta('Destinazione (per il meteo, facoltativa)',w.luogo,x=>{w.luogo=x;disegnaValigia()}),...calendarioDate(w),
-    grande('Avanti',()=>{const n=w.inizio&&w.fine?giorniTra(w.inizio,w.fine):0;
+  if(w.passo===1)return [titolo,barra,itinerario(w),...calendarioDate(w),
+    ingresso('Nome del viaggio (facoltativo)','text',w.nome,x=>w.nome=x),
+    grande('Avanti',()=>{
+      w.citta=w.citta.trim();
+      const sede=sedePer(w.citta,w.luogo);
+      if(sede&&sede.id!==w.partenza){w.destinazione=sede.id;w.luogo=w.luogo||sede.luogo;w.citta=sede.nome}
+      const n=w.inizio&&w.fine?giorniTra(w.inizio,w.fine):0;
       if(!(n>=1&&n<=30)){alert('Indica partenza e ritorno (al massimo 30 giorni)');return}
       w.stili=Array.from({length:n},(_,i)=>w.stili[i]||[abituale()]);
+      w.obbligati=w.obbligati.filter(id=>inSede(w.partenza).some(c=>c.id===id));
       if(!w.stagione)w.stagione='Auto';if(w.luogo)aggiornaMeteo(w.luogo);vai(2)})];
   const portare=document.createElement('div');
   const miniature=document.createElement('div');miniature.className='scelte';
   miniature.append(...w.obbligati.map(id=>capi.find(c=>c.id===id)).filter(Boolean).map(c=>{const i=miniatura(c);i.style.cssText='width:56px;height:56px;flex:none';return i}));
-  portare.append(elemento('b','Capi che vuoi portare per forza'),miniature,riga(bottone(w.obbligati.length?'Cambia scelta ('+w.obbligati.length+')':'＋ Scegli capi',()=>
-    scegli({titolo:'Da portare per forza',categorie:Object.keys(PESO),scelti:w.obbligati,multiplo:true,fatto:ids=>{w.obbligati=ids;disegnaValigia()}}))));
+  portare.append(elemento('b','Sempre in valigia'),miniature,riga(bottone(w.obbligati.length?'Cambia scelta ('+w.obbligati.length+')':'Scegli capi',()=>
+    scegli({titolo:'Da portare',ammessi:new Set(inSede(w.partenza).map(c=>c.id)),scelti:w.obbligati,multiplo:true,fatto:ids=>{w.obbligati=ids;disegnaValigia()}}))));
   const chips=medaglie;
   const alterna=(l,x)=>l.includes(x)?l.filter(y=>y!==x):STILI.filter(y=>y===x||l.includes(y));
   const comuni=STILI.filter(x=>w.stili.every(l=>l.includes(x)));
@@ -2220,13 +2281,15 @@ function passi(){
     b.className='giornoRiga';b.setAttribute('aria-expanded',w.apri===i);b.append(elemento('b',dataLunga(sposta(w.inizio,i),{weekday:'short',day:'numeric',month:'short'})),elemento('span',l.join(', ')||'nessuna'),elemento('i',w.apri===i?'⌄':'›'));return w.apri===i?[b,chips(l,x=>{w.stili[i]=alterna(l,x);disegnaValigia()})]:[b]});
   const altre=document.createElement('details');altre.className='altre';altre.open=!!w.altre;altre.ontoggle=()=>w.altre=altre.open;
   altre.append(elemento('summary','Altre opzioni'),stagioni('Stagione a destinazione',w.stagione,x=>w.stagione=x),
-    menu('Ogni top al massimo per',[['1','1 giorno'],['2','2 giorni']],w.maxTop,x=>w.maxTop=x),
-    menu('Pantaloni e gonne al massimo per',[['1','1 giorno'],['2','2 giorni'],['3','3 giorni'],['5','5 giorni']],w.maxBottom,x=>w.maxBottom=x),
-    menu('Soprabito',[['auto','Facoltativo'],['si','Sempre'],['no','Mai']],modoGiacca(w.giacca),x=>w.giacca=x),
+    menu('Top e abiti',[['0','Auto'],['1','1 giorno'],['2','2 giorni']],w.maxTop,x=>w.maxTop=x),
+    menu('Pantaloni e gonne',[['0','Auto'],['1','1 giorno'],['2','2 giorni'],['3','3 giorni'],['5','5 giorni']],w.maxBottom,x=>w.maxBottom=x),
+    menu('Soprabito',[['auto','Meteo'],['si','Sempre'],['no','Mai']],modoGiacca(w.giacca),x=>w.giacca=x),
     ...w.id?[ingresso('Mantieni gli outfit dei giorni invariati','checkbox',w.mantieni,x=>w.mantieni=x)]:[]);
-  return [titolo,barra,elemento('b','Tutti i giorni'),
+  const t=elemento('h2',w.citta||w.nome||'Occasioni');
+  const testo=destinazioneDi(w)?quantiCapi(inSede(destinazioneDi(w)).length)+' sul posto · '+quantiCapi(inSede(w.partenza).length)+' alla partenza':'Scegli uno o più stili per ogni giorno.';
+  return [titolo,barra,t,elemento('p',testo),elemento('b','Tutti i giorni'),
     chips(comuni,x=>{const metti=!comuni.includes(x);w.stili=w.stili.map(l=>l.includes(x)===metti?l:alterna(l,x));disegnaValigia()}),
-    elemento('p','Cambia solo i giorni diversi:'),...giorni,portare,altre,
+    elemento('p','Occasioni per giorno'),...giorni,portare,altre,
     grande(w.id?'Aggiorna la proposta':'Vedi la proposta',crea)];
 }
 // l'occasione usata più spesso nei viaggi precedenti
@@ -2235,66 +2298,61 @@ function abituale(){
   return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||'Casual';
 }
 async function crea(){
-  const w=bozza,pool={};spingi=Math.random()<.2;
-  const voci=w.stili.flatMap((l,n)=>l.map(stile=>({n,stile})));
-  // le proposte dipendono da stile, stagione e giacca di ogni singolo giorno
-  const chiavi=voci.map(x=>{const c=climaGiorno(w.luogo,sposta(w.inizio,x.n),w.stagione),giacca=conGiacca(w.giacca),k=[x.stile,c.stagione,giacca].join('|');
-    pool[k]||=combinazioni(x.stile,c.stagione,giacca,false,w.obbligati);return k});
-  const nuovi=voci.length?pianifica(chiavi,limiti(w),w.obbligati,pool,voci.map(x=>x.n)):[];
-  const prima=stato.valigie.find(v=>v.id===w.id);
-  // posizione, nel nuovo periodo, di un outfit del viaggio di prima
-  const posto=(x,i)=>giorniTra(w.inizio,sposta(prima.inizio,nGiorno(x,i)))-1;
-  const vecchie=prima&&w.mantieni&&prima.inizio?prima.giorni.map((x,i)=>({...x,n:posto(x,i)})):[];
-  const giorni=voci.map((x,i)=>{const vecchio=vecchie.find(y=>y.n===x.n&&y.stile===x.stile&&y.ids.length),g=nuovi[i];
-    return {...x,ids:vecchio?vecchio.ids:g.o?Object.values(g.o).map(c=>c.id):[]}});
-  giorni.push(...vecchie.filter(y=>y.stile==='Extra'&&y.n>=0&&y.n<w.stili.length));
-  giorni.sort((a,b)=>a.n-b.n);
-  const vuoti=w.stili.flatMap((l,n)=>{const nome=dataLunga(sposta(w.inizio,n),{weekday:'short',day:'numeric',month:'short'});
-    const del=giorni.filter(x=>x.n===n);return del.length?del.filter(x=>!x.ids.length).map(x=>{const i=voci.findIndex(y=>y.n===n&&y.stile===x.stile),stag=i<0?'Tutte':chiavi[i].split('|')[1];
-      const m=mancano(cat=>capi.filter(c=>c.categoria===cat&&vaBene(c,x.stile,stag,w.obbligati)));return nome+' ('+x.stile+(m.length?': manca '+m.join(', '):'')+')'}):[nome+' (nessuna occasione)']});
+  const w=bozza,prima=stato.valigie.find(v=>v.id===w.id);
+  const giorni=pianoViaggio(w,prima);
+  const vuoti=w.stili.flatMap((l,n)=>{
+    const nome=dataLunga(sposta(w.inizio,n),{weekday:'short',day:'numeric',month:'short'});
+    const del=giorni.filter(x=>x.n===n);
+    return del.length?del.filter(x=>!x.ids.length).map(x=>nome+' ('+x.stile+')'):[nome+' (nessuna occasione)'];
+  });
   if(vuoti.length&&!await chiedi('Resterebbero senza outfit:\n'+vuoti.join('\n')+'\n\nVa bene lasciarli vuoti?','Va bene'))return;
-  const v=prima||{id:'v'+Date.now(),spunte:[],inCalendario:[]};
-  v.nelCalendario=nelCal(v);v.confermato=false;giornoViaggio=0;
-  const {nome,inizio,stagione,maxTop,maxBottom,giacca,accessorio,luogo}=w;
-  Object.assign(v,{luogo,nome:nome.trim()||'Viaggio '+(stato.valigie.length+1),inizio,giorni,durata:w.stili.length,obbligati:w.obbligati,opzioni:{stagione,maxTop,maxBottom,giacca,accessorio}});
+  const v=prima||{id:idViaggio(),spunte:[],inCalendario:[]};
+  if(prima&&v.confermato!==false)v.pianifica=nelCal(v);
+  togliDalCalendario(v);
+  v.nelCalendario=false;v.confermato=false;giornoViaggio=0;
+  const {nome,inizio,stagione,maxTop,maxBottom,giacca,luogo,citta,partenza,destinazione}=w;
+  Object.assign(v,{luogo,citta,partenza,destinazione,nome:nome.trim()||citta||'Viaggio '+(stato.valigie.length+1),inizio,giorni,durata:w.stili.length,obbligati:w.obbligati,opzioni:{stagione,maxTop,maxBottom,giacca}});
   v.spunte=v.spunte.filter(id=>capiValigia(v).some(c=>c.id===id));
   if(!prima)stato.valigie.push(v);
   stato.aperta=v.id;bozza=null;linguetta='outfit';salvaStato();disegnaValigia();scrollTo(0,0);
 }
 let giornoViaggio=0;
-const limiti=o=>({Top:+o.maxTop||1,Abito:+o.maxTop||1,Bottom:+o.maxBottom||3,Maglia:+o.maxBottom||3});
-// cambia un solo outfit, preferendo capi già in valigia e rispettando i limiti di riuso
-function altraProposta(v,x,n){
-  const o=v.opzioni||{},altre=v.giorni.map((y,i)=>({y,n:nGiorno(y,i)})).filter(z=>z.y!==x);
-  const dentro=new Set([...altre.flatMap(z=>z.y.ids),...v.obbligati]),max=limiti(o);
-  const pieno=c=>{const giorni=new Set(altre.filter(z=>z.y.ids.includes(c.id)).map(z=>z.n));return !giorni.has(n)&&giorni.size>=(max[c.categoria]||99)};
-  spingi=Math.random()<.2;
-  const c=v.inizio?climaGiorno(v.luogo,sposta(v.inizio,n),o.stagione||'Auto'):{stagione:'Tutte'};
-  const l=combinazioni(x.stile,c.stagione,conGiacca(o.giacca),false,v.obbligati)
-    .filter(k=>!Object.values(k.o).some(pieno)&&k.id!==firma(x.ids))
-    .map(k=>[k.p+Math.random()*3-Object.values(k.o).reduce((t,c)=>t+(dentro.has(c.id)?0:PESO[c.categoria]*.5),0),k.o]).sort((a,b)=>b[0]-a[0]);
-  return l.length?Object.values(l[0][1]).map(c=>c.id):null;
-}
 function pagina(v){
   const lista=capiValigia(v),fatti=lista.filter(c=>v.spunte.includes(c.id)).length,daConfermare=v.confermato===false;
-  const altro=bottone('',()=>apriMenu([['Modifica viaggio',()=>nuovoViaggio(v)],
-    ...!daConfermare&&!nelCal(v)?[['Metti nel calendario',inCalendario]]:[],
+  const altro=bottone('',()=>apriMenu([
+    ...v.chiuso?[]:[['Modifica viaggio',()=>nuovoViaggio(v)]],
+    ...!daConfermare&&!v.chiuso?[['Concludi viaggio',()=>apriRientro(v)]]:[],
+    ...!daConfermare&&!v.chiuso&&!nelCal(v)?[['Metti nel calendario',inCalendario]]:[],
     ['Elimina viaggio',()=>annullabile('Viaggio eliminato',()=>{togliDalCalendario(v);stato.valigie=stato.valigie.filter(x=>x!==v);stato.aperta=null;salvaStato();disegnaValigia()})]]));
   altro.className='tondo nudo altroViaggio';altro.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');altro.setAttribute('aria-label','Azioni del viaggio');
-  const quando=elemento('p',periodo(v)+(nelCal(v)&&!daConfermare?' · nel calendario':''));quando.className='nota';
+  const quando=elemento('p',periodo(v)+(v.chiuso?' · concluso':nelCal(v)&&!daConfermare?' · nel calendario':''));quando.className='nota';
   const linguette=document.createElement('div');linguette.className='giorni viaggioTab';
   linguette.append(...[['outfit','Outfit'],['lista','Valigia '+fatti+'/'+lista.length]].map(([k,t])=>{const b=bottone(t,()=>{linguetta=k;disegnaValigia()});if(k===linguetta)b.className='primary';return b}));
   const nodi=[testaPagina(v.nome,()=>{stato.aperta=null;salvaStato();disegnaValigia()},altro),quando,linguette];
+  const ammessi=new Set(disponibiliPer(v).map(c=>c.id));
+  const nonDisponibili=usatiNelViaggio(v).some(id=>!ammessi.has(id));
+  if(!v.chiuso&&nonDisponibili)nodi.push(elemento('p','Alcuni capi non sono più disponibili. Modifica il viaggio per aggiornare la proposta.'));
+  const conferma=()=>{
+    if(nonDisponibili||v.giorni.some(g=>coppieVietate(g.ids).length)){
+      avvisa('Sostituisci i capi non disponibili o esclusi prima di confermare.');return;
+    }
+    v.confermato=true;
+    if(v.inizio&&v.pianifica!==false)sincronizza(v);
+    else aggiornaOggiInViaggio(v);
+    linguetta='lista';coda=[];salvaStato();disegnaValigia();scrollTo(0,0);
+  };
+  const confermaViaggio=()=>{
+    if(v.inizio)nodi.push(ingresso('Pianifica nel calendario','checkbox',v.pianifica!==false,attivo=>{
+      v.pianifica=attivo;salvaStato();
+    }));
+    const b=primario('Conferma viaggio',conferma);b.id='confermaViaggio';b.classList.add('azione');nodi.push(b);
+  };
   if(linguetta==='lista'){
-    nodi.push(barraAvanti(fatti,lista.length));
-    for(const c of lista){const l=document.createElement('label'),i=document.createElement('input');l.className='spunta';i.type='checkbox';i.checked=v.spunte.includes(c.id);
-      i.onchange=()=>{v.spunte=i.checked?[...v.spunte,c.id]:v.spunte.filter(x=>x!==c.id);salvaStato();disegnaValigia()};
-      l.append(i,miniatura(c),c.nome);nodi.push(l)}
+    nodi.push(...listaViaggio(v,lista,fatti));
+    if(daConfermare)confermaViaggio();
     return nodi;
   }
-  const conferma=()=>{v.confermato=true;if(nelCal(v)&&v.inizio)sincronizza(v);linguetta='lista';salvaStato();disegnaValigia();scrollTo(0,0)};
-  if(daConfermare){const a=elemento('p','Tocca un capo per cambiarlo, poi conferma in fondo.');a.className='avviso';nodi.push(a)}
-  const cambiato=()=>{v.spunte=v.spunte.filter(id=>capiValigia(v).some(c=>c.id===id));if(!daConfermare&&nelCal(v)&&v.inizio)sincronizza(v);salvaStato();disegnaValigia()};
+  const cambiato=()=>{coda=[];v.spunte=v.spunte.filter(id=>capiValigia(v).some(c=>c.id===id));if(!daConfermare&&nelCal(v)&&v.inizio)sincronizza(v);salvaStato();disegnaValigia()};
   const normalizza=()=>{v.giorni.forEach((x,i)=>x.n=nGiorno(x,i));v.durata=durata(v)};
   giornoViaggio=Math.min(giornoViaggio,durata(v)-1);
   const n=giornoViaggio,nomeDi=(k,f={weekday:'short',day:'numeric'})=>v.inizio?dataLunga(sposta(v.inizio,k),f):'Giorno '+(k+1);
@@ -2310,25 +2368,24 @@ function pagina(v){
   if(v.inizio&&v.luogo){aggiornaMeteo(v.luogo);const t=testoMeteo(v.luogo,sposta(v.inizio,n));if(t)giorno.append(elemento('p',v.luogo.nome+' '+t))}
   for(const g of del){
     const metti=ids=>{normalizza();if(!ids.length&&del.length>1)v.giorni=v.giorni.filter(x=>x!==g);else g.ids=ids;cambiato()};
-    const modifica=()=>componi(nomeDi(n)+' · '+g.stile,g.ids,metti,true,inValigia);
-    if(!capiDi(g.ids).length){const d=document.createElement('div');d.className='scheda-outfit';d.append(elemento('b',g.stile),riga(primario('Scegli l’outfit',modifica)));giorno.append(d);continue}
-    const azioni=g.stile==='Extra'?[]:[bottone('↻ Altra proposta',()=>{const ids=altraProposta(v,g,n);if(ids)metti([...ids,...capiDi(g.ids).filter(c=>c.categoria==='Accessori').map(c=>c.id)]);else alert('Nessuna alternativa con questi limiti')})];
-    giorno.append(scheda({titolo:g.stile,ids:g.ids,azioni,
-      tocca:c=>scegli({titolo:'Cambia '+NOME(c.categoria).toLowerCase(),categorie:[c.categoria],scelti:[c.id],inValigia,con:g.ids,fatto:id=>metti(g.ids.map(y=>y===c.id?id:y))}),
-      voci:[['Modifica',modifica],['Condividi',()=>condividi(nomeDi(n,{weekday:'long',day:'numeric',month:'long'}),g.ids,v.inizio?sposta(v.inizio,n):oggi(),v.luogo||stato.casa)]]}))}
+    const modifica=()=>componi(nomeDi(n)+' · '+g.stile,g.ids,metti,true,inValigia,false,ammessi);
+    giorno.append(lookViaggio(v,g,n,metti,modifica));
+  }
   if(!del.length)giorno.append(elemento('p','Nessun outfit per questo giorno.'));
-  giorno.append(riga(bottone('＋ Aggiungi un outfit',()=>componi(nomeDi(n)+' · altro outfit',[],ids=>{normalizza();v.giorni.push({n,stile:'Extra',ids});v.giorni.sort((a,b)=>a.n-b.n);cambiato()},false,inValigia))));
-  const frecce=riga();
-  if(n>0)frecce.append(bottone('‹ '+nomeDi(n-1),()=>vai(n-1)));
-  if(n<durata(v)-1)frecce.append(bottone(nomeDi(n+1)+' ›',()=>vai(n+1)));
-  giorno.append(frecce);
+  if(!v.chiuso){
+    const aggiungi=bottone('Aggiungi outfit',()=>componi(nomeDi(n)+' · altro outfit',[],ids=>{
+      normalizza();v.giorni.push({n,stile:'Extra',ids});v.giorni.sort((a,b)=>a.n-b.n);cambiato();
+    },false,inValigia,false,ammessi));
+    aggiungi.insertAdjacentHTML('afterbegin',icona('<path d="M12 5v14M5 12h14"/>'));giorno.append(aggiungi);
+  }
   nodi.push(strip,giorno);
-  if(daConfermare){const b=primario('Conferma il viaggio · '+lista.length+' capi',conferma);b.classList.add('azione');nodi.push(b)}
+  requestAnimationFrame(()=>{const b=strip.children[n];if(b)strip.scrollLeft=b.offsetLeft-strip.offsetLeft-(strip.clientWidth-b.clientWidth)/2});
+  if(daConfermare)confermaViaggio();
   return nodi;
 }
 function apriValigia(){
   // la valigia non salvata delle versioni precedenti diventa un viaggio
-  if(stato.valigia){stato.valigie.push({...stato.valigia,id:'v'+Date.now(),nome:stato.valigia.nome||'Viaggio '+(stato.valigie.length+1)});stato.valigia=null;salvaStato()}
+  if(stato.valigia){stato.valigie.push({...stato.valigia,id:idViaggio(),nome:stato.valigia.nome||'Viaggio '+(stato.valigie.length+1)});stato.valigia=null;salvaStato()}
   disegnaValigia();
 }
 // --- Meteo (Open-Meteo, senza chiave) ---
@@ -2373,7 +2430,7 @@ const previsione=(l,g)=>l&&g>=oggi()&&g<=sposta(oggi(),7)?stato.meteo[kLuogo(l)]
 const testoMeteo=(l,g)=>{const p=previsione(l,g);return p?ICONE.find(x=>p.codice<=x[0])[1]+' '+Math.round(p.max)+'° / '+Math.round(p.min)+'°':''};
 // dove si è in un certo giorno: la destinazione del viaggio, altrimenti casa
 function luogoIn(g){
-  const v=stato.valigie.find(v=>v.luogo&&v.inizio&&g>=v.inizio&&g<=sposta(v.inizio,durata(v)-1));
+  const v=viaggioIn(g);
   return v?v.luogo:stato.casa;
 }
 const provati={};
@@ -2401,7 +2458,6 @@ function meteoArrivato(){
 function meteoCalendario(){aggiornaMeteo(stato.casa);for(let n=0;n<8;n++)aggiornaMeteo(luogoIn(sposta(oggi(),n)))}
 // stagione dalla temperatura massima; oltre la settimana di previsioni conta il mese
 const modoGiacca=g=>g===true?'si':g===false?'auto':g||'auto';
-const conGiacca=g=>modoGiacca(g)==='si'||(modoGiacca(g)==='auto'&&Math.random()<.5);
 function climaGiorno(luogo,g,stagione){
   const p=previsione(luogo,g),m=+g.slice(5,7);
   return {stagione:stagione&&stagione!=='Auto'?stagione:p?(p.max>21?'Primavera/Estate':p.max<10?'Autunno/Inverno':'Tutte'):
@@ -2418,6 +2474,7 @@ function disegnaOggi(){
   const data=dataLunga(g,{weekday:'long',day:'numeric',month:'long'});iconaOggi();$('titoloOggi').textContent=data[0].toUpperCase()+data.slice(1);
   const p=previsione(l,g),m=l&&stato.meteo[kLuogo(l)],ora=g===oggi()&&m?.adesso&&Date.now()-m.quando<3*36e5?m.adesso:null;
   if(l)$('meteoLuogo').textContent=l.nome+(p?' · '+ICONE.find(x=>(ora||p).codice<=x[0])[1]:'');
+  else if(viaggioIn(g))$('meteoLuogo').textContent=nomeMeta(viaggioIn(g));
   else $('meteoLuogo').replaceChildren(bottone('Imposta città',()=>mostraVista('vImpostazioni')));
   $('meteoTempo').innerHTML=p?icona(CIELI[cielo((ora||p).codice,ora?.notte)])+'<b>'+Math.round(p.max)+'°</b><small>'+Math.round(p.min)+'°</small>':'';
   disegnaStatoOggi();
@@ -2435,7 +2492,7 @@ function disegnaStatoOggi(){
     statoLook.insertAdjacentHTML('beforeend',icona('<path d="M9 5l7 7-7 7"/>'));
     nodi.push(statoLook);
   }
-  if(viaggioIn(g)){const d=elemento('span','');d.className='daDove';d.append(...[['Solo valigia',false],['Tutto l’armadio',true]].map(([t,v])=>{const b=bottone(t,()=>{if(tuttoArmadio===v)return;tuttoArmadio=v;blocchi={};disegnaOggi();rigenera()});if(tuttoArmadio===v)b.className='primary';return b}));
+  if(viaggioIn(g)){const d=elemento('span','');d.className='daDove';d.append(...[['In viaggio',false],['Tutto l’armadio',true]].map(([t,v])=>{const b=bottone(t,()=>{if(tuttoArmadio===v)return;tuttoArmadio=v;blocchi={};disegnaOggi();rigenera()});if(tuttoArmadio===v)b.className='primary';return b}));
     if(piano)nodi.push(d);else nodi.unshift(d)}
   if(capi.length>=10&&(!stato.ultimoBackup||Date.now()-stato.ultimoBackup>14*864e5))nodi.push(bottone('Fai il backup',()=>{esporta();disegnaOggi()}));
   box.replaceChildren(...nodi);
@@ -2528,9 +2585,10 @@ function cuoreDi(ids,dopo){
 }
 // se un outfit pianificato cambia, la valigia che l'ha messo in calendario continua a riconoscerlo
 function seguiLegame(g,vecchia,nuova){
-  for(const v of stato.valigie)for(const x of v.inCalendario||[])if(x[0]===g&&x[1]===vecchia){
+  for(const v of stato.valigie)if(!v.chiuso)for(const x of v.inCalendario||[])if(x[0]===g&&x[1]===vecchia){
     const voceViaggio=v.giorni.find((y,i)=>sposta(v.inizio,nGiorno(y,i))===g&&firma(y.ids)===vecchia);
     if(voceViaggio)voceViaggio.ids=nuova?nuova.split('+'):[];
+    v.spunte=v.spunte.filter(id=>capiValigia(v).some(c=>c.id===id));
     x[1]=nuova;
   }
 }
@@ -2539,13 +2597,15 @@ function voce(g,ids,n,mappa){
   const sezione=document.createElement('article'),testa=document.createElement('div');
   sezione.className='voceCal';testa.className='statoCal'+(piano?'':' indossato');
   testa.append(elemento('strong',piano?'Pianificato':'Indossato'));
+  const viaggio=piano&&stato.valigie.find(v=>!v.chiuso&&v.inCalendario?.some(([data,f])=>data===g&&f===firma(ids)));
+  const ambito=viaggio?new Set(disponibiliPer(viaggio).map(c=>c.id)):null;
   const modifica=()=>componi('Modifica outfit',ids,nuovi=>{
     if(firma(nuovi)===firma(ids))return;
     if(contiene(mappa,g,nuovi)){avvisa('Questo outfit è già presente.');return}
     if(piano){mappa[g][n]=nuovi;seguiLegame(g,firma(ids),firma(nuovi))}
     else{togli(mappa,g,n);registra(g,nuovi)}
     aggiorna();
-  });
+  },false,new Set(),false,ambito);
   const azioni=[['Modifica',modifica]];
   if(presenti.length){
     testa.append(cuoreDi(ids,aggiorna));
@@ -2692,7 +2752,7 @@ function scegli(opzioni){
 }
 const escluso=c=>capiDi(sel.con).find(x=>x.categoria!==c.categoria&&vietati(x.id,c.id));
 function disegnaSel(){
-  const tutti=capi.filter(c=>sel.categorie.includes(c.categoria));
+  const tutti=capi.filter(c=>(!sel.ammessi||sel.ammessi.has(c.id))&&sel.categorie.includes(c.categoria));
   const cats=sel.categorie.filter(k=>tutti.some(c=>c.categoria===k));
   const cerchio=(k,t)=>{const b=bottone('',()=>{sel.cat=k;disegnaSel()}),o=elemento('span','');o.className='cerchio';
     if(!k)o.innerHTML=icona('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>');else{const u=tutti.filter(c=>c.categoria===k).at(-1);if(u)o.append(miniatura(u))}
@@ -2704,7 +2764,7 @@ function disegnaSel(){
   const lista=tutti.filter(c=>(!sel.cat||c.categoria===sel.cat)&&(!sel.pref||c.preferito)&&corrisponde(c,q))
     .sort((a,b)=>!!escluso(a)-!!escluso(b)||sel.inValigia.has(b.id)-sel.inValigia.has(a.id)||!!b.preferito-!!a.preferito||a.nome.localeCompare(b.nome));
   $('grigliaScegli').replaceChildren(...lista.length?lista.map(c=>{const b=bottone('',()=>tocca(c.id));if(sel.scelti.includes(c.id))b.className='bloccato';
-    const i=miniatura(c);b.append(i,c.nome);if(c.preferito)b.append(document.createElement('i'));if(sel.inValigia.has(c.id))b.append(elemento('small','in valigia'));const no=escluso(c);if(no){const t=elemento('small','✕ non con '+no.nome);t.className='no';b.append(t)}return b}):[elemento('p','Nessun capo.')]);
+    const i=miniatura(c);b.append(i,c.nome);if(c.preferito)b.append(document.createElement('i'));if(sel.mostraSedi)b.append(elemento('small',nomeSede(sedeCapo(c.id))));else if(sel.inValigia.has(c.id))b.append(elemento('small','in valigia'));const no=escluso(c);if(no){const t=elemento('small','✕ non con '+no.nome);t.className='no';b.append(t)}return b}):[elemento('p','Nessun capo.')]);
   $('presi').replaceChildren(...sel.multiplo?sel.scelti.map(id=>capi.find(c=>c.id===id)).filter(Boolean).map(c=>{const b=bottone('',()=>tocca(c.id));b.append(miniatura(c),'✕');b.setAttribute('aria-label','Togli '+c.nome);return b}):[]);
   $('fattoScegli').textContent='Fatto ('+sel.scelti.length+')';
 }
@@ -2718,16 +2778,17 @@ $('cercaArmadio').oninput=()=>disegna();
 $('chiudiScegli').onclick=()=>$('scegli').close();
 $('fattoScegli').onclick=()=>{$('scegli').close();sel.fatto(sel.scelti)};
 // --- Editor di un outfit ---
-let selezione={},alSalvataggio=null,ammessoVuoto=false,giaInValigia=new Set(),editorOggi=false;
-function componi(titolo,ids,salva,vuoto=false,inValigia=new Set(),perOggi=false){
+let ambitoEditor=null,selezione={},alSalvataggio=null,ammessoVuoto=false,giaInValigia=new Set(),editorOggi=false;
+function componi(titolo,ids,salva,vuoto=false,inValigia=new Set(),perOggi=false,ambito=null){
   editorOggi=perOggi;
+  ambitoEditor=perOggi?new Set(disponibiliOggi().map(c=>c.id)):ambito;
   selezione=Object.fromEntries(capiDi(ids).map(c=>[posto(c),c.id]));alSalvataggio=salva;ammessoVuoto=vuoto;giaInValigia=inValigia;
   $('titoloComponi').textContent=titolo;disegnaScelta();$('componi').showModal();$('componi').scrollTop=0;
 }
 const scegliAccEditor=()=>{const presi=capiDi(Object.values(selezione)).filter(c=>c.categoria==='Accessori');
-  scegli({titolo:'Accessori',categorie:['Accessori'],multiplo:true,scelti:presi.map(c=>c.id),inValigia:giaInValigia,fatto:ids=>{
+  scegli({titolo:'Accessori',categorie:['Accessori'],multiplo:true,scelti:presi.map(c=>c.id),inValigia:giaInValigia,ammessi:ambitoEditor,mostraSedi:!!ambitoEditor&&!!stato.armadi.length,fatto:ids=>{
     for(const c of presi)delete selezione[posto(c)];for(const c of capiDi(ids))selezione[posto(c)]=c.id;disegnaScelta()}})};
-const cambiaPezzo=cat=>cat==='Accessori'?scegliAccEditor():scegli({titolo:NOME(cat),categorie:[cat],scelti:selezione[cat]?[selezione[cat]]:[],inValigia:giaInValigia,con:Object.values(selezione),fatto:id=>{selezione[cat]=id;
+const cambiaPezzo=cat=>cat==='Accessori'?scegliAccEditor():scegli({titolo:NOME(cat),categorie:[cat],scelti:selezione[cat]?[selezione[cat]]:[],inValigia:giaInValigia,ammessi:ambitoEditor,mostraSedi:!!ambitoEditor&&!!stato.armadi.length,con:Object.values(selezione),fatto:id=>{selezione[cat]=id;
   // abito e top+bottom si escludono
   if(cat==='Abito'){delete selezione.Top;delete selezione.Bottom}else if(cat==='Top'||cat==='Bottom')delete selezione.Abito;disegnaScelta()}});
 function disegnaScelta(){
@@ -2737,24 +2798,20 @@ function disegnaScelta(){
     const cambia=bottone('',()=>cambiaPezzo(c.categoria));cambia.className='cambia';cambia.setAttribute('aria-label','Cambia '+c.nome);cambia.append(miniatura(c),elemento('span',c.nome));
     const x=bottone('',()=>{delete selezione[posto(c)];disegnaScelta()});x.className='via';x.innerHTML=icona('<path d="M6 6l12 12M18 6L6 18"/>');x.setAttribute('aria-label','Togli '+c.nome);
     d.append(cambia,x);griglia.append(d)}
-  for(const k of CATEGORIE.filter(k=>(!editorOggi||k!=='Accessori'&&k!=='Altro')&&(k==='Accessori'||!selezione[k])&&capi.some(c=>c.categoria===k))){const b=bottone('',()=>cambiaPezzo(k));b.className='nuovo';b.innerHTML=icona(ICONE_CAT[k]);b.append(elemento('span','+ '+NOME(k)));griglia.append(b)}
+  for(const k of CATEGORIE.filter(k=>(!editorOggi||k!=='Accessori'&&k!=='Altro')&&(k==='Accessori'||!selezione[k])&&capi.some(c=>c.categoria===k&&(!ambitoEditor||ambitoEditor.has(c.id))))){const b=bottone('',()=>cambiaPezzo(k));b.className='nuovo';b.innerHTML=icona(ICONE_CAT[k]);b.append(elemento('span','+ '+NOME(k)));griglia.append(b)}
   nodi.push(griglia);
   const preferiti=stato.preferiti.map(f=>capiDi(f.ids))
-    .map(l=>editorOggi?l.filter(c=>c.categoria!=='Accessori'&&c.categoria!=='Altro'):l).filter(l=>l.length);
+    .map(l=>editorOggi?l.filter(c=>c.categoria!=='Accessori'&&c.categoria!=='Altro'):l).filter(l=>l.length&&(!ambitoEditor||l.every(c=>ambitoEditor.has(c.id))));
   if(preferiti.length){const d=document.createElement('div');d.className='scelte';
     d.append(...preferiti.map(l=>{const b=bottone('',()=>{selezione=Object.fromEntries(l.map(c=>[posto(c),c.id]));disegnaScelta()});b.append(...l.slice(0,2).map(miniatura));return b}));
     nodi.push(elemento('b','Dagli outfit salvati'),d)}
   $('scelta').replaceChildren(...nodi);
 }
 $('salvaComponi').onclick=async()=>{const ids=Object.values(selezione);
-  if(editorOggi){
+  if(ambitoEditor&&ids.length){
+    if(ids.some(id=>!ambitoEditor.has(id))){alert('Scegli solo capi disponibili.');return}
     if(!completoOggi(selezione)){alert('Scegli scarpe e un abito oppure scarpe, top e pantaloni o gonna.');return}
     if(coppieVietate(ids).length){alert('Due di questi capi sono esclusi dagli abbinamenti. Cambiane uno.');return}
-    const viaggio=!tuttoArmadio&&viaggioIn(quando());
-    if(viaggio){
-      const inValigia=new Set(capiValigia(viaggio).map(c=>c.id));
-      if(ids.some(id=>!inValigia.has(id))){alert('Scegli capi in valigia oppure passa a “Tutto l’armadio”.');return}
-    }
   }
   if(!ids.length&&!ammessoVuoto){alert('Scegli almeno un capo');return}
   if(!ids.length&&!await chiedi('Va bene lasciare questo giorno senza questo outfit?','Va bene'))return;
@@ -2816,9 +2873,9 @@ const sincroScelte=()=>scelteDa.forEach(f=>f());
 // ---- "indietro" del telefono: torna alla schermata prima, o chiude quello che è aperto
 let guardie=0,ignora=false,vistaPrima='vOutfit';
 let percorso=[],tornando=false;
-const armadioFiltrato=()=>filtro!=='Tutti'||soloCuore||soloDimenticati||!$('cercaArmadio').hidden;
+const armadioFiltrato=()=>!!filtroSede||filtro!=='Tutti'||soloCuore||soloDimenticati||!$('cercaArmadio').hidden;
 function armadioPrincipale(){
-  filtro='Tutti';vistaSalvati=soloCuore=soloDimenticati=false;$('cercaArmadio').value='';$('cercaArmadio').hidden=true;
+  filtroSede='';filtro='Tutti';vistaSalvati=soloCuore=soloDimenticati=false;$('cercaArmadio').value='';$('cercaArmadio').hidden=true;
   disegna();scrollTo(0,0);entraDa($('vArmadio'),-1);
 }
 function profondita(){
@@ -2841,7 +2898,7 @@ function indietro(){
   if(vista==='vOutfit'&&!$('pannello').hidden)return void($('pannello').hidden=true);
   if(vista==='vArmadio'&&vistaSalvati)return cambiaRaccolta();
   if(vista==='vArmadio'&&armadioFiltrato())return armadioPrincipale();
-  if(vista==='vValigia'&&bozza){bozza=null;return disegnaValigia()}
+  if(vista==='vValigia'&&bozza){if(bozza.passo===2)bozza.passo=1;else bozza=null;return disegnaValigia()}
   if(vista==='vValigia'&&inUso()){stato.aperta=null;salvaStato();return disegnaValigia()}
   if(vista==='vImpostazioni')return mostraVista(vistaPrima);
   if(vista!=='vOutfit'){const t=percorso.pop()||'vOutfit';tornando=true;mostraVista(t);tornando=false;if(t==='vOutfit')percorso=[];scrollTo(0,0);entraDa($(t),-1);return}
@@ -2871,7 +2928,6 @@ function segui(p,dx){
   const W=$('pagine').clientWidth,fatto=Math.min(1,Math.abs(dx)/W);
   p.da.style.transform='translateX('+dx+'px)';p.a.style.transform='translateX('+(p.verso*W+dx)+'px)';
   $('barra').style.setProperty('--i',p.i+(indice(p.v)-p.i)*fatto);
-  $('aggiungi').hidden=true;
 }
 // prepara la sezione di arrivo accanto a quella che si vede
 function affianca(v){
@@ -2884,7 +2940,7 @@ function concludi(p,arriva){
   for(const el of [p.da,p.a]){el.style.transform='';el.style.top='';el.classList.remove('accanto','pagina')}
   $('barra').classList.remove('segue');
   if(arriva){scrollTo(0,0);mostraVista(p.v,true)}
-  else{p.a.hidden=true;$('barra').style.setProperty('--i',p.i);$('aggiungi').hidden=vista!=='vArmadio'||vistaSalvati}
+  else{p.a.hidden=true;$('barra').style.setProperty('--i',p.i)}
 }
 function accompagna(p,arriva){
   const da=p.dx,a=arriva?-p.verso*$('pagine').clientWidth:0,ms=arriva?260:180,t0=performance.now();
@@ -2955,7 +3011,7 @@ function ingrandisci(img){
   $('capoDlg').style.animation='none';
   requestAnimationFrame(()=>volo(dest.src,da,dest.getBoundingClientRect(),()=>dest.style.visibility=''));
 }
-$('capoDlg').addEventListener('close',()=>{const o=origineCapo,dest=$('capoDlg').querySelector('.capo-foto img');origineCapo=null;
+$('capoDlg').addEventListener('close',()=>{if($('armadiDlg').open)apriArmadi();const o=origineCapo,dest=$('capoDlg').querySelector('.capo-foto img');origineCapo=null;
   if(!o||!o.isConnected||!dest)return;const a=o.getBoundingClientRect();if(a.width)volo(o.src,dest.getBoundingClientRect(),a)});
 // ---- chiusure utili
 // niente menu del browser (copia, scarica immagine) quando si tiene premuto

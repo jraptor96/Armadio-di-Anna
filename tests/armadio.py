@@ -39,6 +39,13 @@ def verifica(browser, url, larghezza, altezza):
     assert page.inner_text('#filtri small') == '11'
     assert page.inner_text('#titoloArmadio h1') == 'Armadio'
     assert page.inner_text('#cambiaRaccolta') == 'Salvati'
+    # Variante A. Salvati tra gli strumenti, Aggiungi accanto al titolo.
+    assert page.evaluate('''() => {
+        const centro = id => {const r=$(id).getBoundingClientRect();return r.top+r.height/2};
+        return Math.abs(centro('cambiaRaccolta')-centro('apriCerca'))<2 &&
+          Math.abs(centro('aggiungi')-centro('titoloArmadio'))<2 &&
+          $('cambiaRaccolta').getBoundingClientRect().bottom <= $('titoloArmadio').getBoundingClientRect().top;
+    }''')
     tap('#cambiaRaccolta')
     assert page.inner_text('#titoloArmadio h1') == 'Salvati'
     assert page.inner_text('#cambiaRaccolta') == 'Armadio'

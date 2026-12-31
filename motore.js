@@ -80,11 +80,12 @@ const MotoreOggi = (() => {
     return {coppia,compatibili,ammesso};
   }
 
-  function proponi({disponibili, stili, fissi, stato, giorno, colori, strati, recenti = [], accessori = []}) {
+  function proponi({disponibili, stili, fissi, stato, giorno, colori, strati, recenti = [], accessori = [], ieriInViaggio = [], conSoprabito = false}) {
     const perId = new Map(disponibili.map(c => [c.id, c]));
     const validi = disponibili.filter(c => ruoli.includes(c.categoria) &&
       (!fissi[c.categoria] || fissi[c.categoria].id === c.id));
     const obbligatori = Object.keys(fissi);
+    if (conSoprabito) obbligatori.push('Giacca');
     const bocciati = new Set(stato.bocciati);
     const {coppia,compatibili} = abbinamenti(stato,colori);
 
@@ -99,7 +100,7 @@ const MotoreOggi = (() => {
     }
     const salvati = new Set(stato.preferiti.map(f => ricorda(f.ids)));
     const ieri = new Date(Date.parse(giorno) - 86400000).toISOString().slice(0,10);
-    const indossati = new Set((stato.diario[ieri] || []).flat());
+    const indossati = new Set([...(stato.diario[ieri] || []).flat(), ...ieriInViaggio]);
     for (const voci of Object.values(stato.diario)) for (const ids of voci) ricorda(ids);
     const daCambiare = c => ['Top','Abito','Maglia'].includes(c.categoria) &&
       !fissi[c.categoria] && (indossati.has(c.id) || stato.indossati[c.id] === ieri);
