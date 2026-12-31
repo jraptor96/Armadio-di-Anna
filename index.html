@@ -194,30 +194,35 @@ body.oggi #acc{background:var(--carta)}
 
 /* Armadio */
 #vArmadio{--serif:Georgia,'Times New Roman',serif;--muto:#695955;max-width:480px;margin:auto;padding-bottom:24px}
-#vArmadio :where(.testata,#subArmadio,#ripiani,#griglia,#filtri,#salvati .pezzi) button,
+#vArmadio :where(.testata,#ripiani,#griglia,#filtri,#salvati .pezzi) button,
 #vArmadio>.ingranaggio,#vArmadio #aggiungi{
   min-height:44px;background:none;color:var(--inchiostro);border:none;box-shadow:none;padding:0;border-radius:0
 }
 #vArmadio button:focus-visible,#capoDlg button:focus-visible{outline:2px solid var(--vino);outline-offset:-2px}
 .testata{display:flex;align-items:center;padding-right:44px;height:45px;border-bottom:1px solid var(--filo)}
-#conteggioArmadio{margin-right:auto;font-size:14px;font-variant-numeric:tabular-nums}
+#conteggioArmadio{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #vArmadio .testata button,#vArmadio>.ingranaggio{height:44px;width:44px;color:var(--vino);top:0}
 #vArmadio .testata button.acceso{background:#f7edef;border-radius:8px}
-#titoloArmadio,#subArmadio{display:flex;align-items:baseline;gap:12px}
+#vArmadio #cambiaRaccolta{display:flex;align-items:center;gap:6px;margin-right:auto;width:auto;font-size:15px}
+#cambiaRaccolta svg{width:18px;stroke-width:1.55}
 #titoloArmadio{
-  justify-content:space-between;padding:10px 16px;margin-inline:-16px;
+  display:flex;align-items:center;gap:12px;justify-content:space-between;padding:11px 16px;margin-inline:-16px;
   position:sticky;top:0;background:var(--carta);z-index:1
 }
 #titoloArmadio:before{content:'';position:absolute;inset:auto 0 100%;height:env(safe-area-inset-top);background:var(--carta)}
 body.armadio #titoloArmadio{top:env(safe-area-inset-top)}
 #vArmadio .tessera{scroll-margin:calc(88px + env(safe-area-inset-top)) 4px calc(88px + env(safe-area-inset-bottom))}
-#subArmadio button{font:18px var(--serif);color:var(--muto)}
-#subArmadio button.primary{font:normal clamp(38px,11.6vw,52px)/1.1 var(--serif);color:var(--inchiostro);letter-spacing:-.04em}
-#vArmadio #aggiungi{display:flex;align-items:center;gap:5px;color:var(--vino);font-size:15px;align-self:center}
-#aggiungi svg{width:20px;height:20px}
+#titoloArmadio h1{margin:0;font:normal clamp(40px,12vw,52px)/1.13 var(--serif);letter-spacing:-.04em}
+#vArmadio #aggiungi{display:flex;align-items:center;gap:3px;color:var(--vino);font-size:15px;font-weight:500}
+#aggiungi svg{width:20px;height:20px;stroke-width:1.55}
 #cercaArmadio{margin:0 0 12px;border:1px solid var(--filo);border-radius:8px}
 #cercaArmadio:focus{outline-color:var(--vino)}
-#vArmadio #filtri{display:flex;align-items:center;overflow-x:auto;gap:20px;padding:0;margin:0;border-block:1px solid var(--filo);scrollbar-width:none}
+#vArmadio #filtri{
+  display:flex;align-items:center;overflow-x:auto;gap:20px;padding:0 22px 0 0;margin:0;border-block:1px solid var(--filo);scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 23px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 23px),transparent)
+}
+#filtri small{font-size:.92em;font-weight:400;margin-left:5px;font-variant-numeric:tabular-nums}
 #filtri button{flex:none;font-size:14px;color:var(--muto);white-space:nowrap}
 #filtri button.scelto{color:var(--vino);font-weight:600;box-shadow:inset 0 -2px var(--vino)}
 #filtriArm button{min-height:44px;color:var(--vino);background:#f7edef;padding:0 10px;font-size:14px;border:0;box-shadow:none}
@@ -244,9 +249,6 @@ body.armadio #titoloArmadio{top:env(safe-area-inset-top)}
 #salvati .riga button{border:0;box-shadow:none;border-radius:8px}
 #salvati .riga button.primary{background:var(--vino)}
 @media(max-width:365px){
-  #titoloArmadio,#subArmadio{gap:8px}
-  #subArmadio button.primary{font-size:35px}
-  #subArmadio button{font-size:17px}
   #vArmadio #aggiungi{font-size:14px;gap:2px}
 }
 
@@ -691,11 +693,15 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 <main id="pagine">
 <section id="vArmadio" hidden><button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <header class="testata">
+  <button id="cambiaRaccolta" aria-label="Outfit salvati">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>
+    <span>Salvati</span>
+  </button>
   <span id="conteggioArmadio" role="status"></span>
   <button id="apriCerca" class="tondo nudo" aria-label="Cerca"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="apriFiltriArm" class="tondo nudo" aria-label="Filtri"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></button>
 </header>
 <div id="titoloArmadio">
-  <div id="subArmadio"><button data-p="">Armadio</button><button data-p="1">Salvati</button></div>
+  <h1 id="nomeRaccolta">Armadio</h1>
   <button hidden id="aggiungi" aria-label="Aggiungi capo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Aggiungi</button>
 </div>
 <div id="capiBox">
@@ -908,7 +914,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.41';
+const VERSIONE='0.42';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -960,11 +966,11 @@ function disegna(){
   const posizioni=new Map([...$('ripiani').querySelectorAll('.ripiano')].map(r=>[r.dataset.tipo,r.scrollLeft]));
   const conta=n=>$('conteggioArmadio').textContent=n+(n===1?' capo':' capi');
   const piatta=filtro!=='Tutti'||q||soloCuore||soloDimenticati;
-  for(const b of $('subArmadio').children){
-    const scelto=!!b.dataset.p===vistaSalvati;
-    b.classList.toggle('primary',scelto);b.setAttribute('aria-pressed',scelto);
-  }
-  conta(capi.length);
+  $('nomeRaccolta').textContent=vistaSalvati?'Salvati':'Armadio';
+  const cambio=$('cambiaRaccolta');
+  cambio.querySelector('span').textContent=vistaSalvati?'Armadio':'Salvati';
+  cambio.setAttribute('aria-label',vistaSalvati?'Torna all’armadio':'Outfit salvati');
+  cambio.querySelector('path').setAttribute('d',vistaSalvati?'M15 5l-7 7 7 7':'M6 3.5h12v17l-6-4-6 4z');
   $('capiBox').hidden=vistaSalvati;$('salvati').hidden=!vistaSalvati;
   $('apriCerca').hidden=$('apriFiltriArm').hidden=vistaSalvati;$('aggiungi').hidden=vistaSalvati||vista!=='vArmadio';
   if(vistaSalvati){
@@ -979,6 +985,7 @@ function disegna(){
   const prima=$('filtri').scrollLeft;
   $('filtri').replaceChildren(...['Tutti',...Object.keys(RIPIANI).filter(c=>c===filtro||capi.some(x=>x.categoria===c))].map(c=>{
     const b=bottone(RIPIANI[c]||c,()=>{filtro=c;disegna()});
+    if(c==='Tutti')b.append(elemento('small',capi.length));
     b.dataset.tipo=c;b.classList.toggle('scelto',c===filtro);b.setAttribute('aria-pressed',c===filtro);
     return b;
   }));
@@ -986,7 +993,7 @@ function disegna(){
   riga.scrollLeft=prima;
   if(riga.clientWidth){
     const {left,right}=scelto.getBoundingClientRect(),box=riga.getBoundingClientRect();
-    if(left<box.left||right>box.right)riga.scrollLeft+=(left+right-box.left-box.right)/2;
+    if(left<box.left||right>box.right-22)riga.scrollLeft+=(left+right-box.left-box.right)/2;
   }
   const attivo=(t,f)=>{const b=bottone(t+'  ✕',()=>{f();disegna()});b.className='primary';return b};
   $('filtriArm').replaceChildren(...[soloCuore&&attivo('Preferiti',()=>soloCuore=false),soloDimenticati&&attivo('Non messi da un mese',()=>soloDimenticati=false)].filter(Boolean));
@@ -1001,6 +1008,7 @@ function disegna(){
       $('griglia').append(vuoto);
     }
   }else{
+    conta(capi.length);
     $('ripiani').replaceChildren(...Object.keys(RIPIANI).flatMap(cat=>{
       const l=capi.filter(c=>c.categoria===cat);if(!l.length)return [];
       const testa=bottone('',()=>{filtro=cat;disegna();scrollTo(0,0)});testa.className='ripiano-testa';
@@ -1120,7 +1128,11 @@ function disegnaCapo(c){
 }
 let vistaSalvati=false,soloCuore=false,soloDimenticati=false;
 const dimenticato=c=>!stato.indossati[c.id]||Date.now()-new Date(stato.indossati[c.id])>30*864e5;
-for(const b of $('subArmadio').children)b.onclick=()=>{vistaSalvati=!!b.dataset.p;disegna()};
+function cambiaRaccolta(){
+  vistaSalvati=!vistaSalvati;
+  disegna();scrollTo(0,0);
+}
+$('cambiaRaccolta').onclick=cambiaRaccolta;
 // La scheda distingue il capo corrente dalle foto ancora da catalogare.
 const campoCapo=$('campoCapo');
 const tipoCapo={
@@ -2566,7 +2578,7 @@ const sincroScelte=()=>scelteDa.forEach(f=>f());
 // ---- "indietro" del telefono: torna alla schermata prima, o chiude quello che è aperto
 let guardie=0,ignora=false,vistaPrima='vOutfit';
 let percorso=[],tornando=false;
-const sottoArmadio=()=>filtro!=='Tutti'||vistaSalvati||soloCuore||soloDimenticati||!$('cercaArmadio').hidden;
+const armadioFiltrato=()=>filtro!=='Tutti'||soloCuore||soloDimenticati||!$('cercaArmadio').hidden;
 function armadioPrincipale(){
   filtro='Tutti';vistaSalvati=soloCuore=soloDimenticati=false;$('cercaArmadio').value='';$('cercaArmadio').hidden=true;
   disegna();scrollTo(0,0);entraDa($('vArmadio'),-1);
@@ -2576,7 +2588,7 @@ function profondita(){
   if(vista==='vCalendario')n++;
   else if(vista==='vImpostazioni')n+=1+percorso.length+(vistaPrima==='vCalendario'?1:0);
   else{n+=percorso.length;if(vista!=='vOutfit'&&!percorso.length)n++}
-  if(vista==='vArmadio'&&sottoArmadio())n++;
+  if(vista==='vArmadio')n+=Number(armadioFiltrato())+Number(vistaSalvati);
   if(vista==='vValigia'&&(bozza||inUso()))n++;
   return n;
 }
@@ -2590,7 +2602,8 @@ function indietro(){
   if(!$('bolla').hidden)return chiudiBolla();
   const d=cima();if(d===$('scheda'))return esciScheda();if(d)return d.close();
   if(vista==='vOutfit'&&!$('pannello').hidden)return void($('pannello').hidden=true);
-  if(vista==='vArmadio'&&sottoArmadio())return armadioPrincipale();
+  if(vista==='vArmadio'&&vistaSalvati)return cambiaRaccolta();
+  if(vista==='vArmadio'&&armadioFiltrato())return armadioPrincipale();
   if(vista==='vValigia'&&bozza){bozza=null;return disegnaValigia()}
   if(vista==='vValigia'&&inUso()){stato.aperta=null;salvaStato();return disegnaValigia()}
   if(vista==='vImpostazioni')return mostraVista(vistaPrima);

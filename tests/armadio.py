@@ -36,16 +36,30 @@ def verifica(browser, url, larghezza, altezza):
     assert page.inner_text('#conteggioArmadio') == '11 capi'
     assert page.evaluate("""$('titoloArmadio').scrollWidth <= $('titoloArmadio').clientWidth
         && $('aggiungi').getBoundingClientRect().right<=innerWidth""")
-    tap('#subArmadio button:last-child')
+    assert page.inner_text('#filtri small') == '11'
+    assert page.inner_text('#titoloArmadio h1') == 'Armadio'
+    assert page.inner_text('#cambiaRaccolta') == 'Salvati'
+    tap('#cambiaRaccolta')
+    assert page.inner_text('#titoloArmadio h1') == 'Salvati'
+    assert page.inner_text('#cambiaRaccolta') == 'Armadio'
     assert page.is_visible('#salvati .scheda-outfit') and page.is_hidden('#aggiungi')
-    tap('#subArmadio button:first-child')
+    tap('#cambiaRaccolta')
     tap('#apriCerca')
     page.fill('#cercaArmadio', 'blu soprabito')
+    assert page.inner_text('#griglia') == 'Trench'
+    tap('#cambiaRaccolta')
+    tap('#cambiaRaccolta')
+    assert page.input_value('#cercaArmadio') == 'blu soprabito'
     assert page.inner_text('#griglia') == 'Trench'
     page.fill('#cercaArmadio', 'nessun risultato')
     tap('#griglia .nessunRisultato button')
     assert page.is_visible('#ripiani') and page.is_hidden('#cercaArmadio')
     tap('#filtri [data-tipo="Top"]')
+    tap('#cambiaRaccolta')
+    page.wait_for_function('guardie===profondita() && !ignora')
+    page.evaluate('history.back()')
+    page.wait_for_selector('#griglia [data-id="t0"]')
+    assert page.get_attribute('#filtri [data-tipo="Top"]','aria-pressed') == 'true'
     tap('#griglia [data-id="t0"]')
     tap('#capoDlg [aria-label="Preferito"]')
     page.wait_for_selector('#capoDlg [aria-pressed=true]')
@@ -72,6 +86,7 @@ def verifica(browser, url, larghezza, altezza):
       return r.top>=0 && r.bottom<=$('barra').getBoundingClientRect().top && r.height>0;
     }""")
     assert page.inner_text('#conteggioArmadio') == '12 capi'
+    assert page.inner_text('#filtri small') == '12'
     assert not errori, errori
     page.close()
 

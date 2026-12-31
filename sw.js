@@ -1,4 +1,4 @@
-const CACHE='armadio-v41';
+const CACHE='armadio-v42';
 const FILE=['./','index.html','manifest.json','icon.png','icon-maskable.png'];
 // scarica sempre copie fresche, non quelle tenute da parte dal browser
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILE.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
