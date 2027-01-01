@@ -80,6 +80,7 @@ def verifica(browser, url, larghezza, altezza):
 
     # Il filtro Top escluderebbe il nuovo paio di scarpe.
     tap('#aggiungi')
+    assert page.input_value('#categoria') == 'Top'
     tap('#tipiCapo [data-valore="Scarpe"]')
     tap('#colori label[title="Rosso"]')
     tap('#stili label:first-of-type')

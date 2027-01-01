@@ -22,8 +22,10 @@ def verifica(browser, url):
     tap('#aggiungi')
     assert page.is_visible('#nome') and not page.is_visible('#campoCapo')
     assert page.get_attribute('#nome', 'placeholder') == 'Facoltativo'
+    assert page.evaluate('''$('stagioniCapo').getBoundingClientRect().bottom <=
+        document.querySelector('.salvaRiga').getBoundingClientRect().top''')
     tap('#salva')
-    assert page.inner_text('#mancanti') == 'Scegli tipo, colore e stile.'
+    assert page.inner_text('#mancanti') == 'Scegli categoria, colore e stile.'
     assert not page.locator('#foto').is_visible()
 
     def scegli_tipo(k):
@@ -68,7 +70,6 @@ def verifica(browser, url):
     tap('#stili label:nth-of-type(2)')
     tap('#stagioniCapo button:last-child')
     assert page.get_attribute('#nome', 'placeholder') == 'Maglieria bordeaux'
-    tap('#sottotipi [data-valore="Cardigan"]')
     page.fill('#nome', 'Cardigan a righe')
     page.press('#nome', 'Enter')
     assert page.is_visible('#scheda') and not leggi()
@@ -94,7 +95,7 @@ def verifica(browser, url):
     primo, = leggi()
     assert primo['nome'] == 'Cardigan a righe' and primo['preferito']
     assert primo['colore'] == 'Bordeaux' and primo['categoria'] == 'Maglia'
-    assert primo['sottotipo'] == 'Cardigan' and not page.is_visible('#sottotipi')
+    assert 'sottotipo' not in primo
     assert primo['immagine'].startswith('data:image/')
     assert page.input_value('#categoria') == ''
     assert page.input_value('#nome') == '' and not page.is_checked('#preferito')
@@ -106,7 +107,7 @@ def verifica(browser, url):
     assert page.inner_text('#salva') == 'Salva capo'
     scegli_tipo('Giacca')
     nome_auto = page.get_attribute('#nome', 'placeholder')
-    assert nome_auto.startswith('Soprabito ') and not page.evaluate('sottotipo')
+    assert nome_auto.startswith('Soprabito ')
     tap('#salva')
     page.wait_for_selector('#scheda', state='hidden')
     assert len(leggi()) == 2 and any(c["nome"] == nome_auto for c in leggi())
@@ -152,7 +153,7 @@ def verifica(browser, url):
     page.close()
 
 
-def verifica_tipi(browser, url):
+def verifica_categorie(browser, url):
     page = browser.new_page(viewport=dict(width=320, height=568), has_touch=True, is_mobile=True)
     page.route('https://**', lambda route: route.abort())
     page.set_default_timeout(6000)
@@ -162,56 +163,44 @@ def verifica_tipi(browser, url):
     def categoria(k):
         tap(f'#tipiCapo [data-valore="{k}"]')
 
-    def scegli(k):
-        tap(f'#sottotipi [data-valore="{k}"]')
-
     def salva():
         tap('#salva')
         page.wait_for_selector('#scheda', state='hidden')
         page.wait_for_function('!ignora && guardie===profondita()')
 
     tap('#aggiungi')
-    categoria('Top')
-    scegli('Maglione')
-    categoria('Maglia')
-    assert not page.evaluate('sottotipo')
-    scegli('Maglione')
-    scegli('Maglione')
-    assert not page.evaluate('sottotipo')
-    categoria('Giacca')
-    assert not page.locator('#sottotipi [data-valore="Maglione"]').count()
-    categoria('Bottom')
-    tap('#colori label[title="Jeans"]')
-    scegli('Jeans')
-    assert page.get_attribute('#nome', 'placeholder') == 'Jeans'
-    scegli('Gonna')
+    for k in ('Top', 'Maglia', 'Giacca', 'Bottom'):
+        categoria(k)
+        assert page.input_value('#categoria') == k
+        assert page.locator('#tipiCapo [aria-pressed=true]').count() == 1
+        assert not page.locator('#sottotipi').count()
     tap('#colori label[title="Nero"]')
-    assert page.get_attribute('#nome', 'placeholder') == 'Gonna nera'
+    assert page.get_attribute('#nome', 'placeholder') == 'Pantaloni e gonne · Nero'
     tap('#stili label:first-of-type')
     page.fill('#nome', 'La mia preferita')
     salva()
+    # Simula un capo della prova 0.49 senza cambiare l'archivio dell'utente.
+    page.evaluate("tx('readwrite',s=>s.put({...capi[0],sottotipo:'Gonna'}))")
     page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
     page.context.set_offline(True)
     page.reload()
     page.wait_for_function('capi.length===1')
     tap('[data-v="vArmadio"]')
-    tap('#apriCerca')
-    page.fill('#cercaArmadio', 'gonna')
-    assert page.locator('#griglia .tessera').count() == 1
+    tap('#filtri [data-tipo="Bottom"]')
+    tap('#aggiungi')
+    assert page.input_value('#categoria') == 'Bottom'
+    tap('#chiudi')
+    page.wait_for_selector('#scheda', state='hidden')
     page.evaluate('modifica(capi[0])')
-    assert page.inner_text('#sottotipi [aria-pressed=true]') == 'Gonna'
     assert page.input_value('#nome') == 'La mia preferita'
-    categoria('Giacca')
-    scegli('Parka')
+    assert page.input_value('#categoria') == 'Bottom'
+    assert not page.locator('#sottotipi').count()
+    tap('#colori label[title="Blu"]')
     salva()
-    page.evaluate('modifica(capi[0])')
-    assert page.eval_on_selector('#sottotipi [aria-pressed=true]', """b=>{
-      const r=b.getBoundingClientRect(), box=b.parentElement.getBoundingClientRect();
-      return b.textContent==='Parka' && r.left>=box.left && r.right<=box.right+1;
-    }""")
-    scegli('Parka')
-    salva()
-    assert page.evaluate("!capi[0].sottotipo && capi[0].nome==='La mia preferita'")
+    assert page.evaluate("capi[0].colore==='Blu' && capi[0].nome==='La mia preferita'")
+    tap('#filtri [data-tipo="Tutti"]')
+    tap('#aggiungi')
+    assert page.input_value('#categoria') == ''
     page.close()
 
 
@@ -222,7 +211,7 @@ if __name__ == '__main__':
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=which('chromium'))
         verifica(browser, f'http://127.0.0.1:{server.server_port}/')
-        verifica_tipi(browser, f'http://127.0.0.1:{server.server_port}/')
-        print('OK caricamento e tipi di capo')
+        verifica_categorie(browser, f'http://127.0.0.1:{server.server_port}/')
+        print('OK caricamento e categorie')
         browser.close()
         server.shutdown()
