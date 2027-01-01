@@ -1,15 +1,22 @@
 # L’Armadio di Anna · Note del progetto
 
+## Riprendere il lavoro in una nuova sessione
+
+1. Aprire il repository `jraptor96/Armadio-di-Anna` e selezionare il ramo [sviluppo](https://github.com/jraptor96/Armadio-di-Anna/tree/sviluppo). Il ramo `main` serve l’app pubblica e le prove condivise.
+2. Leggere [PRODUCT.md](PRODUCT.md) e queste note. Per il design usare [Impeccable](.agents/skills/impeccable/SKILL.md). Chiedere conferma per le decisioni importanti.
+3. Controllare la versione in `index.html`. Il motore condiviso è in `motore.js` e la pianificazione dei viaggi in `viaggi.js`. I test in `tests/` usano Playwright con profili temporanei.
+4. Conservare il campione originale in `valuta/`. Il generatore `tests/campione.py` riscrive `valuta/look.json` quando viene eseguito come programma. Per confrontare una nuova prova, usare una copia separata.
+
 ## Stato alla versione 0.58
 
 | Ambiente | Versione | Contenuto |
 | --- | --- | --- |
-| Sviluppo locale, ramo `work` | 0.58 · `23a45b5` | Motore aggiornato dopo la prova di Anna. Le modifiche sono locali. |
+| Ramo GitHub `sviluppo` | 0.58 · codice `23a45b5` | Motore aggiornato dopo la prova di Anna. Il salvataggio su questo ramo lascia invariata l’app pubblica. |
 | [App pubblica](https://jraptor96.github.io/Armadio-di-Anna/) | 0.35 | Prima versione dell’app. |
 | [Demo pubblica](https://jraptor96.github.io/Armadio-di-Anna/prova/) | 0.54 | Catalogo dimostrativo di 55 capi. |
 | [Prova dei dieci look](https://jraptor96.github.io/Armadio-di-Anna/valuta/) | 0.54 | Campione originale, separato dall’armadio personale. Le risposte restano nel browser e il riepilogo è copiabile. |
 
-La [scheda prodotto](PRODUCT.md) raccoglie i principi e i flussi principali. La revisione della 0.35 documenta il punto di partenza. I collegamenti pubblici sono rimasti invariati dopo la prova.
+La [scheda prodotto](PRODUCT.md) raccoglie i principi e i flussi principali. La [revisione della 0.35](REVISIONE.md) documenta il punto di partenza. I collegamenti pubblici sono rimasti invariati dopo la prova.
 
 ## Risposte di Anna alla prova 0.54
 
