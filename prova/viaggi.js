@@ -81,8 +81,8 @@ async function spostaCapi(ids,dove){
 }
 
 // Lo stesso motore di Oggi, con i giorni già pianificati come contesto.
-// Nessun punteggio dipende dal numero di capi in valigia o dalla sede.
-function proposteViaggio(v,stile,n,altre=[],escludi=[]){
+// Il numero di capi da portare non influisce sulla scelta.
+function proposteViaggio(v,stile,n,altre=[],escludi=[],prioritaPiano){
   const o=v.opzioni||v,giorno=sposta(v.inizio||oggi(),n);
   const stagione=climaGiorno(luogoMeta(v),giorno,o.stagione||'Auto').stagione;
   const meteo=!o.stagione||o.stagione==='Auto'?previsione(luogoMeta(v),giorno):null;
@@ -110,7 +110,7 @@ function proposteViaggio(v,stile,n,altre=[],escludi=[]){
   const esclusi=escludi.filter(id=>!accessori.includes(id));
   const dati=esclusi.length?{...stato,bocciati:[...stato.bocciati,firma(esclusi)]}:stato;
   const lista=MotoreOggi.proponi({disponibili,archivio:capi,stili:[stile],fissi:{},stato:dati,giorno,
-    colori:coloriOggi,strati,recenti,accessori,ieriInViaggio:ieri,conSoprabito:giacca==='si'});
+    colori:coloriOggi,strati,recenti,accessori,ieriInViaggio:ieri,conSoprabito:giacca==='si',prioritaPiano});
   return lista.map(idsDi);
 }
 function altraProposta(v,x,n){
@@ -118,16 +118,42 @@ function altraProposta(v,x,n){
   const accessori=capiDi(x.ids).filter(c=>c.categoria==='Accessori').map(c=>c.id);
   return proposteViaggio(v,x.stile,n,altre,x.ids).find(ids=>!coppieVietate([...ids,...accessori]).length);
 }
+// Un giorno con le stesse occasioni può avere un guardaroba diverso.
+// La scelta esplicita vale solo per la tratta su cui è stata fatta.
+function mantieniOutfit(w,prima){
+  if(!prima)return false;
+  if(w.mantieni!=null)return w.mantieni;
+  const meta=Object.hasOwn(prima,'destinazione')?prima.destinazione:destinazioneDi(prima);
+  return partenzaDi(w)===partenzaDi(prima)&&destinazioneDi(w)===meta;
+}
 function pianoViaggio(w,prima){
   const disponibili=new Set(disponibiliPer(w).map(c=>c.id));
-  const precedenti=prima&&w.mantieni&&prima.inizio?prima.giorni.map((x,i)=>({
+  const mantieni=mantieniOutfit(w,prima);
+  const precedenti=prima?.inizio?prima.giorni.map((x,i)=>({
     ...x,ids:[...x.ids],n:giorniTra(w.inizio,sposta(prima.inizio,nGiorno(x,i)))-1
-  })).filter(x=>x.n>=0&&x.n<w.stili.length&&x.ids.length&&x.ids.every(id=>disponibili.has(id))&&!coppieVietate(x.ids).length):[];
-  const giorni=precedenti.filter(x=>x.stile==='Extra'||w.stili[x.n].includes(x.stile));
+  })).filter(x=>x.n>=0&&x.n<w.stili.length&&x.ids.length):[];
+  // Un outfit extra è stato composto a mano e non ha un'occasione da rigenerare.
+  const giorni=precedenti.filter(x=>(x.stile==='Extra'||(mantieni&&w.stili[x.n].includes(x.stile)))&&
+    x.ids.every(id=>disponibili.has(id))&&!coppieVietate(x.ids).length);
+  const locali=new Set(inSede(destinazioneDi(w)).map(c=>c.id));
+  const misto=ids=>ids.some(id=>locali.has(id))&&ids.some(id=>!locali.has(id));
+  const base=ids=>firma(senzaAcc(capiDi(ids)).map(c=>c.id));
+  const usati=new Set(giorni.map(g=>base(g.ids)));
+  let cercaMisto=locali.size>0&&!giorni.some(g=>misto(g.ids));
   for(const [n,stili] of w.stili.entries())for(const stile of stili){
     if(giorni.some(g=>g.n===n&&g.stile===stile))continue;
-    const lista=proposteViaggio(w,stile,n,giorni);
-    const ids=lista.find(ids=>!giorni.some(g=>g.n===n&&firma(g.ids)===firma(ids)))||lista[0]||[];
+    const primaVoce=precedenti.find(g=>g.n===n&&g.stile===stile);
+    const vecchio=primaVoce&&base(primaVoce.ids);
+    // Il vecchio look resta un ripiego se non esistono alternative valide.
+    // Basta una combinazione mista per viaggio, senza vincoli sulla valigia.
+    const priorita=(ids,id)=>{
+      if(id===vecchio)return -1;
+      if(cercaMisto&&misto(ids))return 2;
+      return usati.has(id)?0:1;
+    };
+    const ids=proposteViaggio(w,stile,n,giorni,[],priorita)[0]||[];
+    if(misto(ids))cercaMisto=false;
+    usati.add(firma(ids));
     giorni.push({n,stile,ids});
   }
   return giorni.sort((a,b)=>a.n-b.n);
@@ -253,6 +279,9 @@ async function preparaDestinazione(w,bottoneAvanti,continua){
       w.destinazione=a.id;w.citta=a.nome;
       if(luogo&&!a.luogo&&a.id!==CASA){a.luogo=luogo;salvaStato()}
     }
+    const tratta=JSON.stringify([w.partenza,w.destinazione]);
+    if(w.tratta!==tratta)delete w.mantieni;
+    w.tratta=tratta;
     continua();
     if(luogo&&w.inizio<=sposta(oggi(),7)&&w.fine>=oggi())aggiornaMeteo(luogo);
   }
@@ -496,6 +525,9 @@ function opzioniViaggio(w){
     limiti,
     opzione('Top e abiti','maxTop',[['0','Auto'],...[1,2].map(giorni)]),
     opzione('Pantaloni e gonne','maxBottom',[['0','Auto'],...[1,2,3,5].map(giorni)]));
-  if(w.id)d.append(ingresso('Mantieni gli outfit dei giorni invariati','checkbox',w.mantieni,x=>w.mantieni=x));
+  if(w.id)d.append(ingresso('Ricalcola anche i giorni invariati','checkbox',!mantieniOutfit(w,inUso()),x=>{
+    delete w.mantieni;
+    if(x===mantieniOutfit(w,inUso()))w.mantieni=!x;
+  }));
   return d;
 }
