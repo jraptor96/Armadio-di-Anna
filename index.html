@@ -1073,7 +1073,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.54';
+const VERSIONE='0.55';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1732,22 +1732,75 @@ async function esporta(){stato.ultimoBackup=Date.now();salvaStato();const a=docu
   a.href=URL.createObjectURL(new Blob([JSON.stringify({capi,stato,foto})],{type:'application/json'}));
   a.download='armadio-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 $('esporta').onclick=esporta;
-$('importa').onchange=async e=>{const f=e.target.files[0];if(!f)return;
-  let fase='lettura del file',info=f.name+', '+f.size+' byte';
-  try{const testo=(await f.text()).replace(/^\uFEFF/,'');
-    fase='formato JSON';info+=', inizia con: '+testo.slice(0,30);
-    const d=JSON.parse(testo);
-    fase='controllo dei capi';
-    if(!Array.isArray(d.capi)||!d.capi.every(c=>c&&typeof c.id==='string'&&typeof c.nome==='string'))throw new Error('elenco dei capi mancante o incompleto');
-    if(capi.length&&!await chiedi('Importare il file?\n\nOutfit salvati, calendario e viaggi di questo telefono vengono sostituiti con quelli del file. I capi si aggiungono.','Importa')){e.target.value='';return}
-    fase='salvataggio';
-    if(!db)throw new Error("archivio non aperto: chiudi tutte le schede dell'app e riaprila");
-    await tx('readwrite',s=>{d.capi.forEach(c=>s.put(norm(c)))});
-    if(d.foto?.length)await tx('readwrite',s=>{d.foto.filter(f=>f&&String(f.id).startsWith('foto:')).forEach(f=>s.put(f))},'dati');
-    if(d.stato)await tx('readwrite',s=>s.put({...vuotoStato(),...d.stato,id:'stato'}),'dati');
-    fase='visualizzazione';await carica();alert('Importati '+d.capi.length+' capi')}
-  catch(err){alert('Importazione fallita (v'+VERSIONE+')\nFase: '+fase+'\n'+(err&&err.name)+': '+(err&&err.message)+'\n'+info)}
-  e.target.value=''};
+// I file più vecchi possono contenere i soli capi o usare "stile" al singolare.
+function preparaBackup(d){
+  const oggetto=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  const testo=x=>typeof x==='string'&&x.length>0;
+  const lista=(l,valida)=>Array.isArray(l)&&l.every(valida);
+  const ids=l=>lista(l,testo);
+  const unici=l=>new Set(l.map(x=>x.id)).size===l.length;
+  const conCapi=x=>oggetto(x)&&ids(x.ids);
+  const verifica=(ok,sezione)=>{if(!ok)throw Error('Dati mancanti o non validi. Controlla '+sezione+'.')};
+  verifica(oggetto(d)&&lista(d.capi,c=>oggetto(c)&&testo(c.id)&&typeof c.nome==='string'&&
+    testo(c.categoria)&&(c.stili===undefined||ids(c.stili)))&&unici(d.capi),'i capi');
+  const foto=d.foto===undefined?[]:d.foto;
+  verifica(lista(foto,f=>oggetto(f)&&testo(f.id)&&f.id.startsWith('foto:')&&testo(f.immagine))&&unici(foto),'le foto');
+  const capi=d.capi.map(norm);
+  if(d.stato===undefined){
+    verifica(!foto.length,'il calendario delle foto');
+    return {capi,foto};
+  }
+  verifica(oggetto(d.stato)&&Object.keys(vuotoStato()).some(k=>k!=='id'&&Object.hasOwn(d.stato,k)),'il contenuto del backup');
+  const stato={...vuotoStato(),...d.stato,id:'stato'};
+  verifica(lista(stato.armadi,a=>conCapi(a)&&testo(a.id)&&testo(a.nome))&&unici(stato.armadi),'gli armadi');
+  const viaggio=v=>oggetto(v)&&lista(v.giorni,conCapi)&&ids(v.obbligati??[])&&ids(v.spunte??[])&&
+    lista(v.inCalendario??[],ids)&&(!v.inizio||typeof v.inizio==='string'&&Number.isFinite(Date.parse(v.inizio)));
+  verifica(lista(stato.valigie,viaggio)&&(!stato.valigia||viaggio(stato.valigia)),'i viaggi');
+  for(const v of [...stato.valigie,stato.valigia].filter(Boolean)){
+    v.spunte??=[];
+  }
+  verifica(lista(stato.preferiti,conCapi)&&ids(stato.bocciati)&&ids(stato.vietate),'le preferenze');
+  for(const k of ['diario','piani'])verifica(oggetto(stato[k])&&Object.values(stato[k]).every(l=>lista(l,ids)),'il calendario');
+  const presenti=new Set(foto.map(f=>f.id));
+  verifica(oggetto(stato.foto)&&Object.values(stato.foto).every(l=>lista(l,id=>presenti.has(id))),'le foto del calendario');
+  verifica([stato.colori,stato.indossati,stato.meteo,stato.proposte??{}].every(oggetto),'le impostazioni');
+  verifica(Object.values(stato.proposte??{}).every(p=>oggetto(p)&&ids(p.o)&&lista(p.b??[],ids)),'le proposte');
+  return {capi,foto,stato};
+}
+function salvaBackup(d){
+  return new Promise((ok,ko)=>{
+    // Anche un errore sincrono di put deve annullare le scritture già accodate.
+    const t=db.transaction(['capi','dati'],'readwrite');
+    let causa;
+    t.oncomplete=()=>ok();
+    t.onabort=()=>ko(causa||t.error);
+    try{
+      const vestiti=t.objectStore('capi'),dati=t.objectStore('dati');
+      for(const c of d.capi)vestiti.put(c);
+      for(const f of d.foto)dati.put(f);
+      if(d.stato)dati.put(d.stato);
+    }catch(err){causa=err;t.abort()}
+  });
+}
+$('importa').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  let d;
+  try{
+    d=preparaBackup(JSON.parse((await f.text()).replace(/^\uFEFF/,'')));
+    const presenti=new Set(capi.map(c=>c.id)),aggiornati=d.capi.filter(c=>presenti.has(c.id)).length;
+    const messaggio=['Importare il backup?','Capi nuovi · '+(d.capi.length-aggiornati),'Capi da aggiornare · '+aggiornati];
+    if(d.stato)messaggio.push('','Gli armadi, gli outfit salvati, il calendario con le foto, i viaggi e le preferenze verranno sostituiti con quelli del file.');
+    else messaggio.push('','Il file contiene solo capi. Il resto dell’archivio rimarrà invariato.');
+    if(!await chiedi(messaggio.join('\n'),'Importa'))return;
+    await salvaBackup(d);
+  }catch(err){
+    const motivo=err?.name==='QuotaExceededError'?'Spazio insufficiente sul dispositivo.':
+      err?.name==='Error'?err.message:'Controlla il file e lo spazio disponibile.';
+    alert('Importazione fallita. Archivio invariato. '+motivo);return;
+  }finally{e.target.value=''}
+  try{await carica();alert(d.capi.length===1?'Importato un capo':'Importati '+d.capi.length+' capi')}
+  catch{alert('Backup importato. Riapri l’app per aggiornare l’armadio.')}
+};
 
 // --- Outfit ---
 let vista=(document.body.classList.add('oggi'),'vOutfit'),domani=false,storia=[],outfit=null,coda=[],blocchi={};
