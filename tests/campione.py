@@ -29,6 +29,10 @@ def genera(browser, url, catalogo):
     p.wait_for_selector('#vArmadio')
     risultato = p.evaluate("""([catalogo,scenari])=>{
       // Tutto il catalogo dimostrativo in un'unica sede. Nessun gusto preimpostato.
+      // Correzione del catalogo dopo la prova 0.54, circoscritta a quel pantalone.
+      // Le occasioni dell'armadio reale restano quelle scelte da chi lo usa.
+      const pantaloni=catalogo.find(c=>c.id==='demo35'&&c.nome==='Pantaloni antracite');
+      if(pantaloni)pantaloni.stili=pantaloni.stili.filter(s=>s!=='Elegante');
       capi=catalogo;
       stato=vuotoStato();
       stato.casa={lat:45.46,lon:9.19,nome:'Milano'};

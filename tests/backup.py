@@ -42,7 +42,8 @@ def verifica(browser, url):
         return pagina.evaluate("esitiBackupTest[0]")
 
     prima = archivio()
-    capi = [dict(id='s', nome='Sandali', categoria='Scarpe', stile='Casual'),
+    capi = [dict(id='s', nome='Sandali', categoria='Scarpe', stile='Casual',
+                 conTacco=True, stagione='Tutte', stagioneAutomatica=False),
             dict(id='a', nome='Abito', categoria='Abito', stili=['Casual'])]
     data = '2025-03-16'
     foto = dict(id='foto:1', immagine='data:image/png;base64,AAAA')
@@ -55,6 +56,7 @@ def verifica(browser, url):
     assert archivio() == prima, 'File danneggiato, ma i capi locali sono cambiati'
     assert 'fallita' in importa({**backup, 'stato': {**stato, 'armadi': [None]}})
     assert 'fallita' in importa({**backup, 'capi': capi+capi})
+    assert 'fallita' in importa({**backup, 'capi': [dict(capi[0], conTacco='no'), capi[1]]})
     assert 'fallita' in importa({**backup, 'foto': []})
     assert not importa(backup, 'Annulla')
     assert archivio() == prima
@@ -83,6 +85,8 @@ def verifica(browser, url):
     for k in stato:
         assert dati['stato'][k] == stato[k]
     assert dati['foto'] == [foto]
+    scarpa = next(c for c in dati['capi'] if c['id'] == 's')
+    assert scarpa['conTacco'] is True and scarpa['stagioneAutomatica'] is False
     assert 'Importato' in importa(dict(capi=[dict(id='t', nome='Maglia', categoria='Top')]))
     assert pagina.evaluate("capi.length===3&&stato.valigie[0].nome==='Roma'")
     assert 'Importati' in importa(dati)

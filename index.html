@@ -756,6 +756,10 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
   display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;
   padding-right:10px;font-size:15px;color:var(--inchiostro)
 }
+#apriDettagli small{display:block;font-size:12px;color:var(--muto);text-align:left}
+#sceltaTacco{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:4px 0;border-top:1px solid var(--filo);font-size:16px;color:inherit}
+#sceltaTacco::after{content:'';position:absolute;right:5px;width:7px;height:7px;transform:rotate(45deg);border:solid var(--vino);border-width:0 1.5px 1.5px 0;pointer-events:none}
+#sceltaTacco #tacco{appearance:none;-webkit-appearance:none;margin:0;width:auto;max-width:76%;min-height:44px;background:none;color:var(--vino);border:0;padding:0 25px 0 0;font-size:16px;text-align:right;text-align-last:right}
 #apriDettagli svg{width:20px;stroke-width:1.55}
 #scheda #apriDettagli.attivo{color:var(--vino)}
 #apriDettagli.attivo:after{content:'';width:6px;height:6px;background:var(--vino);border-radius:50%}
@@ -1111,14 +1115,14 @@ html.tastiera .salvaRiga{position:static}
     <fieldset id="colori"><legend>Colore <span id="nomeColore" aria-live="polite"></span></legend></fieldset>
     <fieldset id="stili"><legend>Stile <span>Scelta multipla</span></legend></fieldset>
     <fieldset id="stagioneCapo">
-      <legend>Stagione</legend>
+      <legend>Stagione <span id="suggerimentoStagione"></span></legend>
       <select id="stagione" hidden><option>Tutte</option><option>Primavera/Estate</option><option>Autunno/Inverno</option></select>
       <div id="stagioniCapo"></div>
     </fieldset>
   </div>
   <div class="salvaRiga">
     <p id="mancanti" role="alert"></p>
-    <button type="button" id="apriDettagli" aria-haspopup="dialog"><span>Preferenze</span></button>
+    <button type="button" id="apriDettagli" aria-haspopup="dialog"><span>Preferenze<small id="esitoTacco" hidden></small></span></button>
     <button type="button" id="salta" hidden>Salta</button>
     <button type="submit" class="primary" id="salva">Salva capo</button>
   </div>
@@ -1126,6 +1130,13 @@ html.tastiera .salvaRiga{position:static}
     <header><h2 id="titoloCampo" tabindex="-1">Preferenze</h2><button type="button" id="chiudiCampo" class="chiudiCampo" aria-label="Chiudi"></button></header>
     <section id="dettagli">
       <label class="interruttore"><input type="checkbox" id="preferito">Capo preferito</label>
+      <label id="sceltaTacco" hidden>Tacco
+        <select id="tacco">
+          <option value="auto">Dal nome</option>
+          <option value="si">Con tacco</option>
+          <option value="no">Senza tacco</option>
+        </select>
+      </label>
       <button type="button" id="aggiungiNonCon" aria-haspopup="dialog">Non abbinare con<span>Scegli capi</span></button>
       <div class="chips" id="nonCon"></div>
       <button type="button" id="elimina" class="pericolo">Elimina capo</button>
@@ -1149,7 +1160,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.57';
+const VERSIONE='0.58';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1411,7 +1422,9 @@ function disegnaCapo(c){
   const titolo=elemento('h2',c.nome);titolo.id='titoloCapo';
   const et=document.createElement('p');et.className='dati';
   if(COLORI[c.colore])et.append(pallino(c.colore));
-  et.append([c.colore,c.stagione==='Tutte'?'Tutte le stagioni':etichettaStagione(c.categoria,c.stagione)].filter(Boolean).join(' · '));
+  const stagione=MotoreOggi.stagioneCapo(c);
+  et.append([c.colore,stagione==='Tutte'?'Tutte le stagioni':etichettaStagione(c.categoria,stagione),
+    MotoreOggi.conTacco(c)?'Con tacco':c.categoria==='Scarpe'&&c.conTacco===false?'Senza tacco':''].filter(Boolean).join(' · '));
   const stili=elemento('p',c.stili.join(' · '));stili.className='dati';
   const g=stato.indossati[c.id],giorni=g?Math.round((new Date(oggi())-new Date(g))/864e5):null;
   const quanto=elemento('p',g===undefined?'Non ancora segnato come indossato.':giorni<=0?'Indossato oggi.':giorni===1?'Indossato ieri.':'Messo l’ultima volta '+giorni+' giorni fa.');quanto.className='nota';
@@ -1489,6 +1502,20 @@ function nomeAutomatico(tipo,colore){
   while(capi.some(c=>c.id!==corrente?.id&&c.nome===nome))nome=base+' '+(++n);
   return nome;
 }
+// null lascia che il nome suggerisca una stagione. Anche «Tutte» può
+// essere una scelta esplicita, distinta dal valore iniziale della scheda.
+let stagioneScelta=null;
+function aggiornaScarpe(){
+  const categoria=$('categoria').value,nome=$('nome').value,scarpe=categoria==='Scarpe';
+  $('stagione').value=stagioneScelta??MotoreOggi.stagioneCapo({categoria,nome});
+  $('suggerimentoStagione').textContent=!stagioneScelta&&$('stagione').value!=='Tutte'?'Dal nome':'';
+  $('sceltaTacco').hidden=$('esitoTacco').hidden=!scarpe;
+  if(!scarpe)return;
+  const dedotto=MotoreOggi.taccoDalNome(nome),scelta=$('tacco').value;
+  $('tacco').options[0].textContent=dedotto===null?'Dal nome · incerto':dedotto?'Dal nome · sì':'Dal nome · no';
+  const tacco=scelta==='auto'?dedotto:scelta==='si';
+  $('esitoTacco').textContent=tacco===null?'Tacco · auto':tacco?'Con tacco':'Senza tacco';
+}
 function aggiornaScheda(){
   const multi=totaleFoto>1,occupato=elaborazione||salvataggio;
   $('conta').textContent=multi?(totaleFoto-daAggiungere.length)+' di '+totaleFoto:'';
@@ -1505,6 +1532,7 @@ function aggiornaScheda(){
   $('comandiFoto').hidden=!!immagine||faseFoto==='ritorno';
   $('tornaFoto').hidden=!immagine||faseFoto==='scelta';
   $('notaSfondo').hidden=faseFoto!=='scelta';
+  aggiornaScarpe();
   for(const [k,id] of [['categoria','tipiCapo'],['stagione','stagioniCapo']]){
     for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.valore===$(k).value);
   }
@@ -1516,7 +1544,8 @@ function aggiornaScheda(){
   $('nomeColore').textContent=colore+(coloreAuto?' · suggerito':'');
   $('nome').placeholder=categoria&&colore?nomeAutomatico(categoria,colore):'Facoltativo';
   const preferenze=[$('preferito').checked?'Preferito':'',nonCon.length?nonCon.length+(nonCon.length===1?' esclusione':' esclusioni'):''];
-  $('apriDettagli').classList.toggle('attivo',preferenze.some(Boolean));
+  $('apriDettagli').classList.toggle('attivo',preferenze.some(Boolean)||(categoria==='Scarpe'&&$('tacco').value!=='auto'));
+  if(categoria==='Scarpe')preferenze.push($('esitoTacco').textContent);
   $('apriDettagli').setAttribute('aria-label',['Preferenze',...preferenze].filter(Boolean).join(', '));
   $('apriDettagli').disabled=salvataggio;
   if($('mancanti').textContent)verificaCampi();
@@ -1558,6 +1587,7 @@ function preparaScheda(){
   for(const [k,id] of [['categoria','tipiCapo'],['stagione','stagioniCapo']]){
     for(const o of $(k).options){
       const b=bottone('',()=>{
+        if(k==='stagione')stagioneScelta=o.value;
         $(k).value=o.value;modificato=true;aggiornaScheda();
       });
       b.type='button';b.dataset.valore=o.value;
@@ -1606,13 +1636,14 @@ function mostra(src){
   if(src){$('anteprima').src=src;faseFoto='scelta';attendiGemini(false)}
   else $('anteprima').removeAttribute('src');
 }
-function preparaCapo(c,stili=[],stagione='Tutte'){
+function preparaCapo(c,stili=[],stagione=null){
   $('form').reset();
   nonCon=c?partner(c.id):[];disegnaNonCon();
   $('nome').value=c?.nome||'';
   const categoriaAttiva=vista==='vArmadio'&&filtro!=='Tutti'?filtro:'';
   $('categoria').value=c?.categoria||categoriaAttiva;
-  $('stagione').value=c?.stagione||stagione;
+  stagioneScelta=c&&!MotoreOggi.stagioneAutomatica(c)?c.stagione:stagione;
+  $('tacco').value=typeof c?.conTacco==='boolean'?(c.conTacco?'si':'no'):'auto';
   for(const i of $('stili').querySelectorAll('input'))i.checked=(c?.stili||stili).includes(i.value);
   $('preferito').checked=!!c?.preferito;
   $('senzaSfondo').checked=!c||!!c.originale;
@@ -1802,7 +1833,7 @@ $('senzaSfondo').onchange=()=>elaboraFoto();
 async function successiva(){
   const f=daAggiungere.shift();
   if(!f){$('scheda').close();return}
-  preparaCapo(null,stileScelto(),$('stagione').value);
+  preparaCapo(null,stileScelto(),stagioneScelta);
   await elaboraFoto(f);
 }
 for(const id of ['foto','scatto'])$(id).onchange=e=>{
@@ -1825,6 +1856,10 @@ $('form').onsubmit=async e=>{
   const c={...corrente,id:corrente?.id||Date.now()+'-'+Math.random().toString(36).slice(2),immagine,
     nome:$('nome').value.trim(),categoria:$('categoria').value,stagione:$('stagione').value,
     colore:coloreScelto(),stili:stileScelto(),preferito:$('preferito').checked,forma:1};
+  if(c.categoria==='Scarpe')c.stagioneAutomatica=stagioneScelta===null;
+  else delete c.stagioneAutomatica;
+  if(c.categoria==='Scarpe'&&$('tacco').value!=='auto')c.conTacco=$('tacco').value==='si';
+  else delete c.conTacco;
   if(fotoTaglio&&immagine===fotoTaglio)c.originale=fotoOrig;else delete c.originale;
   if(!c.nome)c.nome=nomeAutomatico(c.categoria,c.colore);
   salvataggio=true;aggiornaScheda();
@@ -1870,6 +1905,7 @@ function preparaBackup(d){
   const foto=d.foto===undefined?[]:d.foto;
   verifica(lista(foto,f=>oggetto(f)&&testo(f.id)&&f.id.startsWith('foto:')&&testo(f.immagine))&&unici(foto),'le foto');
   verifica(d.capi.every(c=>c.archiviato===undefined||typeof c.archiviato==='boolean'),'i capi archiviati');
+  verifica(d.capi.every(c=>[c.conTacco,c.stagioneAutomatica].every(x=>x===undefined||typeof x==='boolean')),'le preferenze delle scarpe');
   const capi=d.capi.map(norm);
   if(d.stato===undefined){
     verifica(!foto.length,'il calendario delle foto');
@@ -2441,10 +2477,11 @@ if(window.visualViewport){
 }
 // --- Valigia ---
 function stagioneOk(c,clima,stile,inValigia=false){
-  if(!c.stagione||c.stagione==='Tutte')return true;
+  const stagione=MotoreOggi.stagioneCapo(c);
+  if(stagione==='Tutte')return true;
   // Anche per Sport e in viaggio, portare le scarpe non equivale a sceglierle per quel giorno.
-  if(c.categoria==='Scarpe')return clima.scarpe==='Tutte'||c.stagione===clima.scarpe;
-  return !!inValigia||clima.stagione==='Tutte'||c.stagione===clima.stagione||c.categoria==='Giacca'||
+  if(c.categoria==='Scarpe')return clima.scarpe==='Tutte'||stagione===clima.scarpe;
+  return !!inValigia||clima.stagione==='Tutte'||stagione===clima.stagione||c.categoria==='Giacca'||
     stile==='Sport'||(c.stili.length===1&&c.stili[0]==='Sport');
 }
 const minis=new Map();

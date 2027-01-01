@@ -217,6 +217,41 @@ def verifica_categorie(browser, url):
     tap('#aggiungi')
     categoria('Top')
     assert stagioni.nth(1).inner_text() == 'Primavera / Estate'
+    assert not page.is_visible('#esitoTacco')
+    page.fill('#nome', 'Ballerine nere')
+    assert page.input_value('#stagione') == 'Tutte'
+    categoria('Scarpe')
+    assert page.input_value('#stagione') == 'Primavera/Estate'
+    assert page.inner_text('#esitoTacco') == 'Senza tacco'
+    page.fill('#nome', 'Décolleté')
+    assert page.input_value('#stagione') == 'Tutte'
+    assert page.inner_text('#esitoTacco') == 'Con tacco'
+    tap('#apriDettagli')
+    assert page.input_value('#tacco') == 'auto'
+    assert page.evaluate("$('campoCapo').scrollWidth <= $('campoCapo').clientWidth")
+    page.select_option('#tacco', 'no')
+    tap('#fattoCampo')
+    page.fill('#nome', 'Stivali con tacco')
+    assert page.inner_text('#esitoTacco') == 'Senza tacco'
+    tap('#colori label[title="Nero"]')
+    tap('#stili label:first-of-type')
+    salva()
+    page.reload()
+    page.wait_for_function('capi.length===3')
+    page.evaluate("modifica(capi.find(c=>c.conTacco===false))")
+    assert page.input_value('#tacco') == 'no'
+    tap('#apriDettagli')
+    page.select_option('#tacco', 'auto')
+    tap('#fattoCampo')
+    assert page.inner_text('#esitoTacco') == 'Con tacco'
+    page.fill('#nome', 'Ballerine')
+    assert page.input_value('#stagione') == 'Primavera/Estate'
+    stagioni.first.tap()
+    salva()
+    page.evaluate("modifica(capi.find(c=>c.nome==='Ballerine'))")
+    assert page.input_value('#stagione') == 'Tutte'
+    assert page.input_value('#tacco') == 'auto'
+    assert page.evaluate("!Object.hasOwn(corrente,'conTacco') && !corrente.stagioneAutomatica")
     page.close()
 
 

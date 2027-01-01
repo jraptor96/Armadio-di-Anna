@@ -45,6 +45,38 @@ const MotoreOggi = (() => {
 
   const chiaveCoppia = (a,b) => a < b ? a+'|'+b : b+'|'+a;
 
+  // L'assenza di indizi non equivale a una correzione esplicita di Anna.
+  const nomeScarpa = nome => (nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const ballerine = nome => /\bballerin[ae]\b/.test(nome);
+  function taccoDalNome(nome) {
+    const n = nomeScarpa(nome);
+    if (/\b(?:senza (?:il |i )?(?:tacco|tacchi)|rasoterra|tacco (?:zero|0)|flat|flats|basse)\b/.test(n)) return false;
+    if (/\b(?:tacco|tacchi|stiletto|stiletti|decoll?ett?ee?|decolte|heels?)\b/.test(n)) return true;
+    return ballerine(n) ? false : null;
+  }
+  const conTacco = c => c.categoria === 'Scarpe' &&
+    (typeof c.conTacco === 'boolean' ? c.conTacco : taccoDalNome(c.nome) === true);
+
+  // Le ballerine dei vecchi cataloghi erano spesso salvate col valore predefinito.
+  // La stagione selezionata a mano, anche «Tutte», ha sempre la precedenza.
+  function stagioneAutomatica(c) {
+    return c.stagioneAutomatica ?? (!c.stagione || c.stagione === 'Tutte');
+  }
+  function stagioneCapo(c) {
+    if (c.categoria === 'Scarpe' && stagioneAutomatica(c))
+      return ballerine(nomeScarpa(c.nome)) ? 'Primavera/Estate' : 'Tutte';
+    return c.stagione || 'Tutte';
+  }
+
+  // Il contrasto riguarda la superficie sopra l'abito, non scarpe, accessori
+  // o una camicia chiara sotto un blazer. Due strati non raddoppiano il peso.
+  function contrastoAbito(o, coppia, coloriScelti) {
+    const a = o.Abito;
+    if (!a || !['Bianco','Rosa','Beige','Azzurro','Giallo'].includes(a.colore)) return false;
+    return [o.Maglia,o.Giacca].some(c => c && ['Nero','Blu'].includes(c.colore) &&
+      !coppia(a,c).amata && coloriScelti?.[chiaveCoppia(a.colore,c.colore)] !== 1);
+  }
+
   // Un colore ha significato nel suo ruolo. Top bianco + jeans non implica
   // jeans + scarpe bianche. Due fantasie possono essere del tutto diverse.
   function schema(a,b) {
@@ -93,7 +125,7 @@ const MotoreOggi = (() => {
         // orienta l'ordine tra look ammessi, senza estendere l'eccezione.
         cache.set(k, {
           esclusa: vietate.has(k) || (colore < 0 && !amata),
-          colore: amata ? 1 : colore,
+          amata, colore: amata ? 1 : colore,
           gusto: amata ? 20 : simile ? 12 : viste.has(k) ? 5 : 0
         });
       }
@@ -139,6 +171,8 @@ const MotoreOggi = (() => {
     const daCambiare = c => ['Top','Abito','Maglia'].includes(c.categoria) &&
       !fissi[c.categoria] && (indossati.has(c.id) || stato.indossati[c.id] === ieri);
     const ultimi = new Set(recenti.flat());
+    const elegante = stili.length === 1 && stili[0] === 'Elegante';
+    const tacchi = new Set(elegante ? validi.filter(conTacco) : []);
     const priorita = new Map(validi.map(c => [c, ordine(giorno+'|'+c.id)]));
     validi.sort((a,b) => priorita.get(a)-priorita.get(b));
 
@@ -179,7 +213,10 @@ const MotoreOggi = (() => {
       // coppia è accettabile. Non si introduce alcun divieto di palette.
       const tinte = new Set(capi.map(c => c.colore).filter(Boolean));
       const dispersione = 6 * Math.max(0,tinte.size-3);
-      const qualita = Math.round((100 * armonia + gusto) / n) - dispersione
+      // Correzioni più leggere di un look salvato. Nessun obbligo di tacco
+      // e nessun vantaggio quando si cerca tra tutte le occasioni.
+      const stile = (tacchi.has(o.Scarpe) ? 6 : 0) - (contrastoAbito(o,coppia,stato.colori) ? 6 : 0);
+      const qualita = Math.round((100 * armonia + gusto) / n) - dispersione + stile
         + (salvati.has(id) ? 8 : 0) - (ripetizioni.get(id) || 0);
       const preferiti = capi.filter(c => c.preferito).length / capi.length;
       const ripetuti = ids.filter(x => ultimi.has(x)).length / ids.length;
@@ -253,5 +290,5 @@ const MotoreOggi = (() => {
     }
     return prime.concat(varianti).slice(0,60);
   }
-  return {proponi, stratiPer, abbinamenti};
+  return {proponi, stratiPer, abbinamenti, taccoDalNome, conTacco, stagioneCapo, stagioneAutomatica};
 })();
