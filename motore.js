@@ -45,32 +45,56 @@ const MotoreOggi = (() => {
 
   const chiaveCoppia = (a,b) => a < b ? a+'|'+b : b+'|'+a;
 
-  // Eccezione solo per i due specifici capi, mai per l'intera coppia di colori.
-  // Due registrazioni nello stesso giorno contano una volta sola.
-  function abbinamenti(stato, colori) {
-    const amate = new Set(), viste = new Set();
-    function annota(ids, insieme) {
-      for (let i=0; i<ids.length; i++) for (let j=0; j<i; j++)
-        insieme.add(chiaveCoppia(ids[i],ids[j]));
+  // Un colore ha significato nel suo ruolo. Top bianco + jeans non implica
+  // jeans + scarpe bianche. Due fantasie possono essere del tutto diverse.
+  function schema(a,b) {
+    if (!a || !b || a.categoria===b.categoria ||
+        !ruoli.includes(a.categoria) || !ruoli.includes(b.categoria) ||
+        !a.colore || !b.colore || a.colore==='Fantasia' || b.colore==='Fantasia') return null;
+    return chiaveCoppia(a.categoria+':'+a.colore,b.categoria+':'+b.colore);
+  }
+
+  // Ricostruire dai salvati e dal diario rende reversibile l'apprendimento.
+  // Non si contano i piani o più registrazioni della stessa data.
+  function abbinamenti(stato, colori, archivio = []) {
+    const capi = new Map(archivio.map(c => [c.id,c]));
+    const vietate = new Set(stato.vietate), cache = new Map();
+    const amate = new Set(), viste = new Set(), modelli = new Set(), modelliVisti = new Set();
+    function annota(ids, insieme, schemi) {
+      for (let i=0; i<ids.length; i++) for (let j=0; j<i; j++) {
+        const k = chiaveCoppia(ids[i],ids[j]);
+        if (vietate.has(k)) continue;
+        insieme.add(k);
+        const modello = schema(capi.get(ids[i]),capi.get(ids[j]));
+        if (modello) schemi.add(modello);
+      }
     }
-    for (const f of stato.preferiti) annota(f.ids,amate);
+    for (const f of stato.preferiti) annota(f.ids,amate,modelli);
     for (const voci of Object.values(stato.diario)) {
-      const inData = new Set();
-      for (const ids of voci) annota(ids,inData);
+      const inData = new Set(), schemi = new Set();
+      for (const ids of voci) annota(ids,inData,schemi);
       for (const k of inData) {
         if (viste.has(k)) amate.add(k);
         viste.add(k);
       }
+      for (const k of schemi) {
+        if (modelliVisti.has(k)) modelli.add(k);
+        modelliVisti.add(k);
+      }
     }
-    const vietate = new Set(stato.vietate), cache = new Map();
     function coppia(a,b) {
       const k = chiaveCoppia(a.id,b.id);
       if (!cache.has(k)) {
         const colore = colori(a.colore,b.colore);
+        const amata = amate.has(k);
+        const modello = schema(a,b);
+        const simile = modelli.has(modello);
+        // Solo una coppia precisa può superare «Evita». La somiglianza
+        // orienta l'ordine tra look ammessi, senza estendere l'eccezione.
         cache.set(k, {
-          esclusa: vietate.has(k) || (colore < 0 && !amate.has(k)),
-          colore: amate.has(k) ? 1 : colore,
-          gusto: Math.max(-3, Math.min(3, stato.coppie[k] || 0))
+          esclusa: vietate.has(k) || (colore < 0 && !amata),
+          colore: amata ? 1 : colore,
+          gusto: amata ? 20 : simile ? 12 : viste.has(k) ? 5 : 0
         });
       }
       return cache.get(k);
@@ -80,14 +104,14 @@ const MotoreOggi = (() => {
     return {coppia,compatibili,ammesso};
   }
 
-  function proponi({disponibili, stili, fissi, stato, giorno, colori, strati, recenti = [], accessori = [], ieriInViaggio = [], conSoprabito = false}) {
+  function proponi({disponibili, archivio = disponibili, stili, fissi, stato, giorno, colori, strati, recenti = [], accessori = [], ieriInViaggio = [], conSoprabito = false}) {
     const perId = new Map(disponibili.map(c => [c.id, c]));
     const validi = disponibili.filter(c => ruoli.includes(c.categoria) &&
       (!fissi[c.categoria] || fissi[c.categoria].id === c.id));
     const obbligatori = Object.keys(fissi);
     if (conSoprabito) obbligatori.push('Giacca');
     const bocciati = new Set(stato.bocciati);
-    const {coppia,compatibili} = abbinamenti(stato,colori);
+    const {coppia,compatibili} = abbinamenti(stato,colori,archivio);
 
     // Il cambio di borsa non rende nuovo un outfit.
     const ignora = new Set(accessori);
@@ -101,7 +125,17 @@ const MotoreOggi = (() => {
     const salvati = new Set(stato.preferiti.map(f => ricorda(f.ids)));
     const ieri = new Date(Date.parse(giorno) - 86400000).toISOString().slice(0,10);
     const indossati = new Set([...(stato.diario[ieri] || []).flat(), ...ieriInViaggio]);
-    for (const voci of Object.values(stato.diario)) for (const ids of voci) ricorda(ids);
+    // Lascia spazio alle varianti di un look appena indossato. La riduzione
+    // riguarda solo l'intero look e svanisce dopo pochi giorni.
+    const ripetizioni = new Map(), data = Date.parse(giorno);
+    for (const [g,voci] of Object.entries(stato.diario)) {
+      const giorni = (data-Date.parse(g))/86400000;
+      for (const ids of voci) {
+        const id = ricorda(ids);
+        if (giorni>=0 && giorni<6)
+          ripetizioni.set(id,Math.max(ripetizioni.get(id)||0, (6-giorni)*4));
+      }
+    }
     const daCambiare = c => ['Top','Abito','Maglia'].includes(c.categoria) &&
       !fissi[c.categoria] && (indossati.has(c.id) || stato.indossati[c.id] === ieri);
     const ultimi = new Set(recenti.flat());
@@ -141,7 +175,12 @@ const MotoreOggi = (() => {
       }
       const o = Object.fromEntries(capi.map(c => [c.categoria,c]));
       const clima = distanza(Object.keys(o));
-      const qualita = Math.round(100 * (armonia + gusto/2) / n) + (salvati.has(id) ? 35 : 0);
+      // Evita di premiare cinque tinte diverse solo perché ciascuna
+      // coppia è accettabile. Non si introduce alcun divieto di palette.
+      const tinte = new Set(capi.map(c => c.colore).filter(Boolean));
+      const dispersione = 6 * Math.max(0,tinte.size-3);
+      const qualita = Math.round((100 * armonia + gusto) / n) - dispersione
+        + (salvati.has(id) ? 8 : 0) - (ripetizioni.get(id) || 0);
       const preferiti = capi.filter(c => c.preferito).length / capi.length;
       const ripetuti = ids.filter(x => ultimi.has(x)).length / ids.length;
       risultati.set(id, {o,clima,qualita,preferiti,ripetuti,

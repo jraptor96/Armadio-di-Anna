@@ -109,7 +109,7 @@ function proposteViaggio(v,stile,n,altre=[],escludi=[]){
   const accessori=capi.filter(c=>c.categoria==='Accessori').map(c=>c.id);
   const esclusi=escludi.filter(id=>!accessori.includes(id));
   const dati=esclusi.length?{...stato,bocciati:[...stato.bocciati,firma(esclusi)]}:stato;
-  const lista=MotoreOggi.proponi({disponibili,stili:[stile],fissi:{},stato:dati,giorno,
+  const lista=MotoreOggi.proponi({disponibili,archivio:capi,stili:[stile],fissi:{},stato:dati,giorno,
     colori:coloriOggi,strati,recenti,accessori,ieriInViaggio:ieri,conSoprabito:giacca==='si'});
   return lista.map(idsDi);
 }

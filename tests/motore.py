@@ -70,7 +70,6 @@ def verifica(browser, url):
       inizia([t,b,s,x,z]);
       x.preferito=false;
       stato.preferiti=[{ids:['t','b','s','z']}];
-      premia(comeOutfit([t,b,s,z]),2);
       registra(sposta(oggi(),-2),['t','b','s']);
       verifica(prima().Top===t,'Il gusto prevale dopo un giorno di pausa');
       registra(sposta(oggi(),-1),['t','b','s']);
@@ -132,9 +131,58 @@ def verifica(browser, url):
       verifica(!riprendi()&&chiave(prima())==='a+s','Capi a casa esclusi durante il viaggio');
       stato.vietate=['a|s'];
       verifica(!proposte().length,'Divieti anche in viaggio');
+      // Segnali personali ricavati solo dai salvati e dalle date del diario.
+      const canotta=c('canotta','Top','Bianco'), maglietta=c('maglietta','Top','Bianco'),
+            polo=c('polo','Top','Bordeaux'), jeans=c('denim','Bottom','Jeans'),
+            ballerine=c('nere','Scarpe','Nero'), altriJeans=c('altri','Bottom','Jeans');
+      inizia([canotta,maglietta,polo,jeans,ballerine,altriJeans,z]);
+      const esempio=['canotta','denim','nere','z'];
+      const conStoria=()=>MotoreOggi.abbinamenti(stato,coloriOggi,capi);
+      const gusto=()=>conStoria().coppia(maglietta,altriJeans).gusto;
+      stato.piani[oggi()]=[esempio];
+      stato.coppie={'altri|maglietta':3};
+      verifica(!gusto(),'Una pianificazione o un vecchio contatore non insegnano una preferenza');
+      stato.preferiti=[{ids:esempio}];
+      verifica(gusto()>0 && gusto()<conStoria().coppia(canotta,jeans).gusto,'Somiglianza più debole di una scelta esplicita');
+      verifica(!conStoria().coppia(s,jeans).gusto,'Una scarpa bianca non è un top bianco');
+      verifica(prima().Top===canotta,'Il look salvato è riconosciuto anche con la borsa');
+      // Lo stesso abbinamento con capi nuovi può essere suggerito in un altro armadio.
+      stato.armadi=[{id:'ct',nome:'Catania',ids:['canotta','denim']}];
+      verifica(prima().Top===maglietta && coda[0].Bottom===altriJeans,'Impara anche da un capo rimasto a Catania');
+      const viaggio={inizio:oggi(),stagione:'Tutte',giacca:'no',partenza:'casa',destinazione:'altra'};
+      verifica(proposteViaggio(viaggio,'Casual',0)[0].includes('maglietta'),'Gusto personale anche in valigia');
+      stato.colori[coppiaColori('Bianco','Jeans')]=-1;
+      verifica(prima().Top===polo,'Somiglianza senza deroga a Evita');
+      stato.colori={};stato.preferiti=[];stato.armadi=[];
+      verifica(!gusto(),'Rimuovere il salvataggio elimina il segnale');
+      const d1=sposta(oggi(),-8),d2=sposta(oggi(),-7);
+      registra(d1,esempio);registra(d1,['canotta','denim']);
+      verifica(!gusto(),'Una sola data non insegna il colore');
+      registra(d2,['canotta','denim']);
+      verifica(gusto()>0,'Due date insegnano il colore');
+      togli(stato.diario,d2,0);
+      verifica(!gusto(),'Correggere il diario corregge il gusto');
+      inizia([canotta,maglietta,jeans,ballerine,z]);
+      stato.preferiti=[{ids:esempio}];
+      registra(sposta(oggi(),-2),esempio);
+      verifica(prima().Top===maglietta && coda.some(o=>o.Top===canotta),'Variante simile dopo un uso recente');
+      stato.diario={[d1]:[esempio]};
+      verifica(prima().Top===canotta,'Col tempo torna il look salvato');
+      const nero=c('nero','Top','Nero'), gonna=c('gonna','Bottom','Nero');
+      inizia([nero,gonna,ballerine,polo]);
+      nero.preferito=true;
+      verifica(prima().Top===nero,'Il tono su tono neutro è armonioso');
+      stato.colori[coppiaColori('Nero','Nero')]=0;
+      verifica(prima().Top===polo,'Prevale la tabella colori modificata da Anna');
+      stato.colori={};stato.bocciati=[firma([nero.id,gonna.id,ballerine.id])];
+      verifica(prima().Top===polo&&!conStoria().coppia(gonna,ballerine).gusto,'Rifiuto del singolo look');
+      const giacca=c('blazer','Maglia','Nero'), cardigan=c('cardigan','Maglia','Bordeaux');
+      inizia([maglietta,jeans,ballerine,giacca,cardigan]);
+      $('fStagione').value='Autunno/Inverno';
+      verifica(prima().Maglia===giacca && coda.some(o=>o.Maglia===cardigan),'Palette raccolta senza esclusioni');
       inizia(['Top','Bottom','Abito','Scarpe','Maglia','Giacca'].flatMap(k=>gruppo(21,k,'Casual')));
       const ids=['Top20','Bottom20','Scarpe20'];
-      stato.preferiti=[{ids}];premia(comeOutfit(capiDi(ids)),2);
+      stato.preferiti=[{ids}];
       verifica(chiave(prima())===firma(ids),'Look salvato in armadio grande');
       verifica(coda.length===60&&coda.some(o=>o.Abito),'Alternative in armadio grande');
     }""")
