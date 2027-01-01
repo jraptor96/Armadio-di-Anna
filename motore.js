@@ -104,7 +104,7 @@ const MotoreOggi = (() => {
     return {coppia,compatibili,ammesso};
   }
 
-  function proponi({disponibili, archivio = disponibili, stili, fissi, stato, giorno, colori, strati, recenti = [], accessori = [], ieriInViaggio = [], conSoprabito = false}) {
+  function proponi({disponibili, archivio = disponibili, stili, fissi, stato, giorno, colori, strati, recenti = [], accessori = [], ieriInViaggio = [], conSoprabito = false, prioritaPiano}) {
     const perId = new Map(disponibili.map(c => [c.id, c]));
     const validi = disponibili.filter(c => ruoli.includes(c.categoria) &&
       (!fissi[c.categoria] || fissi[c.categoria].id === c.id));
@@ -183,7 +183,7 @@ const MotoreOggi = (() => {
         + (salvati.has(id) ? 8 : 0) - (ripetizioni.get(id) || 0);
       const preferiti = capi.filter(c => c.preferito).length / capi.length;
       const ripetuti = ids.filter(x => ultimi.has(x)).length / ids.length;
-      risultati.set(id, {o,clima,qualita,preferiti,ripetuti,
+      risultati.set(id, {o,clima,qualita,preferiti,ripetuti, piano:prioritaPiano?.(ids,id) ?? 0,
         riprese: capi.filter(daCambiare).length, ordine: ordine(giorno+'|'+id)});
     }
 
@@ -239,7 +239,9 @@ const MotoreOggi = (() => {
       }
       if (lista.length) break;
     }
-    lista.sort((a,b) => a.clima-b.clima || b.qualita-a.qualita ||
+    // Valuta le alternative di viaggio prima di ridurre l'elenco a 60.
+    // Nessuna preferenza di viaggio può scavalcare clima o rotazione.
+    lista.sort((a,b) => a.clima-b.clima || b.piano-a.piano || b.qualita-a.qualita ||
       b.preferiti-a.preferiti || a.ripetuti-b.ripetuti || a.ordine-b.ordine);
 
     // Per «Un altro outfit» privilegia una base ancora da vedere.

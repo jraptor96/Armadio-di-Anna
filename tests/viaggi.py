@@ -183,6 +183,85 @@ def verifica(browser, url, width, height):
     page.close()
 
 
+def verifica_cambio_armadio(browser, url):
+    """Un viaggio nato senza città deve poter utilizzare i capi dell'armadio aggiunto."""
+    page = browser.new_page(viewport=dict(width=390, height=844),
+                            has_touch=True, is_mobile=True, timezone_id='Europe/Rome')
+    page.clock.set_fixed_time('2026-09-10T09:00:00+02:00')
+    page.set_default_timeout(7000)
+    errori = []
+    page.on('pageerror', lambda e: errori.append(str(e)))
+    page.route('https://**', lambda route: route.abort())
+    page.goto(url)
+    page.wait_for_selector('#vArmadio')
+    js, tap = page.evaluate, page.tap
+    js("""async () => {
+      await navigator.serviceWorker.ready;
+      await tx('readwrite',s=>{
+        for(const [id,categoria] of Object.entries({t:'Top',b:'Bottom',s:'Scarpe',ct:'Top',x:'Accessori'}))
+          s.put({id,categoria,nome:id,stagione:'Tutte',stili:['Casual'],colore:'Blu'});
+      });
+      stato.preferiti=[{ids:['t','b','s']}];
+      stato.armadi=[{id:'ct',nome:'Catania',ids:['ct']},{id:'rm',nome:'Roma',ids:['x']}];
+      await salvaStato();await carica();mostraVista('vValigia');
+    }""")
+    page.context.set_offline(True)
+    tap('#nuovoViaggio')
+    for _ in range(2):
+        tap('.griglia7 [data-g="2026-09-16"]')
+    tap('#valigia>.azione')
+    tap('#valigia>.azione')
+    tap('#confermaViaggio')
+    originale = js("JSON.stringify([viaggioAperto(),stato.piani])")
+    assert js("!destinazioneDi(inUso()) && firma(inUso().giorni[0].ids)==='b+s+t'")
+
+    def modifica():
+        tap('.altroViaggio')
+        page.get_by_text('Modifica viaggio', exact=True).tap()
+
+    for scritta in (False, True):
+        modifica()
+        if scritta:
+            page.fill('#cittaViaggio', ' caTANia ')
+        else:
+            page.select_option('#meta', 'ct')
+        tap('#valigia>.azione')
+        tap('.altre summary')
+        assert page.is_checked('.altre input[type=checkbox]')
+        tap('#valigia>.azione')
+        assert js("firma(inUso().giorni[0].ids)==='b+ct+s' && sulPosto(inUso()).length===1")
+        assert page.inner_text('.grigliaViaggio [data-id="ct"] small') == 'A Catania'
+        assert js("JSON.stringify([viaggioAperto(),stato.piani])") == originale
+        if not scritta:
+            tap('#scartaModifiche')
+            tap('#chiedi .primary')
+            page.wait_for_selector('#scartaModifiche', state='hidden')
+            assert js("JSON.stringify([viaggioAperto(),stato.piani])") == originale
+    tap('#confermaViaggio')
+    assert js("""firma(stato.piani['2026-09-16'][0])==='b+ct+s' &&
+      firma(capiValigia(inUso()).map(c=>c.id))==='b+s'""")
+
+    # Con la stessa destinazione è possibile chiedere un'altra proposta.
+    modifica()
+    tap('#valigia>.azione')
+    tap('.altre summary')
+    assert not page.is_checked('.altre input[type=checkbox]')
+    tap('.altre input[type=checkbox]')
+    tap('#valigia>.azione')
+    assert js("firma(inUso().giorni[0].ids)==='b+s+t'")
+    assert js("""() => {
+      const w={inizio:'2026-09-16',stili:[['Casual']],destinazione:'ct',mantieni:false};
+      const prima={inizio:w.inizio, giorni:[{n:0,stile:'Casual',ids:['b','s','t']}]};
+      stato.vietate=['b|ct'];
+      if(firma(pianoViaggio(w,prima)[0].ids)!=='b+s+t')return false;
+      stato.vietate=[];
+      w.destinazione='rm';
+      return firma(pianoViaggio(w,prima)[0].ids)==='b+s+t';
+    }""")
+    assert not errori, errori
+    page.close()
+
+
 def verifica_modifiche(browser, url):
     """Una modifica in sospeso deve convivere con l'originale anche offline."""
     page = browser.new_page(viewport=dict(width=390, height=844),
@@ -350,6 +429,8 @@ if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=which('chromium'))
+        verifica_cambio_armadio(browser, f'http://127.0.0.1:{server.server_port}/')
+        print('OK cambio destinazione e ricalcolo offline')
         verifica_modifiche(browser, f'http://127.0.0.1:{server.server_port}/')
         print('OK modifiche, ripristino e conferma del viaggio')
         for size in [(390, 844), (320, 568)]:

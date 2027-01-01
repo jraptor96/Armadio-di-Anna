@@ -1072,7 +1072,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.52';
+const VERSIONE='0.53';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -2234,7 +2234,7 @@ const periodo=v=>{if(!v.inizio)return durata(v)+' giorni';const c={day:'numeric'
 function nuovoViaggio(v){
   bozza={passo:1,id:v?v.id:null,partenza:v?partenzaDi(v):CASA,destinazione:v?destinazioneDi(v):null,
     citta:v?.citta||v?.luogo?.nome||'',luogo:v?luogoMeta(v):null,nome:v?v.nome:'',inizio:v&&v.inizio||'',fine:v&&v.inizio?sposta(v.inizio,durata(v)-1):'',
-    stili:v?Array.from({length:durata(v)},(_,d)=>v.giorni.filter((x,i)=>nGiorno(x,i)===d&&x.stile!=='Extra').map(x=>x.stile)):[],stagione:'',maxTop:'0',maxBottom:'0',giacca:'auto',mantieni:true,...v&&v.opzioni,
+    stili:v?Array.from({length:durata(v)},(_,d)=>v.giorni.filter((x,i)=>nGiorno(x,i)===d&&x.stile!=='Extra').map(x=>x.stile)):[],stagione:'',maxTop:'0',maxBottom:'0',giacca:'auto',...v&&v.opzioni,
     obbligati:v?[...(v.obbligati||[])]:[]};
   if(v&&viaggioAperto()?.confermato!==false)bozza.iniziale=firmaModifica(bozza);
   disegnaValigia();scrollTo(0,0);
@@ -2423,7 +2423,9 @@ function pagina(v){
     ...!daConfermare&&!v.chiuso&&!nelCal(v)?[['Metti nel calendario',inCalendario]]:[],
     ...inModifica?[]:[['Elimina viaggio',()=>annullabile('Viaggio eliminato',()=>{togliDalCalendario(v);stato.valigie=stato.valigie.filter(x=>x!==v);stato.aperta=null;salvaStato();disegnaValigia()})]]]));
   altro.className='tondo nudo altroViaggio';altro.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');altro.setAttribute('aria-label','Azioni del viaggio');
-  const quando=elemento('p',periodo(v)+(v.chiuso?' · concluso':nelCal(v)&&!daConfermare?' · nel calendario':''));quando.className='nota';
+  const sede=destinazioneDi(v),locali=sulPosto(v).length;
+  const riepilogo=sede&&!v.chiuso?' · '+quantiCapi(locali)+' già '+aCitta(nomeMeta(v)):'';
+  const quando=elemento('p',periodo(v)+riepilogo+(v.chiuso?' · concluso':nelCal(v)&&!daConfermare?' · nel calendario':''));quando.className='nota';
   const linguette=document.createElement('div');linguette.className='giorni viaggioTab';
   linguette.append(...[['outfit','Outfit'],['lista','Valigia '+fatti+'/'+lista.length]].map(([k,t])=>{const b=bottone(t,()=>{linguetta=k;disegnaValigia()});if(k===linguetta)b.className='primary';return b}));
   const nodi=[testaPagina(v.nome,indietroViaggio,altro),quando];
