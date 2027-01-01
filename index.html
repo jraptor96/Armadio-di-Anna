@@ -587,7 +587,21 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 :root{--cuore:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-9-5.500-9-12.500a5 5 0 0 1 9-3 5 5 0 0 1 9 3C21 15.500 12 21 12 21z'/%3E%3C/svg%3E")}
 #grigliaScegli button{position:relative}
 #soloPref{display:flex;align-items:center;gap:6px;border-radius:12px}
-#filtriArm button{border-radius:12px}
+#filtriArm button{border-radius:12px;overflow-wrap:anywhere}
+#menu.filtriArmadio{
+  width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  background:var(--carta);color:var(--inchiostro);padding:10px 16px;border:0;border-radius:16px;overflow-y:auto
+}
+#menu.filtriArmadio button{min-height:44px;padding:0 6px;font-size:15px;overflow-wrap:anywhere;border-radius:8px}
+#menu.filtriArmadio button[aria-pressed=true]{color:var(--vino);font-weight:600}
+#menu.filtriArmadio button[aria-pressed=true]::after{content:'✓';margin-left:auto}
+#menu.filtriArmadio fieldset{margin:0 0 6px;padding:0 0 10px;border-bottom:1px solid var(--filo)}
+#menu.filtriArmadio legend{font:normal 23px/1.2 Georgia,serif;letter-spacing:-.03em;color:inherit;padding:5px 6px 0}
+#menu.filtriArmadio .opzioni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#menu.filtriArmadio .opzioni button{gap:4px;padding-inline:8px;background:#f6f2ee}
+#menu.filtriArmadio .opzioni button[aria-pressed=true]{color:white;background:var(--vino)}
+#menu.filtriArmadio .sedi{margin-top:6px;border-top:1px solid var(--filo);padding-top:6px}
+#menu.filtriArmadio .gestisci{color:var(--vino)}
 .chips.riquadri.n2{grid-template-columns:repeat(2,1fr)}
 .chips.riquadri.testo button{height:52px;min-height:52px}
 .voceImp.azioneSubito::after{content:none}
@@ -837,7 +851,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
     <span>Salvati</span>
   </button>
   <span id="conteggioArmadio" role="status"></span>
-  <button id="apriCerca" class="tondo nudo" aria-label="Cerca"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="apriFiltriArm" class="tondo nudo" aria-label="Filtri"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></button>
+  <button id="apriCerca" class="tondo nudo" aria-label="Cerca"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="apriFiltriArm" class="tondo nudo" aria-haspopup="dialog" aria-label="Filtri"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></button>
 </header>
 <div id="titoloArmadio">
   <h1 id="nomeRaccolta">Armadio</h1>
@@ -1058,7 +1072,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.51';
+const VERSIONE='0.52';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1110,8 +1124,12 @@ function disegna(){
   const posizioni=new Map([...$('ripiani').querySelectorAll('.ripiano')].map(r=>[r.dataset.tipo,r.scrollLeft]));
   const conta=n=>$('conteggioArmadio').textContent=n+(n===1?' capo':' capi');
   if(filtroSede&&!sedi().some(a=>a.id===filtroSede))filtroSede='';
-  const raccolta=filtroSede?inSede(filtroSede):capi;
-  const piatta=filtroSede||filtro!=='Tutti'||q||soloCuore||soloDimenticati;
+  const sede=filtroSede?inSede(filtroSede):capi;
+  // Il numero accanto a Tutti comprende tutte le categorie con i filtri attivi.
+  const raccolta=sede.filter(c=>(!filtroOccasione||c.stili.includes(filtroOccasione))&&
+    (!soloCuore||c.preferito)&&(!soloDimenticati||dimenticato(c))&&corrisponde(c,q));
+  const attivi=filtriArmadioAttivi();
+  const piatta=attivi||filtro!=='Tutti'||q;
   $('nomeRaccolta').textContent=vistaSalvati?'Salvati':'Armadio';
   const cambio=$('cambiaRaccolta');
   cambio.querySelector('span').textContent=vistaSalvati?'Armadio':'Salvati';
@@ -1126,8 +1144,8 @@ function disegna(){
     return;
   }
   $('apriCerca').setAttribute('aria-expanded',!$('cercaArmadio').hidden);
-  $('apriFiltriArm').classList.toggle('acceso',!!filtroSede||soloCuore||soloDimenticati);$('apriCerca').classList.toggle('acceso',!$('cercaArmadio').hidden);
-  $('filtri').hidden=!capi.length;$('filtriArm').hidden=!filtroSede&&!soloCuore&&!soloDimenticati;
+  $('apriFiltriArm').classList.toggle('acceso',attivi);$('apriCerca').classList.toggle('acceso',!$('cercaArmadio').hidden);
+  $('filtri').hidden=!capi.length;$('filtriArm').hidden=!attivi;
   const prima=$('filtri').scrollLeft;
   $('filtri').replaceChildren(...['Tutti',...Object.keys(RIPIANI).filter(c=>c===filtro||raccolta.some(x=>x.categoria===c))].map(c=>{
     const b=bottone(RIPIANI[c]||c,()=>{filtro=c;disegna()});
@@ -1141,11 +1159,19 @@ function disegna(){
     const {left,right}=scelto.getBoundingClientRect(),box=riga.getBoundingClientRect();
     if(left<box.left||right>box.right-22)riga.scrollLeft+=(left+right-box.left-box.right)/2;
   }
-  const attivo=(t,f)=>{const b=bottone(t+'  ✕',()=>{f();disegna()});b.className='primary';return b};
-  $('filtriArm').replaceChildren(...[filtroSede&&attivo(nomeSede(filtroSede),()=>filtroSede=''),soloCuore&&attivo('Preferiti',()=>soloCuore=false),soloDimenticati&&attivo('Non messi da un mese',()=>soloDimenticati=false)].filter(Boolean));
+  const attivo=(t,f)=>{
+    const b=bottone(t+'  ✕',()=>{f();disegna()});
+    b.setAttribute('aria-label','Rimuovi filtro '+t);return b;
+  };
+  $('filtriArm').replaceChildren(...[
+    filtroOccasione&&attivo(filtroOccasione,()=>filtroOccasione=''),
+    filtroSede&&attivo(nomeSede(filtroSede),()=>filtroSede=''),
+    soloCuore&&attivo('Preferiti',()=>soloCuore=false),
+    soloDimenticati&&attivo('Non messi da un mese',()=>soloDimenticati=false)
+  ].filter(Boolean));
   $('griglia').hidden=!piatta;$('ripiani').hidden=!!piatta;
   if(piatta){
-    const lista=raccolta.filter(c=>(filtro==='Tutti'||c.categoria===filtro)&&(!soloCuore||c.preferito)&&(!soloDimenticati||dimenticato(c))&&corrisponde(c,q));
+    const lista=filtro==='Tutti'?raccolta:raccolta.filter(c=>c.categoria===filtro);
     conta(lista.length);
     $('griglia').replaceChildren(...lista.map(tessera));
     if(!lista.length&&capi.length){
@@ -1279,7 +1305,8 @@ function disegnaCapo(c){
   piede.append(elimina,apri);
   $('capoDlg').replaceChildren(testa,foto,corpo,piede);
 }
-let vistaSalvati=false,soloCuore=false,soloDimenticati=false;
+let vistaSalvati=false,soloCuore=false,soloDimenticati=false,filtroOccasione='';
+const filtriArmadioAttivi=()=>!!(filtroSede||filtroOccasione||soloCuore||soloDimenticati);
 const dimenticato=c=>!stato.indossati[c.id]||Date.now()-new Date(stato.indossati[c.id])>30*864e5;
 function cambiaRaccolta(){
   vistaSalvati=!vistaSalvati;
@@ -1503,10 +1530,29 @@ function riduci(file){return new Promise((ok,ko)=>{const url=URL.createObjectURL
 $('categoria').append(...Object.keys(tipoCapo).map(c=>new Option(tipoCapo[c][0],c)));
 $('aggiungi').onclick=()=>modifica(null);
 $('apriCerca').onclick=()=>{const c=$('cercaArmadio');c.hidden=!c.hidden;if(c.hidden)c.value='';disegna();if(!c.hidden)c.focus()};
-$('apriFiltriArm').onclick=()=>apriMenu([[(soloCuore?'✓ ':'')+'Solo preferiti',()=>{soloCuore=!soloCuore;disegna()}],
-  [(soloDimenticati?'✓ ':'')+'Non messi da un mese',()=>{soloDimenticati=!soloDimenticati;disegna()}],
-  ...stato.armadi.length?sedi().map(a=>[(filtroSede===a.id?'✓ ':'')+a.nome,()=>{filtroSede=filtroSede===a.id?'':a.id;disegna()}]):[],
-  ['Gestisci armadi',apriArmadi]]);
+$('apriFiltriArm').onclick=()=>{
+  const d=$('menu');
+  const opzione=(nome,attiva,azione)=>{
+    const b=bottone(nome,()=>{d.close();azione();disegna()});
+    b.setAttribute('aria-pressed',String(attiva));return b;
+  };
+  const occasioni=document.createElement('fieldset'),scelte=document.createElement('div');
+  scelte.className='opzioni';
+  for(const stile of ['',...STILI]){
+    scelte.append(opzione(stile||'Tutte',filtroOccasione===stile,()=>filtroOccasione=stile));
+  }
+  occasioni.append(elemento('legend','Occasione'),scelte);
+  const luoghi=document.createElement('div');luoghi.className='sedi';
+  if(stato.armadi.length){
+    for(const a of sedi())luoghi.append(opzione(a.nome,filtroSede===a.id,()=>filtroSede=filtroSede===a.id?'':a.id));
+  }
+  const gestisci=bottone('Gestisci armadi',()=>{d.close();apriArmadi()});
+  gestisci.className='gestisci';luoghi.append(gestisci);
+  d.replaceChildren(occasioni,
+    opzione('Solo preferiti',soloCuore,()=>soloCuore=!soloCuore),
+    opzione('Non messi da un mese',soloDimenticati,()=>soloDimenticati=!soloDimenticati),luoghi);
+  mostraMenu(d,true);
+};
 $('aggiungiNonCon').onclick=()=>scegli({titolo:'Non abbinare con',multiplo:true,scelti:capiDi(nonCon).map(c=>c.id),
   categorie:CATEGORIE.filter(k=>k!==$('categoria').value),fatto:ids=>{nonCon=ids;modificato=true;disegnaNonCon();aggiornaScheda()}});
 // toglie uno sfondo a tinta unita e ritaglia; null se lo sfondo non si riconosce
@@ -1870,6 +1916,11 @@ function apriMenu(voci){
   d.replaceChildren(...voci.map(([t,f])=>{const attivo=t.startsWith('✓ '),nome=attivo?t.slice(2):t,b=bottone('',()=>{d.close();f()});
     const i=ICONE_MENU.find(x=>x[0].test(nome));b.innerHTML=icona('<path d="'+(i?i[1]:'M5 12h14')+'"/>');b.append(elemento('span',nome));
     b.className=[attivo&&'attivo',/^Elimina/.test(nome)&&'pericolo'].filter(Boolean).join(' ');return b}));
+  mostraMenu(d);
+}
+function mostraMenu(d,filtri=false){
+  d.classList.toggle('filtriArmadio',filtri);
+  if(filtri)d.setAttribute('aria-label','Filtri armadio');else d.removeAttribute('aria-label');
   const da=toccato&&Date.now()-toccato.t<1500?toccato.r:null;
   d.classList.toggle('ancorato',!!da);d.style.left=d.style.top='';d.showModal();
   if(!da)return;
@@ -2941,9 +2992,9 @@ const sincroScelte=()=>scelteDa.forEach(f=>f());
 // ---- "indietro" del telefono: torna alla schermata prima, o chiude quello che è aperto
 let guardie=0,ignora=false,vistaPrima='vOutfit';
 let percorso=[],tornando=false;
-const armadioFiltrato=()=>!!filtroSede||filtro!=='Tutti'||soloCuore||soloDimenticati||!$('cercaArmadio').hidden;
+const armadioFiltrato=()=>filtriArmadioAttivi()||filtro!=='Tutti'||!$('cercaArmadio').hidden;
 function armadioPrincipale(){
-  filtroSede='';filtro='Tutti';vistaSalvati=soloCuore=soloDimenticati=false;$('cercaArmadio').value='';$('cercaArmadio').hidden=true;
+  filtroOccasione=filtroSede='';filtro='Tutti';vistaSalvati=soloCuore=soloDimenticati=false;$('cercaArmadio').value='';$('cercaArmadio').hidden=true;
   disegna();scrollTo(0,0);entraDa($('vArmadio'),-1);
 }
 function profondita(){

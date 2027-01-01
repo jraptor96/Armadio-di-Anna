@@ -24,7 +24,9 @@ def verifica(browser, url, larghezza, altezza):
                                colore:'Blu', stagione:'Tutte', immagine:'', forma:1});
       await tx('readwrite', s => {
         for(let i=0;i<8;i++)s.put(prova('t'+i, 'Camicia '+i, 'Top'));
-        s.put(prova('a', 'Abito lungo', 'Abito'));
+        s.put({...prova('t0','Camicia 0','Top'),stili:['Casual','Ufficio']});
+        s.put({...prova('t1','Camicia 1','Top'),stili:['Smart casual','Ufficio']});
+        s.put({...prova('a', 'Abito lungo', 'Abito'),stili:['Ufficio','Elegante']});
         s.put(prova('b', 'Gonna', 'Bottom'));
         s.put(prova('c', 'Trench', 'Giacca'));
       });
@@ -95,6 +97,49 @@ def verifica(browser, url, larghezza, altezza):
     }""")
     assert page.inner_text('#conteggioArmadio') == '12 capi'
     assert page.inner_text('#filtri small') == '12'
+    # L'occasione usa i valori esatti. Un capo può comparire in più occasioni.
+    def filtra(nome):
+        tap('#apriFiltriArm')
+        page.locator('#menu').get_by_role('button', name=nome, exact=True).tap()
+        page.wait_for_selector('#menu', state='hidden')
+
+    page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
+    page.context.set_offline(True)
+    filtra('Ufficio')
+    assert page.inner_text('#filtri small') == '3'
+    assert page.locator('#griglia .tessera').count() == 3
+    tap('#filtri [data-tipo="Top"]')
+    assert page.inner_text('#conteggioArmadio') == '2 capi'
+    tap('#apriCerca')
+    page.fill('#cercaArmadio', 'nuova')
+    assert page.inner_text('#griglia') == 'Camicia nuova'
+    tap('#apriCerca')
+    filtra('Solo preferiti')
+    assert page.inner_text('#griglia') == 'Camicia nuova'
+    assert page.inner_text('#filtri small') == '1'
+    tap('#cambiaRaccolta')
+    tap('#cambiaRaccolta')
+    page.get_by_role('button', name='Rimuovi filtro Ufficio').tap()
+    assert page.is_visible('#filtriArm button') and page.inner_text('#griglia') == 'Camicia nuova'
+    page.get_by_role('button', name='Rimuovi filtro Preferiti').tap()
+    tap('#filtri [data-tipo="Tutti"]')
+    filtra('Smart casual')
+    assert page.inner_text('#griglia') == 'Camicia 1'
+    filtra('Casual')
+    assert not page.locator('#griglia [data-id="t1"]').count()
+    filtra('Elegante')
+    assert page.inner_text('#griglia') == 'Abito lungo'
+    filtra('Tutte')
+    assert page.is_visible('#ripiani') and page.is_hidden('#filtriArm')
+    filtra('Sport')
+    assert page.is_visible('#griglia .nessunRisultato')
+    tap('#griglia .nessunRisultato button')
+    assert page.inner_text('#filtri small') == '12' and page.is_hidden('#filtriArm')
+    filtra('Ufficio')
+    page.wait_for_function('guardie===profondita() && !ignora')
+    page.evaluate('history.back()')
+    page.wait_for_selector('#ripiani')
+    assert page.is_hidden('#filtriArm') and page.is_visible('#vArmadio')
     assert not errori, errori
     page.close()
 
