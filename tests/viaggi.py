@@ -124,7 +124,12 @@ def verifica(browser, url, width, height):
     assert js("inUso().confermato && capiValigia(inUso())[0].id==='x'")
     assert js("[inUso().giorni,stato.piani]") == prima
     tap('#valigia .rigaBagaglio input')
-    page.wait_for_function('!ignora && guardie===profondita()')
+    page.wait_for_function("!ignora && guardie===profondita() && inUso()?.spunte.includes('x')")
+    # La lettura attende il completamento della scrittura prima del ricaricamento.
+    assert js("""async () => {
+      const dati=await tx('readonly',s=>s.get('stato'),'dati');
+      return dati.valigie.find(v=>v.id===dati.aperta)?.spunte.includes('x');
+    }""")
     page.reload()
     page.wait_for_function("inUso()?.spunte.includes('x')")
     sezione('vValigia')
