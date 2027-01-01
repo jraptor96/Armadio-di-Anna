@@ -9,15 +9,21 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="L'Armadio di Anna">
-<meta name="theme-color" content="#f8edea">
+<meta name="theme-color" content="#fffefa">
 <style>
 /* L'Armadio di Anna · un solo stile, colori del logo */
 :root{--raggio:18px;--bordeaux:#5a1f30;--rosa:#a8455c;--cipria:#efd3cc;--fondo:#f8edea;--testo:#2b171d;--muto:#7d656a;--linea:rgba(90,31,48,.14);
 --vetro:rgba(255,255,255,.58);--bordo:rgba(255,255,255,.85);--ombra:0 6px 20px rgba(90,31,48,.10);--r1:12px;--r2:20px;--alt:48px;--serif:Fraunces,Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+html{
+  --alto:env(safe-area-inset-top);--basso:env(safe-area-inset-bottom);
+  --lato:max(env(safe-area-inset-left),env(safe-area-inset-right));
+  --marginePagina:calc(16px + var(--lato));--utile:calc(100dvh - var(--alto) - var(--basso));
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block:var(--alto) calc(84px + var(--basso))
+}
 html,body{overscroll-behavior:contain}
-body{margin:0;font:16px/1.4 -apple-system,Roboto,sans-serif;color:var(--testo);background:var(--fondo);padding:env(safe-area-inset-top) 16px 84px;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+body{margin:0;font:16px/1.4 -apple-system,Roboto,sans-serif;color:var(--testo);background:var(--fondo);padding:var(--alto) var(--marginePagina) calc(84px + var(--basso));overflow-x:hidden;-webkit-user-select:none;user-select:none}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--fondo),transparent 12%,transparent 88%,var(--fondo)),radial-gradient(90% 55% at 0 18%,var(--cipria),transparent 70%),radial-gradient(90% 55% at 100% 82%,var(--cipria),transparent 70%)}
 input,textarea{-webkit-user-select:auto;user-select:auto}
 img{-webkit-touch-callout:none;-webkit-user-drag:none}
@@ -61,7 +67,7 @@ fieldset label:has(input:checked){background:var(--bordeaux);border-color:var(--
 .campo>span{display:block;font-size:14px;color:var(--muto);margin-top:12px}
 
 /* barra in basso e schede: un solo modo di dire "selezionato" */
-#barra{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:4px;border-radius:999px;z-index:2}
+#barra{position:fixed;left:12px;right:12px;bottom:calc(10px + var(--basso));display:flex;gap:4px;padding:4px;border-radius:999px;z-index:2}
 #barra button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;padding:0;border:0;background:transparent;box-shadow:none;font-size:12px;color:var(--muto)}
 #barra button.primary{background:transparent;color:var(--bordeaux);font-weight:700}
 #barra::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 20px)/4);border-radius:999px;background:var(--cipria);translate:calc(var(--i,0)*(100% + 4px)) 0;opacity:var(--o,1);transition:translate .28s cubic-bezier(.3,1.25,.5,1),opacity .2s}
@@ -73,7 +79,7 @@ fieldset label:has(input:checked){background:var(--bordeaux);border-color:var(--
 .segmenti button.primary{background:var(--bordeaux);color:#fff}
 .linguette{display:flex;gap:6px;margin:8px 0}
 .linguette button{min-height:44px;font-size:14px}
-#versione{position:fixed;right:18px;bottom:env(safe-area-inset-bottom);font-size:9px;line-height:10px;opacity:.35;pointer-events:none;z-index:2}
+#versione{text-align:center;color:var(--muto);font-size:14px;padding-block:12px}
 .ingranaggio{position:absolute;top:6px;right:0;z-index:2}
 #vValigia>h1{margin-top:0;padding-top:12px}
 #pagine>section{position:relative}
@@ -92,17 +98,20 @@ body:is(.oggi,.armadio,.calendario,.viaggi),#cambio,#vArmadio,#vCalendario,#vVal
   --carta:#fffefa;--vino:#751635;--filo:#dcd4cd;--inchiostro:#271c1b;
   color:var(--inchiostro);background:var(--carta)
 }
-body.oggi,body.calendario{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-body:is(.oggi,.armadio,.calendario,.viaggi)::before,body:is(.oggi,.armadio,.calendario,.viaggi) #barra::before{display:none}
+body.oggi,body.calendario{padding-bottom:calc(62px + var(--basso))}
+body:is(.oggi,.calendario,.viaggi)::before,body:is(.oggi,.armadio,.calendario,.viaggi) #barra::before{display:none}
 body:is(.oggi,.armadio,.calendario,.viaggi) #barra{
-  inset:auto 16px 0;margin:auto;max-width:480px;padding:5px 0 calc(6px + env(safe-area-inset-bottom));
+  inset:auto var(--marginePagina) 0;margin:auto;max-width:480px;padding:5px 0 calc(6px + var(--basso));
   background:var(--carta);box-shadow:none;border:0;border-top:1px solid var(--filo);border-radius:0
+}
+body:is(.oggi,.armadio,.calendario,.viaggi) #barra::after{
+  content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:var(--carta);z-index:-1
 }
 body:is(.oggi,.armadio,.calendario,.viaggi) #barra button{color:var(--inchiostro)}
 body:is(.oggi,.armadio,.calendario,.viaggi) #barra button.primary{color:var(--vino)}
 #vOutfit:not([hidden]){
   position:relative;display:flex;flex-direction:column;max-width:480px;margin:auto;
-  height:calc(100dvh - 62px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:440px
+  height:calc(var(--utile) - 62px);min-height:440px
 }
 #vOutfit :where(header,#righe,#livelli,.azioni) button,#cambio button{
   display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
@@ -126,7 +135,7 @@ body:is(.oggi,.armadio,.calendario,.viaggi) #barra button.primary{color:var(--vi
 #meteoTempo{gap:6px;justify-content:end;font-variant-numeric:tabular-nums}
 #meteoTempo small{font-size:14px}
 #oggiBox{display:flex;gap:16px;flex:none;overflow-x:auto;scrollbar-width:none}
-#oggiBox button{flex:none;min-height:32px;padding:0;border:0;background:none;box-shadow:none;font-size:13px;font-weight:600;color:var(--vino)}
+#oggiBox button{flex:none;min-height:clamp(36px,6dvh,44px);padding:0;border:0;background:none;box-shadow:none;font-size:13px;font-weight:600;color:var(--vino)}
 #oggiBox #statoLook{display:flex;align-items:center;gap:4px}
 #statoLook svg{width:16px;height:16px}
 #outfit{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -163,7 +172,7 @@ body:is(.oggi,.armadio,.calendario,.viaggi) #barra button.primary{color:var(--vi
 body.oggi #acc{background:var(--carta)}
 #cambio{
   margin:auto auto 0;width:min(100%,510px);max-width:100%;max-height:92dvh;overscroll-behavior:contain;
-  border:none;box-shadow:none;border-radius:20px 20px 0 0;padding:16px 18px calc(10px + env(safe-area-inset-bottom))
+  border:none;box-shadow:none;border-radius:20px 20px 0 0;padding:16px 18px calc(10px + var(--basso))
 }
 #cambio header{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px}
 #titoloCambio{font:normal clamp(23px,7vw,30px)/1.2 Georgia,serif;letter-spacing:-.03em;outline:none;margin:0}
@@ -210,9 +219,9 @@ body.oggi #acc{background:var(--carta)}
   display:flex;align-items:center;gap:12px;justify-content:space-between;padding:11px 16px;margin-inline:-16px;
   position:sticky;top:0;background:var(--carta);z-index:1
 }
-#titoloArmadio:before{content:'';position:absolute;inset:auto 0 100%;height:env(safe-area-inset-top);background:var(--carta)}
-body.armadio #titoloArmadio{top:env(safe-area-inset-top)}
-#vArmadio .tessera{scroll-margin:calc(88px + env(safe-area-inset-top)) 4px calc(88px + env(safe-area-inset-bottom))}
+body.armadio::before{display:block;position:fixed;inset:0 0 auto;height:var(--alto);z-index:2;background:var(--carta);pointer-events:none}
+body.armadio #titoloArmadio{top:var(--alto)}
+#vArmadio .tessera{scroll-margin:calc(88px + var(--alto)) 4px calc(88px + var(--basso))}
 #titoloArmadio h1{margin:0;font:normal clamp(40px,12vw,52px)/1.13 var(--serif);letter-spacing:-.04em}
 #vArmadio #aggiungi{display:flex;align-items:center;gap:3px;color:var(--vino);font-size:15px;font-weight:500}
 #aggiungi svg{width:22px;height:22px;stroke-width:1.55}
@@ -273,7 +282,7 @@ dialog{width:min(94vw,440px);padding:16px;border:1px solid var(--bordo);border-r
 dialog[open]{animation:sale .24s cubic-bezier(.2,.8,.2,1)}
 @keyframes sale{from{opacity:0;translate:0 24px}}
 dialog::backdrop{background:rgba(43,23,29,.38)}
-#condividiDlg,#capoDlg,#scheda,#scegli,#acc,#componi,#coloriDlg,#fotoDlg{width:100vw;max-width:520px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#condividiDlg,#capoDlg,#scheda,#scegli,#acc,#componi,#coloriDlg,#fotoDlg{width:100vw;max-width:min(520px,100vw - 2 * var(--lato));height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border:0;border-radius:0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding:calc(8px + var(--alto)) 16px calc(16px + var(--basso))}
 .testa{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
 .testa h3{margin:0}
 #scegli[open],#acc[open],#capoDlg[open]{display:flex;flex-direction:column}
@@ -308,7 +317,7 @@ dialog::backdrop{background:rgba(43,23,29,.38)}
   --muto:#695955;--serif:Georgia,'Times New Roman',serif
 }
 #capoDlg button{min-height:44px;background:none;border:0;border-radius:0;color:var(--vino);box-shadow:none;padding:0}
-#capoDlg header{flex:none;padding-top:env(safe-area-inset-top);display:flex;align-items:center;border-bottom:1px solid var(--filo)}
+#capoDlg header{flex:none;padding-top:var(--alto);display:flex;align-items:center;border-bottom:1px solid var(--filo)}
 #capoDlg header button{width:44px;display:grid;place-items:center}
 #capoDlg header button:first-child{margin-left:-12px}
 #capoDlg header button:last-child{margin-right:-10px}
@@ -324,7 +333,7 @@ dialog::backdrop{background:rgba(43,23,29,.38)}
 .abbinamenti svg{width:16px}
 .escluse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .escluse img{width:100%;height:74px;object-fit:contain;mix-blend-mode:multiply}
-.capo-piede{display:flex;flex:none;gap:20px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--filo)}
+.capo-piede{display:flex;flex:none;gap:20px;padding:10px 0 calc(10px + var(--basso));border-top:1px solid var(--filo)}
 #capoDlg .capo-piede button{min-height:50px;display:flex;align-items:center;justify-content:center;gap:7px}
 #capoDlg .capo-piede .modificaCapo{flex:1;border-radius:10px;background:var(--vino);color:white;font-weight:600}
 #capoDlg .capo-piede .pericolo{color:#972727;font-size:15px}
@@ -332,7 +341,7 @@ dialog::backdrop{background:rgba(43,23,29,.38)}
 
 #apriArchivio{display:flex;align-items:center;width:100%;margin-top:16px;min-height:56px;padding:0;gap:10px;background:none;border:0;border-top:1px solid var(--filo);border-radius:0;color:var(--vino);box-shadow:none;font-size:16px}
 #apriArchivio svg:last-child{margin-left:auto}
-#archivioDlg .testaPagina{position:sticky;top:env(safe-area-inset-top);background:var(--carta)}
+#archivioDlg .testaPagina{position:sticky;top:var(--alto);background:var(--carta)}
 #archivioDlg .testaPagina h1{font-size:clamp(23px,6.7vw,29px)}
 #archivioDlg p{color:var(--muto);font-size:15px;margin:6px 0 24px}
 #archivioDlg article{display:grid;grid-template-columns:22% 1fr auto;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--filo)}
@@ -440,10 +449,10 @@ details.blocco{padding:4px 16px}
 .scelte button{flex:none;display:flex;gap:4px;height:auto;padding:6px;border-radius:var(--r1);background:#fff}
 .scelte button img{width:52px;height:52px;object-fit:contain}
 
-#vArmadio,#vValigia{min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px - env(safe-area-inset-top))}
+#vArmadio,#vValigia{min-height:calc(100vh - 84px);min-height:calc(var(--utile) - 84px)}
 
 /* avvisi */
-#toast,#avviso{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:6;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);width:max-content;padding:4px 6px 4px 18px;min-height:44px;border-radius:999px;background:rgba(43,23,29,.93);color:#fff;font-size:14px;animation:scende .2s ease-out}
+#toast,#avviso{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + var(--alto));z-index:6;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);width:max-content;padding:4px 6px 4px 18px;min-height:44px;border-radius:999px;background:rgba(43,23,29,.93);color:#fff;font-size:14px;animation:scende .2s ease-out}
 #toast{border-radius:26px}
 #toast small{display:block;font-size:13px;line-height:1.28;margin-top:2px}
 #toast button{flex:none;min-height:44px;height:44px;padding:0 14px;font-size:14px;background:#fff;color:var(--bordeaux)}
@@ -472,13 +481,17 @@ details.blocco{padding:4px 16px}
 .testaPagina>.tondo{width:44px;height:44px;min-height:44px}
 .testaPagina svg{width:26px;height:26px}
 .azione{width:100%;min-height:56px;flex:none;font-size:17px;font-weight:600}
-.pieFisso{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));margin:auto -16px calc(-16px - env(safe-area-inset-bottom));padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--fondo) 30%);z-index:2}
+.pieFisso{position:sticky;bottom:calc(-16px - var(--basso));margin:auto -16px calc(-16px - var(--basso));padding:12px 16px calc(16px + var(--basso));background:linear-gradient(transparent,var(--fondo) 30%);z-index:2}
 #componi[open],#coloriDlg[open]{display:flex;flex-direction:column}
 #componi>*,#coloriDlg>*{flex-shrink:0}
 /* menù: si apre dal tasto toccato */
 #menu{padding:6px;width:max-content;min-width:220px;max-width:calc(100vw - 24px);border-radius:22px;margin:auto}
 #menu[open]{animation:spunta .18s cubic-bezier(.3,1.4,.5,1)}
-#menu.ancorato{position:fixed;margin:0;inset:auto}
+#menu.ancorato{
+  position:fixed;margin:0;inset:auto;max-width:calc(100vw - 24px - 2 * var(--lato));max-height:calc(var(--utile) - 24px);
+  left:clamp(calc(var(--lato) + 12px),var(--x),calc(100vw - var(--lato) - var(--menuW) - 12px));
+  top:clamp(calc(var(--alto) + 12px),var(--y),calc(100dvh - var(--basso) - var(--menuH) - 12px))
+}
 #menu::backdrop{background:rgba(43,23,29,.22)}
 #menu button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 16px 0 12px;border:0;border-radius:16px;background:none;box-shadow:none;text-align:left}
 #menu button:active{background:var(--cipria)}
@@ -486,7 +499,7 @@ details.blocco{padding:4px 16px}
 #menu button.pericolo,#menu button.pericolo svg{color:#a3231c}
 #menu button.attivo{background:var(--cipria);font-weight:600}
 /* avvisi vicino al pollice, sopra la barra */
-#toast,#avviso{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}
+#toast,#avviso{top:auto;bottom:calc(84px + var(--basso))}
 /* impostazioni a righe */
 .gruppoImp{margin:0 0 18px}
 .gruppoImp>h3{font:600 13px/1 -apple-system,Roboto,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--rosa);margin:0 0 8px 6px}
@@ -546,7 +559,7 @@ details.blocco{padding:4px 16px}
 .scheda-outfit .riga .menu{margin-left:auto}
 /* viaggi */
 #vValigia{position:relative}
-#nuovoViaggio{position:absolute;right:2px;top:calc(100vh - 160px - env(safe-area-inset-top));top:calc(100dvh - 160px - env(safe-area-inset-top));width:60px;height:60px;min-height:60px;padding:0;border-radius:50%;box-shadow:0 10px 24px rgba(90,31,48,.35);display:flex;align-items:center;justify-content:center}
+#nuovoViaggio{position:absolute;right:2px;top:calc(100vh - 160px - var(--alto));top:calc(100dvh - 160px - var(--alto));width:60px;height:60px;min-height:60px;padding:0;border-radius:50%;box-shadow:0 10px 24px rgba(90,31,48,.35);display:flex;align-items:center;justify-content:center}
 #nuovoViaggio svg{width:28px;height:28px}
 .passi{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
 .passi i{height:5px;border-radius:3px;background:var(--linea)}
@@ -582,15 +595,38 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 #fotoCondividi{display:block;width:100%;max-height:calc(100dvh - 170px);min-height:200px;object-fit:contain;flex:1 1 0;filter:drop-shadow(0 8px 18px rgba(90,31,48,.18))}
 #mandaFoto{width:100%}
 /* ---- 0.35: chiarezza e coerenza ---- */
-#condividiDlg,#scheda,#scegli,#acc,#componi,#coloriDlg,#fotoDlg{padding-top:env(safe-area-inset-top)}
+#condividiDlg,#scheda,#scegli,#acc,#componi,#coloriDlg,#fotoDlg{padding-top:var(--alto)}
 #fotoDlg[open]{display:flex;flex-direction:column;gap:10px}
 #fotoDlg .testaPagina h3{font-size:28px}
 #fotoGrande{margin:auto}
 .eliminaRiga,#elimina{align-items:center;justify-content:center;gap:8px;color:#a3231c}
 .eliminaRiga{display:flex;flex:none;width:100%;min-height:56px}
 /* il tasto principale resta sempre sopra la barra */
-#valigia>.azione{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 8px 18px rgba(90,31,48,.28)}
-#nuovoViaggio{top:calc(100vh - 152px - env(safe-area-inset-top));top:calc(100dvh - 152px - env(safe-area-inset-top))}
+#valigia>.azione{position:sticky;bottom:calc(80px + var(--basso));z-index:2;box-shadow:0 8px 18px rgba(90,31,48,.28)}
+#nuovoViaggio{top:calc(100vh - 152px - var(--alto));top:calc(100dvh - 152px - var(--alto))}
+/* Finestre corte e strette: si può scorrere fino ai comandi sotto il look. */
+@media(max-width:539px) and (max-height:560px){
+  #vOutfit:not([hidden]){height:auto;min-height:calc(var(--utile) - 62px)}
+  #outfit{flex:1 0 auto}
+  #righe{flex:1 0 240px}
+}
+/* In orizzontale il look occupa tutta l’altezza accanto ai comandi. */
+@media(orientation:landscape) and (min-width:540px) and (max-height:600px){
+  #vOutfit:not([hidden]):has(#righe){
+    display:grid;max-width:960px;min-height:250px;column-gap:clamp(12px,2vw,24px);
+    grid-template-columns:minmax(232px,2fr) minmax(0,3fr);grid-template-rows:auto auto 1fr auto auto
+  }
+  #outfit:has(#righe){display:contents}
+  #righe{grid-area:1/2/-1/3;min-height:0}
+  #livelli{grid-area:4/1;border-top:1px solid var(--filo);font-size:13px}
+  #vOutfit .azioni{grid-area:5/1}
+  #oggiBox{min-width:0}
+  #meteoRiga>div:last-child{font-size:13px}
+  #meteoTempo{gap:3px}
+  #quandoBox button.primary{font-size:32px}
+  #quandoBox button{font-size:16px}
+  #righe button>span{font-size:15px}
+}
 /* in Oggi gli avvisi stanno sopra i tasti, non sopra */
 #vOutfit>:is(#toast,#avviso){
   position:static;transform:none;animation:none;flex:none;width:100%;max-width:none;min-height:44px;
@@ -609,7 +645,7 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 #soloPref{display:flex;align-items:center;gap:6px;border-radius:12px}
 #filtriArm button{border-radius:12px;overflow-wrap:anywhere}
 #menu.filtriArmadio{
-  width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  width:min(320px,calc(100vw - 24px));max-height:calc(var(--utile) - 24px);
   background:var(--carta);color:var(--inchiostro);padding:10px 16px;border:0;border-radius:16px;overflow-y:auto
 }
 #menu.filtriArmadio button{min-height:44px;padding:0 6px;font-size:15px;overflow-wrap:anywhere;border-radius:8px}
@@ -637,7 +673,7 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
   --carta:#fffdf9;--vino:#761d3b;--inchiostro:#291e1d;--muto:#70605c;--filo:#e6ded6;
   --rosaTenue:#f7edef;--neutro:#f4f0ea;--testo:var(--inchiostro);--bordeaux:var(--vino);
   --serif:Georgia,'Times New Roman',serif;--margine:clamp(16px,5vw,25px);
-  padding:env(safe-area-inset-top) var(--margine) 0;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom));
+  padding:var(--alto) var(--margine) 0;scroll-padding-bottom:calc(80px + var(--basso));
   scrollbar-color:var(--filo) transparent;scrollbar-width:thin;caret-color:var(--vino)
 }
 #scheda,#campoCapo{
@@ -725,11 +761,11 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 #apriDettagli.attivo:after{content:'';width:6px;height:6px;background:var(--vino);border-radius:50%}
 #scheda .salvaRiga:has(#salta:not([hidden])) #apriDettagli{padding-right:0}
 .salvaRiga:has(#salta:not([hidden])) #apriDettagli span{display:none}
-.salvaRiga{position:sticky;bottom:0;margin:auto calc(-1 * var(--margine)) 0;flex:none;display:flex;flex-wrap:wrap;padding:10px var(--margine) calc(10px + env(safe-area-inset-bottom));background:var(--carta);gap:8px;z-index:1;border-top:1px solid var(--filo)}
+.salvaRiga{position:sticky;bottom:0;margin:auto calc(-1 * var(--margine)) 0;flex:none;display:flex;flex-wrap:wrap;padding:10px var(--margine) calc(10px + var(--basso));background:var(--carta);gap:8px;z-index:1;border-top:1px solid var(--filo)}
 #salva{flex:1}
 #scheda #salta{border-radius:10px;border:1px solid var(--filo);padding:0 16px}
 #mancanti{flex-basis:100%}
-#campoCapo{margin:auto auto 0;width:min(100%,520px);max-width:100%;max-height:90dvh;padding:8px var(--margine) calc(14px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+#campoCapo{margin:auto auto 0;width:min(100%,520px);max-width:100%;max-height:90dvh;padding:8px var(--margine) calc(14px + var(--basso));border-radius:20px 20px 0 0}
 #campoCapo h2{font-size:29px}
 #campoCapo header{border-bottom:1px solid var(--filo)}
 #campoCapo #aggiungiNonCon{display:flex;align-items:center;width:100%;border-block:1px solid var(--filo);min-height:56px;color:var(--inchiostro)}
@@ -753,10 +789,28 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
   #stili label,#tipiCapo button,#stagioniCapo button{font-size:12px}
   #scheda #azioniGem>*,#ritorno button,#fotoScelta button,#fotoScelta label{font-size:13px;gap:4px}
 }
+/* Il modulo resta scorrevole quando il browser riduce lo spazio verticale. */
+@media(max-height:890px){
+  #scheda header{padding:3px 0}
+  #gemini,#ritorno{padding:8px 12px}
+  #areaFoto p{margin:3px 0 5px;line-height:1.3}
+  #comandiFoto,#nomeCapo{padding:0}
+  #campiCapo legend{padding:5px 0 3px}
+  #campiCapo #colori legend{padding:5px 6px 0}
+  #tipiCapo button{min-height:52px;padding:2px 0;gap:2px}
+  #tipiCapo svg{width:26px;height:26px}
+  .salvaRiga{padding-block:7px calc(7px + var(--basso))}
+}
+@media(max-height:710px){
+  .salvaRiga{position:static}
+}
+html.tastiera body::after{content:'';display:block;height:var(--spazioTastiera)}
+html.tastiera #scheda{height:var(--altezzaVisibile);top:var(--inizioVisibile)}
+html.tastiera .salvaRiga{position:static}
 /* Viaggi e armadi condividono la carta e la tipografia di Armadio. */
 #vValigia,#armadiDlg,#rientroDlg,#archivioDlg{--serif:Georgia,'Times New Roman',serif;--muto:#695955;--bordeaux:var(--vino);--raggio:8px}
 #vValigia{max-width:480px;margin:auto;padding-bottom:24px}
-#armadiDlg,#rientroDlg,#archivioDlg{width:100%;height:100dvh;max-height:100dvh;max-width:520px;margin:0 auto;border:0;border-radius:0;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));box-shadow:none;background:var(--carta)}
+#armadiDlg,#rientroDlg,#archivioDlg{width:100%;height:100dvh;max-height:100dvh;max-width:min(520px,100vw - 2 * var(--lato));margin:0 auto;border:0;border-radius:0;padding:var(--alto) 16px calc(24px + var(--basso));box-shadow:none;background:var(--carta)}
 :is(#vValigia,#armadiDlg,#rientroDlg) :where(button,select,input:not([type=checkbox])){min-height:44px;background:transparent;color:var(--vino);padding:0;border:0;border-radius:0;box-shadow:none}
 :is(#vValigia,#armadiDlg,#rientroDlg) :focus-visible{outline:2px solid var(--vino);outline-offset:-2px}
 :is(#vValigia,#armadiDlg,#rientroDlg) :is(select,input:not([type=checkbox])){font-size:16px;border-bottom:1px solid var(--filo);color:var(--inchiostro);margin:0;width:100%;min-width:0}
@@ -863,7 +917,6 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 </style>
 </head>
 <body>
-<div id="versione"></div>
 <main id="pagine">
 <section id="vArmadio" hidden><button class="ingranaggio tondo nudo" aria-label="Impostazioni"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 <header class="testata">
@@ -940,6 +993,7 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
   <button class="voceImp" id="esporta" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M7 8l5-5 5 5M5 14v6h14v-6'/%3E%3C/svg%3E&quot;)">Esporta una copia</button>
   <label class="voceImp" style="--ico:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M5 14v6h14v-6'/%3E%3C/svg%3E&quot;)">Importa un file<input type="file" id="importa" accept=".json,application/json" hidden></label></div>
   <p>I dati restano solo su questo telefono. Esporta spesso e non pubblicare la copia online.</p></div>
+  <div id="versione"></div>
 </section>
 </main>
 <div id="barra" role="navigation" aria-label="Sezioni" class="vetro">
@@ -1095,7 +1149,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.56';
+const VERSIONE='0.57';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -2066,11 +2120,13 @@ function mostraMenu(d,filtri=false){
   d.classList.toggle('filtriArmadio',filtri);
   if(filtri)d.setAttribute('aria-label','Filtri armadio');else d.removeAttribute('aria-label');
   const da=toccato&&Date.now()-toccato.t<1500?toccato.r:null;
-  d.classList.toggle('ancorato',!!da);d.style.left=d.style.top='';d.showModal();
+  d.classList.toggle('ancorato',!!da);d.showModal();
   if(!da)return;
   const w=d.offsetWidth,h=d.offsetHeight,sotto=da.bottom+6+h<innerHeight-12,sinistra=da.left+da.width/2<innerWidth/2;
-  d.style.left=Math.max(12,Math.min(innerWidth-w-12,sinistra?da.left:da.right-w))+'px';
-  d.style.top=Math.max(12,sotto?da.bottom+6:da.top-h-6)+'px';
+  d.style.setProperty('--menuW',w+'px');
+  d.style.setProperty('--menuH',h+'px');
+  d.style.setProperty('--x',(sinistra?da.left:da.right-w)+'px');
+  d.style.setProperty('--y',(sotto?da.bottom+6:da.top-h-6)+'px');
   d.style.transformOrigin=(sinistra?'left ':'right ')+(sotto?'top':'bottom');
 }
 const nomeQuando=g=>g===oggi()?'Oggi':g===sposta(oggi(),1)?'Domani':dataLunga(g,{weekday:'long',day:'numeric',month:'long'});
@@ -2361,6 +2417,28 @@ $('ripristina').onclick=async()=>{if(!await chiedi('Ripristinare la tabella colo
 const paletteCapo=['Bianco','Grigio','Nero','Beige','Marrone','Bordeaux','Rosso','Rosa','Giallo','Arancione','Verde','Azzurro','Jeans','Blu','Viola','Fantasia'];
 for(const n of paletteCapo){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='colore';i.value=n;i.setAttribute('aria-label',n);l.title=n;l.append(i,pallino(n));$('colori').append(l)}
 $('versione').textContent='v'+VERSIONE;
+
+// Su iOS e Android la tastiera può ridurre solo la porzione visibile della pagina.
+if(window.visualViewport){
+  const area=window.visualViewport,radice=document.documentElement;
+  function adattaTastiera(){
+    const campo=document.activeElement,spazio=innerHeight-area.height;
+    const aperta=area.scale===1&&spazio>100&&campo.matches('textarea,input:is([type=text],[type=search],[type=number],:not([type]))');
+    radice.classList.toggle('tastiera',aperta);
+    if(!aperta)return;
+    radice.style.setProperty('--spazioTastiera',spazio+'px');
+    radice.style.setProperty('--altezzaVisibile',area.height+'px');
+    radice.style.setProperty('--inizioVisibile',area.offsetTop+'px');
+    const r=campo.getBoundingClientRect();
+    if(r.bottom>area.offsetTop+area.height-8||r.top<area.offsetTop)
+      campo.scrollIntoView({block:'center',inline:'nearest'});
+  }
+  area.addEventListener('resize',adattaTastiera);
+  area.addEventListener('scroll',()=>{
+    if(radice.classList.contains('tastiera'))radice.style.setProperty('--inizioVisibile',area.offsetTop+'px');
+  });
+  for(const evento of ['focusin','focusout'])document.addEventListener(evento,()=>requestAnimationFrame(adattaTastiera));
+}
 // --- Valigia ---
 function stagioneOk(c,clima,stile,inValigia=false){
   if(!c.stagione||c.stagione==='Tutte')return true;

@@ -87,6 +87,15 @@ def verifica(browser, url):
     assert pagina.evaluate("capi.length===3&&stato.valigie[0].nome==='Roma'")
     assert 'Importati' in importa(dati)
     assert pagina.evaluate("stato.diario['2025-03-16'].length===1 && capi.length===3")
+    # Un capo archiviato resta legato alla sede e al diario anche dopo un riavvio.
+    for capo in dati['capi']:
+        if capo['id'] == 'a':
+            capo['archiviato'] = True
+    assert 'Importati' in importa(dati)
+    pagina.reload()
+    pagina.wait_for_function("archiviati.has('a') && capi.length===2")
+    assert pagina.evaluate("sedeCapo('a')==='ct' && !inSede('ct').length")
+    assert pagina.evaluate("capiStorici(stato.diario['2025-03-16'][0]).some(c=>c.id==='a' && c.archiviato)")
     assert not errori, errori
     pagina.close()
     print('OK backup, annullamento, file danneggiati, errore di scrittura e riapertura')
