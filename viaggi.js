@@ -46,10 +46,10 @@ const disponibiliPer=v=>[...inSede(partenzaDi(v)),...inSede(destinazioneDi(v))];
 const usatiNelViaggio=v=>[...new Set([...v.giorni.flatMap(g=>g.ids),...(v.obbligati||[])])];
 function capiValigia(v){
   const ids=v.chiuso?v.chiuso.valigia:usatiNelViaggio(v).filter(id=>sedeCapo(id)===partenzaDi(v));
-  return capiDi(ids);
+  return v.chiuso?capiStorici(ids):capiDi(ids);
 }
 function sulPosto(v){
-  if(v.chiuso)return capiDi(v.chiuso.locali);
+  if(v.chiuso)return capiStorici(v.chiuso.locali);
   const sede=destinazioneDi(v);
   return sede?capiDi(usatiNelViaggio(v).filter(id=>sedeCapo(id)===sede)):[];
 }
@@ -457,7 +457,7 @@ function apriRientro(v){
 
 function lookViaggio(v,g,n,metti,modifica){
   const d=document.createElement('article');d.className='lookViaggio';
-  const capiLook=capiDi(g.ids),ammessi=new Set(disponibiliPer(v).map(c=>c.id));
+  const capiLook=v.chiuso?capiStorici(g.ids):capiDi(g.ids),ammessi=new Set(disponibiliPer(v).map(c=>c.id));
   const titolo=elemento('div','');titolo.className='testaLook';titolo.append(elemento('b',g.stile));
   if(!v.chiuso&&g.stile!=='Extra'&&capiLook.length){
     const cambia=bottone('Altra proposta',()=>{

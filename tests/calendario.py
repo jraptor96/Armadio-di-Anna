@@ -58,8 +58,19 @@ def verifica(browser, url, width, height):
     page.wait_for_selector('#toast')
     assert js("firma(stato.diario[oggi()][0])==='a+s+v' && stato.piani[oggi()].length===1")
     assert page.inner_text('#statoLook').startswith('Indossato')
+    # Il segnalibro aggiunto subito dopo la registrazione deve restare anche dopo Annulla.
+    tap('#cuore')
+    assert js("stato.preferiti.some(f=>f.id==='a+s')")
+    assert js('''()=>{
+      const b=$('toast').querySelector('button'),r=b.getBoundingClientRect();
+      return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    }'''), 'Un avviso copre Annulla'
     tap('#toast button')
     page.wait_for_function("!stato.diario[oggi()] && stato.piani[oggi()].length===2 && pianoCaricato===stato.piani[oggi()][0]")
+    assert page.get_attribute('#cuore', 'aria-pressed') == 'true'
+    assert js("stato.preferiti.some(f=>f.id==='a+s') && !stato.indossati.v")
+    assert js("tx('readonly',s=>s.get('stato'),'dati').then(d=>d.preferiti.length===1&&!d.diario[oggi()])")
+    tap('#cuore')
     tap('#statoLook')
     page.wait_for_function("!passo && vista==='vCalendario'")
     assert page.locator('#mese [aria-current="date"] .extra').inner_text() == '2'

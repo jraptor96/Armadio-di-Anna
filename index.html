@@ -330,6 +330,18 @@ dialog::backdrop{background:rgba(43,23,29,.38)}
 #capoDlg .capo-piede .pericolo{color:#972727;font-size:15px}
 @media(max-height:600px){.capo-foto{flex-basis:34dvh;padding:8px 0}}
 
+#apriArchivio{display:flex;align-items:center;width:100%;margin-top:16px;min-height:56px;padding:0;gap:10px;background:none;border:0;border-top:1px solid var(--filo);border-radius:0;color:var(--vino);box-shadow:none;font-size:16px}
+#apriArchivio svg:last-child{margin-left:auto}
+#archivioDlg .testaPagina{position:sticky;top:env(safe-area-inset-top);background:var(--carta)}
+#archivioDlg .testaPagina h1{font-size:clamp(23px,6.7vw,29px)}
+#archivioDlg p{color:var(--muto);font-size:15px;margin:6px 0 24px}
+#archivioDlg article{display:grid;grid-template-columns:22% 1fr auto;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--filo)}
+#archivioDlg img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
+#archivioDlg h2{font:400 20px/1.1 var(--serif);margin:0 0 5px;overflow-wrap:anywhere}
+#archivioDlg small{color:var(--muto);font-size:14px;overflow-wrap:anywhere}
+#archivioDlg button{min-height:44px;background:transparent;color:var(--vino);border:0;box-shadow:none;padding:0}
+#archivioDlg article button{font-size:15px;font-weight:500}
+
 /* Calendario */
 #vCalendario{max-width:480px;margin:auto;padding-top:10px;font-variant-numeric:tabular-nums}
 #vCalendario :where(button,label.btn){display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0;border:none;border-radius:0;background:none;color:var(--vino);box-shadow:none}
@@ -432,7 +444,9 @@ details.blocco{padding:4px 16px}
 
 /* avvisi */
 #toast,#avviso{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:6;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);width:max-content;padding:4px 6px 4px 18px;min-height:44px;border-radius:999px;background:rgba(43,23,29,.93);color:#fff;font-size:14px;animation:scende .2s ease-out}
-#toast button{min-height:36px;height:36px;padding:0 14px;font-size:14px;background:#fff;color:var(--bordeaux)}
+#toast{border-radius:26px}
+#toast small{display:block;font-size:13px;line-height:1.28;margin-top:2px}
+#toast button{flex:none;min-height:44px;height:44px;padding:0 14px;font-size:14px;background:#fff;color:var(--bordeaux)}
 #avviso{padding:10px 18px;border-radius:22px;white-space:pre-line}
 #chiedi p{white-space:pre-line}
 
@@ -451,7 +465,7 @@ details.blocco{padding:4px 16px}
 @keyframes spunta{from{opacity:0;scale:.6}}
 #bolla.via{animation:none;pointer-events:none}
 .volo{position:fixed;z-index:20;object-fit:contain;pointer-events:none;margin:0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* ---- 0.31: menù e schermate interne ---- */
 .testaPagina{display:flex;align-items:center;gap:4px;min-height:60px;margin:0 -8px 4px;flex:none}
 .testaPagina h1,.testaPagina h3{flex:1;margin:0;min-width:0;font:500 28px/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -578,7 +592,13 @@ button,.btn,fieldset label,.meseBarra,.piede,.etichette span{border-radius:var(-
 #valigia>.azione{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 8px 18px rgba(90,31,48,.28)}
 #nuovoViaggio{top:calc(100vh - 152px - env(safe-area-inset-top));top:calc(100dvh - 152px - env(safe-area-inset-top))}
 /* in Oggi gli avvisi stanno sopra i tasti, non sopra */
-body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-bottom))}
+#vOutfit>:is(#toast,#avviso){
+  position:static;transform:none;animation:none;flex:none;width:100%;max-width:none;min-height:44px;
+  padding:0 12px;border-radius:8px;margin:3px 0 7px;background:#f7edef;color:var(--inchiostro);line-height:1.28
+}
+#vOutfit>#toast button{margin-left:auto;background:none;padding:0 3px;color:var(--vino);font-weight:600;box-shadow:none;border:0}
+#vOutfit>#toast small{color:#694853}
+#vOutfit>:is(#toast,#avviso)~#outfit #righe{min-height:180px}
 .daDove{display:inline-flex;flex:none;gap:4px}
 #oggiBox .daDove button{padding:0 10px;border-radius:10px}
 #oggiBox .daDove button.primary{background:var(--bordeaux);color:#fff}
@@ -734,9 +754,9 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
   #scheda #azioniGem>*,#ritorno button,#fotoScelta button,#fotoScelta label{font-size:13px;gap:4px}
 }
 /* Viaggi e armadi condividono la carta e la tipografia di Armadio. */
-#vValigia,#armadiDlg,#rientroDlg{--serif:Georgia,'Times New Roman',serif;--muto:#695955;--bordeaux:var(--vino);--raggio:8px}
+#vValigia,#armadiDlg,#rientroDlg,#archivioDlg{--serif:Georgia,'Times New Roman',serif;--muto:#695955;--bordeaux:var(--vino);--raggio:8px}
 #vValigia{max-width:480px;margin:auto;padding-bottom:24px}
-#armadiDlg,#rientroDlg{width:100%;height:100dvh;max-height:100dvh;max-width:520px;margin:0 auto;border:0;border-radius:0;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));box-shadow:none;background:var(--carta)}
+#armadiDlg,#rientroDlg,#archivioDlg{width:100%;height:100dvh;max-height:100dvh;max-width:520px;margin:0 auto;border:0;border-radius:0;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));box-shadow:none;background:var(--carta)}
 :is(#vValigia,#armadiDlg,#rientroDlg) :where(button,select,input:not([type=checkbox])){min-height:44px;background:transparent;color:var(--vino);padding:0;border:0;border-radius:0;box-shadow:none}
 :is(#vValigia,#armadiDlg,#rientroDlg) :focus-visible{outline:2px solid var(--vino);outline-offset:-2px}
 :is(#vValigia,#armadiDlg,#rientroDlg) :is(select,input:not([type=checkbox])){font-size:16px;border-bottom:1px solid var(--filo);color:var(--inchiostro);margin:0;width:100%;min-width:0}
@@ -864,6 +884,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 <div class="chips" id="filtriArm" hidden></div>
 <div id="ripiani"></div>
 <div id="griglia"></div>
+<button id="apriArchivio" aria-haspopup="dialog" hidden></button>
 <p id="vuoto" class="nota">Tocca «Aggiungi» per inserire il primo capo.</p>
 
 </div>
@@ -926,6 +947,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 </div>
 
 
+<dialog id="archivioDlg" aria-label="Capi archiviati"></dialog>
 <dialog id="armadiDlg" aria-label="Armadi"></dialog>
 <dialog id="rientroDlg" aria-label="Rientro"></dialog>
 <dialog id="menu"></dialog>
@@ -1073,7 +1095,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.55';
+const VERSIONE='0.56';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1095,6 +1117,8 @@ Scegli una sola posa in base al prodotto.
 
 Centra il prodotto per intero con un margine libero su tutti i lati. Usa luce morbida e conserva le ombre naturali sul prodotto. Per lo scontorno usa uno sfondo uniforme verde acceso (#00FF00). Se il prodotto contiene verde, usa invece magenta (#FF00FF). Nessuna ombra o sfumatura sullo sfondo, nessun riflesso colorato sul prodotto.`;
 const $=id=>document.getElementById(id);
+const movimentoRidotto=matchMedia('(prefers-reduced-motion: reduce)');
+const archiviati=new Map();
 let db,capi=[],filtroSede='',filtro='Tutti',corrente=null,immagine='';
 
 const apri=()=>new Promise((ok,ko)=>{const r=indexedDB.open('armadio',2);
@@ -1108,7 +1132,11 @@ const norm=c=>{const {stile,...x}=c;x.colore=colore(c.colore);if(x.categoria==='
 const vuotoStato=()=>({id:'stato',preferiti:[],indossati:{},bocciati:[],diario:{},piani:{},valigie:[],armadi:[],aperta:null,casa:null,meteo:{},colori:{},valigia:null,vietate:[],foto:{}});
 let stato=vuotoStato();
 const salvaStato=()=>(revisione++,tx('readwrite',s=>s.put(stato),'dati').catch(()=>alert('Salvataggio non riuscito')));
-async function carica(){coda=[];capi=(await tx('readonly',s=>s.getAll())).map(norm);
+async function carica(){
+  const tutti=(await tx('readonly',s=>s.getAll())).map(norm);
+  archiviati.clear();
+  for(const c of tutti)if(c.archiviato)archiviati.set(c.id,c);
+  coda=[];capi=tutti.filter(c=>!c.archiviato);
   stato={...vuotoStato(),...await tx('readonly',s=>s.get('stato'),'dati')};revisione++;disegna();outfit=null;storia=[];mostraVista(!capi.length&&vista==='vOutfit'?'vArmadio':vista);
   uniformaTutte().then(async n=>{await preparaMiniature();if(n){revisione++;mostraVista(vista)}})}
 const NOME=c=>({Bottom:'Pantaloni e gonne',Maglia:'Maglieria',Giacca:'Soprabito'}[c]||c);
@@ -1192,7 +1220,9 @@ function disegna(){
     }));
     for(const r of $('ripiani').querySelectorAll('.ripiano'))r.scrollLeft=posizioni.get(r.dataset.tipo)||0;
   }
-  $('vuoto').hidden=capi.length>0;
+  $('vuoto').hidden=!!(capi.length||archiviati.size);
+  $('apriArchivio').hidden=!archiviati.size;
+  if(archiviati.size)$('apriArchivio').innerHTML=icona(SCATOLA)+'Capi archiviati · '+archiviati.size+icona('<path d="m9 5 7 7-7 7"/>');
 }
 function rivelaCapo(id){
   // Mantieni ricerca e filtri quando il capo è già fra i risultati.
@@ -1227,6 +1257,7 @@ function tenuto(el,apri,tocca){
 function premuto(el,c){tenuto(el,()=>apriBolla(c,el.querySelector('img')),()=>{apriCapo(c);ingrandisci(el.querySelector('img'))})}
 function chiudiBolla(){
   const b=$('bolla');if(b.hidden)return;
+  if(movimentoRidotto.matches){b.hidden=true;b.replaceChildren();return}
   const ombra=b.cloneNode(true);ombra.className='via';document.body.append(ombra);
   ombra.animate([{opacity:1},{opacity:0}],{duration:150}).onfinish=()=>ombra.remove();
   b.hidden=true;b.replaceChildren();
@@ -1247,18 +1278,55 @@ function bolle(c,origine,azioni){
     const v=document.createElement('div');v.className='voce';v.style.animationDelay=(60+i*35)+'ms';v.append(b,elemento('span',t));return v}));
   $('toast')?.remove();$('avviso')?.remove();
   $('bolla').replaceChildren(foto,voci);$('bolla').hidden=false;sincroStoria();
-  const a=img.getBoundingClientRect();if(!a.width||!da.width)return;
+  const a=img.getBoundingClientRect();if(movimentoRidotto.matches||!a.width||!da.width)return;
   const k=Math.min(da.width/a.width,da.height/a.height);
   foto.animate([{transform:`translate(${da.left+da.width/2-a.left-a.width/2}px,${da.top+da.height/2-a.top-a.height/2}px) scale(${k})`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.25,1.1,.35,1)'});
 }
 function apriBolla(c,origine){
+  const conserva=daArchiviare(c.id);
   bolle(c,origine,[[c.preferito?'Preferito':'Preferisci',CUORE,()=>preferisci(c)],['Modifica','<path d="M4 20h4L19 9l-4-4L4 16z"/>',()=>modifica(c)],
-    ['Non abbinare','<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',()=>nonAbbinare(c)],['Elimina',CESTINO,()=>eliminaCapo(c)]]);
+    ['Non abbinare','<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',()=>nonAbbinare(c)],[conserva?'Archivia':'Elimina',conserva?SCATOLA:CESTINO,()=>eliminaCapo(c)]]);
   if(c.preferito)$('bolla').querySelector('.pallina svg').setAttribute('fill','currentColor');
 }
 $('bolla').onclick=e=>{if(e.target===$('bolla'))chiudiBolla()};
 async function preferisci(c){coda=[];c.preferito=!c.preferito;await tx('readwrite',s=>s.put(c));disegna()}
-function eliminaCapo(c){annullabile('Capo eliminato',async()=>{await tx('readwrite',s=>s.delete(c.id));await carica()},c)}
+// I capi con uno storico restano nello stesso archivio, con identità e sede originali.
+// Solo il diario e i viaggi conclusi possono usare le foto fuori dall'armadio attivo.
+const SCATOLA='<path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/>';
+function daArchiviare(id){
+  return !!stato.indossati[id]||[stato.diario,stato.piani].some(m=>Object.values(m).some(l=>l.some(ids=>ids.includes(id))))||
+    stato.preferiti.some(f=>f.ids.includes(id))||stato.valigie.some(v=>usatiNelViaggio(v).includes(id)||
+      v.chiuso&&[v.chiuso.valigia,v.chiuso.locali].some(l=>l?.includes(id)));
+}
+function eliminaCapo(c){
+  const conserva=daArchiviare(c.id);
+  annullabile(conserva?'Capo archiviato':'Capo eliminato',async()=>{
+    await tx('readwrite',s=>conserva?s.put({...c,archiviato:true}):s.delete(c.id));
+    await carica();
+  },{campi:[],capo:c});
+}
+function apriArchivio(){
+  const d=$('archivioDlg');
+  const nodi=[testaPagina('Capi archiviati',()=>d.close()),
+    elemento('p','Restano nel calendario e nei viaggi conclusi. Ripristina un capo per usarlo di nuovo.')];
+  for(const c of archiviati.values()){
+    const r=document.createElement('article'),dati=document.createElement('div');
+    dati.append(elemento('h2',c.nome),elemento('small',nomeSede(sedeCapo(c.id))));
+    const ripristina=bottone('Ripristina',async()=>{
+      ripristina.disabled=true;
+      const {archiviato,...attivo}=c;
+      try{await tx('readwrite',s=>s.put(attivo))}
+      catch{ripristina.disabled=false;avvisa('Ripristino non riuscito. Riprova.');return}
+      d.close();await carica();
+      if(vista==='vArmadio')rivelaCapo(c.id);
+      avvisa(c.nome+' di nuovo in armadio');
+    });
+    ripristina.setAttribute('aria-label','Ripristina '+c.nome);
+    r.append(miniatura(c),dati,ripristina);nodi.push(r);
+  }
+  d.replaceChildren(...nodi);d.showModal();d.scrollTop=0;
+}
+$('apriArchivio').onclick=apriArchivio;
 function nonAbbinare(c,dopo){
   scegli({titolo:'Non abbinare con',multiplo:true,scelti:capiDi(partner(c.id)).map(x=>x.id),categorie:CATEGORIE.filter(k=>k!==c.categoria),
     fatto:ids=>{stato.vietate=[...stato.vietate.filter(k=>!k.split('|').includes(c.id)),...ids.map(x=>kCoppia(c.id,x))];coda=[];salvaStato();dopo&&dopo()}});
@@ -1307,8 +1375,9 @@ function disegnaCapo(c){
   }
   corpo.append(abbinamenti,escluse);
   const piede=document.createElement('div');piede.className='capo-piede';
-  const elimina=bottone('Elimina',()=>{$('capoDlg').close();eliminaCapo(c)});
-  elimina.className='pericolo';elimina.insertAdjacentHTML('afterbegin',icona(CESTINO));
+  const conserva=daArchiviare(c.id);
+  const elimina=bottone(conserva?'Archivia':'Elimina',()=>{$('capoDlg').close();eliminaCapo(c)});
+  elimina.classList.toggle('pericolo',!conserva);elimina.insertAdjacentHTML('afterbegin',icona(conserva?SCATOLA:CESTINO));
   const apri=bottone('Modifica capo',()=>{$('capoDlg').close();modifica(c)});apri.className='modificaCapo';
   piede.append(elimina,apri);
   $('capoDlg').replaceChildren(testa,foto,corpo,piede);
@@ -1494,6 +1563,7 @@ function preparaCapo(c,stili=[],stagione='Tutte'){
   $('preferito').checked=!!c?.preferito;
   $('senzaSfondo').checked=!c||!!c.originale;
   $('elimina').hidden=!c;
+  $('elimina').textContent=c&&daArchiviare(c.id)?'Archivia capo':'Elimina capo';
   $('titoloScheda').textContent=c?'Modifica capo':filtroSede?'Nuovo capo · '+nomeSede(filtroSede):'Nuovo capo';
   $('copia').textContent='Copia istruzioni';$('testoPrompt').hidden=true;
   $('azioniGem').classList.remove('copiato');$('avvisoCopia').hidden=true;
@@ -1729,7 +1799,7 @@ $('form').onsubmit=async e=>{
 $('elimina').onclick=()=>{const c=corrente;campoCapo.close();$('scheda').close();eliminaCapo(c)};
 async function esporta(){stato.ultimoBackup=Date.now();salvaStato();const a=document.createElement('a');
   const foto=(await Promise.all(Object.values(stato.foto).flat().map(id=>tx('readonly',s=>s.get(id),'dati')))).filter(Boolean);
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({capi,stato,foto})],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({capi:[...capi,...archiviati.values()],stato,foto})],{type:'application/json'}));
   a.download='armadio-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 $('esporta').onclick=esporta;
 // I file più vecchi possono contenere i soli capi o usare "stile" al singolare.
@@ -1745,6 +1815,7 @@ function preparaBackup(d){
     testo(c.categoria)&&(c.stili===undefined||ids(c.stili)))&&unici(d.capi),'i capi');
   const foto=d.foto===undefined?[]:d.foto;
   verifica(lista(foto,f=>oggetto(f)&&testo(f.id)&&f.id.startsWith('foto:')&&testo(f.immagine))&&unici(foto),'le foto');
+  verifica(d.capi.every(c=>c.archiviato===undefined||typeof c.archiviato==='boolean'),'i capi archiviati');
   const capi=d.capi.map(norm);
   if(d.stato===undefined){
     verifica(!foto.length,'il calendario delle foto');
@@ -1754,7 +1825,7 @@ function preparaBackup(d){
   const stato={...vuotoStato(),...d.stato,id:'stato'};
   verifica(lista(stato.armadi,a=>conCapi(a)&&testo(a.id)&&testo(a.nome))&&unici(stato.armadi),'gli armadi');
   const viaggio=v=>oggetto(v)&&lista(v.giorni,conCapi)&&ids(v.obbligati??[])&&ids(v.spunte??[])&&
-    lista(v.inCalendario??[],ids)&&(!v.inizio||typeof v.inizio==='string'&&Number.isFinite(Date.parse(v.inizio)));
+    lista(v.inCalendario??[],x=>Array.isArray(x)&&x.length===2&&testo(x[0])&&typeof x[1]==='string')&&(!v.inizio||typeof v.inizio==='string'&&Number.isFinite(Date.parse(v.inizio)));
   verifica(lista(stato.valigie,viaggio)&&(!stato.valigia||viaggio(stato.valigia)),'i viaggi');
   for(const v of [...stato.valigie,stato.valigia].filter(Boolean)){
     v.spunte??=[];
@@ -1767,7 +1838,7 @@ function preparaBackup(d){
   verifica(Object.values(stato.proposte??{}).every(p=>oggetto(p)&&ids(p.o)&&lista(p.b??[],ids)),'le proposte');
   return {capi,foto,stato};
 }
-function salvaBackup(d){
+function scriviArchivio(d){
   return new Promise((ok,ko)=>{
     // Anche un errore sincrono di put deve annullare le scritture già accodate.
     const t=db.transaction(['capi','dati'],'readwrite');
@@ -1787,12 +1858,14 @@ $('importa').onchange=async e=>{
   let d;
   try{
     d=preparaBackup(JSON.parse((await f.text()).replace(/^\uFEFF/,'')));
-    const presenti=new Set(capi.map(c=>c.id)),aggiornati=d.capi.filter(c=>presenti.has(c.id)).length;
+    const presenti=new Set([...capi.map(c=>c.id),...archiviati.keys()]),aggiornati=d.capi.filter(c=>presenti.has(c.id)).length;
     const messaggio=['Importare il backup?','Capi nuovi · '+(d.capi.length-aggiornati),'Capi da aggiornare · '+aggiornati];
+    const nascosti=d.capi.filter(c=>c.archiviato).length;
+    if(nascosti)messaggio.push('Di cui archiviati · '+nascosti);
     if(d.stato)messaggio.push('','Gli armadi, gli outfit salvati, il calendario con le foto, i viaggi e le preferenze verranno sostituiti con quelli del file.');
     else messaggio.push('','Il file contiene solo capi. Il resto dell’archivio rimarrà invariato.');
     if(!await chiedi(messaggio.join('\n'),'Importa'))return;
-    await salvaBackup(d);
+    await scriviArchivio(d);
   }catch(err){
     const motivo=err?.name==='QuotaExceededError'?'Spazio insufficiente sul dispositivo.':
       err?.name==='Error'?err.message:'Controlla il file e lo spazio disponibile.';
@@ -1900,11 +1973,18 @@ function salvaProposta(){
   // Il piano ha già una sede nel calendario e non sostituisce una proposta precedente.
   if(pianoCaricato)return;
   const p={manuale:sceltaManuale,clima:firmaClima(dataOutfit),o:Object.values(outfit).map(c=>c.id),b:Object.entries(blocchi).map(([k,c])=>[k,c.id])};
+  if(salvatoAperto)p.salvato=salvatoAperto;
   if(JSON.stringify(stato.proposte?.[dataOutfit])===JSON.stringify(p))return;
   stato.proposte={...Object.fromEntries(Object.entries(stato.proposte||{}).filter(([g])=>g>=oggi())),[dataOutfit]:p};
   tx('readwrite',s=>s.put(stato),'dati').catch(()=>{});
 }
-let pianoCaricato=null;
+let pianoCaricato=null,salvatoAperto=null;
+// La griglia mostra la base. Il riferimento distingue due varianti salvate
+// con gli stessi capi e accessori diversi, anche dopo aver riaperto la PWA.
+function varianteSalvata(){
+  if(!outfit||!salvatoAperto)return;
+  return stato.preferiti.find(f=>f.id===salvatoAperto&&corrispondeAlPiano(idsDi(outfit),f.ids));
+}
 function pianoDelLook(g,ids){
   const piani=stato.piani[g]||[];
   if(pianoCaricato&&piani.includes(pianoCaricato)&&corrispondeAlPiano(ids,pianoCaricato))return pianoCaricato;
@@ -1923,14 +2003,14 @@ function riprendiPiano(){
   return false;
 }
 function riprendi(){
-  pianoCaricato=null;
+  pianoCaricato=null;salvatoAperto=null;
   if(riprendiPiano())return true;
   const g=quando(),p=stato.proposte?.[g];if(!p||meteoCambiato(p,g))return false;
   const trova=id=>capi.find(c=>c.id===id),l=p.o.map(trova);
   if(!l.length||l.some(c=>!c))return false;
   const o=recuperaLook(comeOutfit(l),p.manuale===true,p.b?.find(([k])=>k==='Scarpe')?.[1]??null);
   if(!o||Object.keys(o).length!==l.length)return false;
-  sceltaManuale=p.manuale===true;
+  sceltaManuale=p.manuale===true;salvatoAperto=p.salvato||null;
   outfit=o;blocchi=Object.fromEntries((p.b||[]).filter(([k,id])=>o[k]?.id===id).map(([k])=>[k,o[k]]));
   coda=[];storia=sessione[g]?.storia||[];
   disegnaOutfit();return true;
@@ -1962,7 +2042,7 @@ function escludiDa(ids,solo){
   const l=capiDi(ids),voci=l.flatMap((a,n)=>l.slice(n+1).filter(b=>!vietati(a.id,b.id)&&(!solo||a.id===solo||b.id===solo)).map(b=>[solo?'Mai con '+(a.id===solo?b:a).nome:a.nome+' ✕ '+b.nome,()=>
     annullabile('Non verranno più proposti insieme',()=>{stato.vietate.push(kCoppia(a.id,b.id));salvaStato();coda=[];storia=[];
       if(vista==='vOutfit'){if(outfit&&!ammesso(outfit)){outfit=null;prossima()}else disegnaOutfit();disegnaOggi()}
-      if(vista==='vArmadio')disegna();if(vista==='vValigia')disegnaValigia();if(vista==='vCalendario')disegnaGiorno()})]));
+      if(vista==='vArmadio')disegna();if(vista==='vValigia')disegnaValigia();if(vista==='vCalendario')disegnaGiorno()},{campi:['vietate','proposte']})]));
   if(voci.length)apriMenu(voci);else alert('Sono già tutti esclusi tra loro');
 }
 // le finestrelle si chiudono anche toccando fuori
@@ -1997,12 +2077,16 @@ const nomeQuando=g=>g===oggi()?'Oggi':g===sposta(oggi(),1)?'Domani':dataLunga(g,
 // “Lo metto”: prima gli accessori (a mano), poi oggi va nel diario e i giorni dopo si pianificano
 function metto(g,ids){
   const piano=g===oggi()&&vista==='vOutfit'?pianoDelLook(g,ids):null;
-  scegliAccessori(ids,g>oggi()?'Metto domani':'Lo metto',tutti=>mettoDavvero(g,tutti,piano),piano||[],g);
+  const base=senzaAcc(capiDi(ids)).map(c=>c.id);
+  if(!base.length){avvisa('Aggiungi i capi dell’outfit prima di registrarlo.');return}
+  if(coppieVietate(base).length){avvisa('Hai scelto di non abbinare due di questi capi.');return}
+  const preselezione=vista==='vOutfit'?varianteSalvata()?.ids||piano||[]:ids;
+  scegliAccessori(base,g>oggi()?'Metto domani':'Lo metto',tutti=>mettoDavvero(g,tutti,piano),preselezione,g);
 }
 function mettoDavvero(g,ids,piano=null){
   if(g>oggi()&&contiene(stato.piani,g,ids)){alert('È già pianificato');return}
   if(g<=oggi()&&contiene(stato.diario,g,ids)&&!piano&&!contiene(stato.piani,g,ids)){alert('Già segnato per oggi');return}
-  annullabile(g>oggi()?'Pianificato per '+nomeQuando(g).toLowerCase()+' ✓':'Segnato ✓',()=>{
+  annullabile(g>oggi()?'Pianificato per '+nomeQuando(g).toLowerCase():'Registrato nel diario',()=>{
     if(g>oggi())stato.piani[g]=[...(stato.piani[g]||[]),ids];
     else{
       registra(g,ids,piano);
@@ -2034,11 +2118,11 @@ $('chiudiAcc').onclick=()=>$('acc').close();
 $('fattoAcc').onclick=()=>{$('acc').close();accFine([...accBase,...accScelti])};
 function nonMiPiace(){
   const id=chiave(outfit);
-  if(stato.preferiti.some(f=>f.id===id)){alert('È tra gli outfit salvati: togli prima il segnalibro.');return}
+  if(varianteSalvata()||stato.preferiti.some(f=>f.id===id)){alert('È tra gli outfit salvati: togli prima il segnalibro.');return}
   annullabile('Non te lo ripropongo',()=>{
     if(!stato.bocciati.includes(id))stato.bocciati.push(id);
     delete stato.proposte?.[quando()];sceltaManuale=false;salvaStato();coda=[];prossima();
-  });
+  },{campi:['bocciati','proposte']});
 }
 const icona=d=>'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 const SALVA='<path d="M6 4h12v16l-6-4-6 4z"/>';
@@ -2164,16 +2248,17 @@ function altreAzioni(){const ids=idsDi(outfit);apriMenu([
     ['Modifica',()=>componiOggi(ids)],
     ['Proposta precedente',precedente],['Non mi piace',()=>{nonMiPiace()}]])}
 function disegnaCuore(){
-  const b=$('cuore');if(!b||!outfit)return;const salvato=stato.preferiti.some(f=>f.id===chiave(outfit));
+  const b=$('cuore');if(!b||!outfit)return;const salvato=!!varianteSalvata()||stato.preferiti.some(f=>f.id===chiave(outfit));
   b.innerHTML=icona(SALVA);b.setAttribute('aria-pressed',salvato);b.firstChild.setAttribute('fill',salvato?'#5a1f30':'none');
 }
 function scivola(verso){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(movimentoRidotto.matches)return;
   for(const b of document.querySelectorAll('#righe button')){
     if(!blocchi[b.dataset.cat])b.animate([{opacity:.25,transform:'translateX('+verso*12+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});
   }
 }
 function disegnaOutfit(){
+  if(!sceltaManuale||!varianteSalvata())salvatoAperto=null;
   if(pianoCaricato&&(domani||!outfit||!corrispondeAlPiano(idsDi(outfit),pianoCaricato)))pianoCaricato=null;
   disegnaStatoOggi();disegnaStrumenti();
   if(!outfit){const p=elemento('p',''),manca=mancano(adatti);
@@ -2192,13 +2277,14 @@ function disegnaOutfit(){
   righe.dataset.size=ordine.length;righe.setAttribute('aria-live','polite');
   righe.append(...ordine.map(tesseraOggi));
   const azioni=document.createElement('div');azioni.className='azioni';
-  const cuore=bottone('',()=>{const o=outfit,ids=idsDi(o),id=chiave(o),n=stato.preferiti.findIndex(f=>f.id===id);
-    if(n<0){stato.preferiti.push({id,ids});stato.bocciati=stato.bocciati.filter(x=>x!==id)}else{stato.preferiti.splice(n,1)}
-    coda=[];salvaStato();disegnaCuore();avvisa(n<0?'Salvato in Armadio › Salvati':'Tolto dai salvati');$('cuore').animate([{scale:1},{scale:1.25},{scale:1}],{duration:260})});cuore.id='cuore';cuore.setAttribute('aria-label','Salva outfit');
+  const cuore=bottone('',()=>{const ids=idsDi(outfit),id=varianteSalvata()?.id||chiave(outfit),n=stato.preferiti.findIndex(f=>f.id===id);
+    if(n<0){stato.preferiti.push({id,ids});stato.bocciati=stato.bocciati.filter(x=>x!==id)}else{stato.preferiti.splice(n,1);salvatoAperto=null;salvaProposta()}
+    coda=[];salvaStato();disegnaCuore();avvisa(n<0?'Aggiunto ai salvati':'Tolto dai salvati');
+    if(!movimentoRidotto.matches)$('cuore').animate([{scale:1},{scale:1.25},{scale:1}],{duration:260})});cuore.id='cuore';cuore.setAttribute('aria-label','Salva outfit');
   const ok=primario('',()=>{navigator.vibrate?.(12);metto(quando(),idsDi(outfit))});ok.id='lometto';
   ok.innerHTML=icona('<path d="M5 12l5 5 9-10"/>')+(domani?'Metto domani':'Lo metto');
   const mescolaB=bottone('',()=>{navigator.vibrate?.(8);prossima();
-    $('altra')?.firstChild.animate([{rotate:'-200deg'},{rotate:'0deg'}],{duration:320,easing:'ease-out'});scivola(1)});mescolaB.innerHTML=icona('<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>');mescolaB.id='altra';mescolaB.setAttribute('aria-label','Un altro outfit');
+    if(!movimentoRidotto.matches)$('altra')?.firstChild.animate([{rotate:'-200deg'},{rotate:'0deg'}],{duration:320,easing:'ease-out'});scivola(1)});mescolaB.innerHTML=icona('<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>');mescolaB.id='altra';mescolaB.setAttribute('aria-label','Un altro outfit');
   azioni.append(cuore,ok,mescolaB);
   $('outfit').replaceChildren(righe,livelliOggi(),azioni);disegnaCuore();
   salvaProposta();disegnato=firmaOggi();
@@ -2207,15 +2293,24 @@ function disegnaSalvati(){
   const lista=stato.preferiti.filter(f=>capiDi(f.ids).length===f.ids.length);
   if(!lista.length){$('salvati').replaceChildren(elemento('p','Nessun outfit salvato. Tocca il segnalibro su un outfit.'));return}
   $('salvati').replaceChildren(...lista.map(f=>{
-    const apriProposta=()=>{domani=false;blocchi={};coda=[];storia=[];$('fStile').value='Qualsiasi';$('fStagione').value='Tutte';
-      sceltaManuale=true;outfit=comeOutfit(senzaAcc(capiDi(f.ids)));dataOutfit=oggi();mostraVista('vOutfit');scrollTo(0,0)};
+    const apriProposta=()=>{
+      const base=senzaAcc(capiDi(f.ids)),look=comeOutfit(base);
+      if(!completoOggi(look)||Object.keys(look).length!==base.length||!ammesso(look)){
+        avvisa('Modifica questo outfit prima di aprirlo in Oggi.');return;
+      }
+      const v=viaggioIn(oggi()),disponibili=v?disponibiliInViaggio(v):inSede(CASA);
+      if(!base.every(c=>disponibili.includes(c))){avvisa('Alcuni capi non sono disponibili qui oggi.');return}
+      domani=false;tuttoArmadio=false;blocchi={};coda=[];storia=[];$('fStile').value='Qualsiasi';$('fStagione').value='Tutte';
+      pianoCaricato=null;salvatoAperto=f.id;
+      sceltaManuale=true;outfit=look;dataOutfit=oggi();mostraVista('vOutfit');scrollTo(0,0);
+    };
     return scheda({ids:f.ids,tocca:apriProposta,
       azioni:[primario('Lo metto',()=>metto(oggi(),f.ids))],
       voci:[['Metto domani',()=>metto(sposta(oggi(),1),f.ids)],['Apri in Oggi',apriProposta],
         ['Modifica',()=>componi('Modifica outfit',f.ids,nuovi=>{coda=[];f.ids=nuovi;f.id=firma(nuovi);
           stato.preferiti=stato.preferiti.filter(x=>x===f||x.id!==f.id);stato.bocciati=stato.bocciati.filter(x=>x!==f.id);salvaStato();disegna()})],
         ['Condividi',()=>condividi('Outfit',f.ids)],
-        ['Elimina dai salvati',()=>annullabile('Outfit rimosso',()=>{coda=[];stato.preferiti=stato.preferiti.filter(x=>x!==f);salvaStato();disegna()})]]})}));
+        ['Elimina dai salvati',()=>annullabile('Outfit rimosso',()=>{coda=[];stato.preferiti=stato.preferiti.filter(x=>x!==f);salvaStato();disegna()},{campi:['preferiti']})]]})}));
 }
 function prepara(v){
   if(v==='vOutfit'){
@@ -2228,7 +2323,7 @@ function prepara(v){
     if(!sceltaManuale&&meteoCambiato(stato.proposte?.[quando()],quando()))outfit=null;
     outfit=recuperaLook(outfit,sceltaManuale);
     if(outfit){
-      if(disegnato!==firmaOggi()||!$('righe'))disegnaOutfit()}
+      if(disegnato!==firmaOggi()||!$('righe')||salvatoAperto)disegnaOutfit()}
     else if(!riprendi())rigenera()}
   if(v==='vOutfit')disegnaOggi();
   if(v==='vCalendario'){meteoCalendario();disegnaCalendario()}
@@ -2324,7 +2419,7 @@ function sincronizza(v){
   // Conserva l'ordine dei piani invariati, anche quando il giorno comprende
   // altri outfit personali. Non prendere in gestione un piano già presente.
   const nuovi=v.giorni.map((x,i)=>({
-    g:sposta(v.inizio,nGiorno(x,i)),ids:capiDi(x.ids).map(c=>c.id)
+    g:sposta(v.inizio,nGiorno(x,i)),ids:x.ids.some(id=>archiviati.has(id))?[]:capiDi(x.ids).map(c=>c.id)
   })).filter(({g,ids})=>ids.length&&!(stato.diario[g]||[]).some(l=>corrispondeAlPiano(ids,l)));
   const rimasti=[];
   for(const [g,f] of v.inCalendario||[]){
@@ -2491,7 +2586,7 @@ function pagina(v){
     ...v.chiuso?[]:[['Modifica viaggio',()=>nuovoViaggio(v)]],
     ...!daConfermare&&!v.chiuso?[['Concludi viaggio',()=>apriRientro(v)]]:[],
     ...!daConfermare&&!v.chiuso&&!nelCal(v)?[['Metti nel calendario',inCalendario]]:[],
-    ...inModifica?[]:[['Elimina viaggio',()=>annullabile('Viaggio eliminato',()=>{togliDalCalendario(v);stato.valigie=stato.valigie.filter(x=>x!==v);stato.aperta=null;salvaStato();disegnaValigia()})]]]));
+    ...inModifica?[]:[['Elimina viaggio',()=>annullabile('Viaggio eliminato',()=>{togliDalCalendario(v);stato.valigie=stato.valigie.filter(x=>x!==v);stato.aperta=null;salvaStato();disegnaValigia()},{campi:['valigie','aperta','piani']})]]]));
   altro.className='tondo nudo altroViaggio';altro.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');altro.setAttribute('aria-label','Azioni del viaggio');
   const sede=destinazioneDi(v),locali=sulPosto(v).length;
   const riepilogo=sede&&!v.chiuso?' · '+quantiCapi(locali)+' già '+aCitta(nomeMeta(v)):'';
@@ -2587,7 +2682,7 @@ function iconaOggi(){
   const nome=ora?cielo(ora.codice,ora.notte):giorno?cielo(giorno.codice):'sole';
   if(box.dataset.cielo===nome)return;
   const prima=box.dataset.cielo;box.dataset.cielo=nome;box.innerHTML=icona(CIELI[nome]);
-  if(prima)box.animate([{filter:'blur(4px)',opacity:0,scale:.7},{filter:'blur(0)',opacity:1,scale:1}],{duration:320,easing:'ease-out'});
+  if(prima&&!movimentoRidotto.matches)box.animate([{filter:'blur(4px)',opacity:0,scale:.7},{filter:'blur(0)',opacity:1,scale:1}],{duration:320,easing:'ease-out'});
 }
 // Su iPhone la PWA può ripartire il giorno dopo senza ricaricare la pagina.
 let dataSessione=oggi();
@@ -2717,23 +2812,48 @@ function disegnaCasa(){
   $('casa').replaceChildren(campoCitta('La tua città',stato.casa,imposta),posizione);
 }
 // --- Annulla ---
+// Conserviamo soltanto le parti modificate dal gesto. Un salvataggio, una nuova
+// previsione o una scelta successiva devono restare anche dopo «Annulla».
 let timerAnnulla;
-async function annullabile(testo,azione,capoEliminato,fotoEliminata){
-  const prima=JSON.stringify(stato);await azione();
-  clearTimeout(timerAnnulla);$('toast')?.remove();
-  const t=elemento('div',testo+' ');t.id='toast';
-  t.append(bottone('Annulla',async()=>{t.remove();stato=JSON.parse(prima);
-    if(capoEliminato)await tx('readwrite',s=>s.put(capoEliminato));
-    if(fotoEliminata)await tx('readwrite',s=>s.put(fotoEliminata),'dati');
-    await salvaStato();await carica()}));
-  // dentro il dialogo aperto, altrimenti resterebbe nascosto dietro
-  (cima()||document.body).append(t);
-  timerAnnulla=setTimeout(()=>t.remove(),5000);
+const campiCalendario=['diario','piani','indossati','proposte'];
+async function annullabile(testo,azione,{campi=campiCalendario,capo,foto}={}){
+  const prima=new Map(campi.map(k=>[k,JSON.stringify(stato[k])]));
+  clearTimeout(timerAnnulla);$('toast')?.remove();$('avviso')?.remove();
+  try{await azione()}catch{
+    avvisa('Operazione non riuscita. Riprova.');return;
+  }
+  const modifiche=[];
+  for(const [k,valore] of prima){
+    const dopo=JSON.stringify(stato[k]);
+    if(valore!==dopo)modifiche.push({k,valore,dopo});
+  }
+  const t=elemento('div',''),messaggi=elemento('span',testo);
+  t.id='toast';messaggi.setAttribute('role','status');
+  t.append(messaggi,bottone('Annulla',async()=>{
+    t.remove();clearTimeout(timerAnnulla);
+    const ripristinato={...stato};
+    for(const {k,valore,dopo} of modifiche){
+      if(JSON.stringify(stato[k])!==dopo){
+        if(k==='proposte')continue;
+        avvisa('Hai già modificato questi dati. Le ultime modifiche restano salvate.');return;
+      }
+      if(valore===undefined)delete ripristinato[k];
+      else ripristinato[k]=JSON.parse(valore);
+    }
+    try{
+      await scriviArchivio({capi:capo?[capo]:[],foto:foto?[foto]:[],stato:ripristinato});
+    }catch{avvisa('Annullamento non riuscito. Controlla lo spazio disponibile.');return}
+    await carica();
+  }));
+  mostraAvviso(t);
+  timerAnnulla=setTimeout(()=>t.remove(),6000);
 }
 // --- Calendario ---
 const firma=ids=>[...ids].sort().join('+');
 const sposta=(g,n)=>{const [a,m,d]=g.split('-').map(Number);return new Date(a,m-1,d+n).toLocaleDateString('sv')};
-const capiDi=ids=>ids.map(id=>capi.find(c=>c.id===id)).filter(Boolean).sort((a,b)=>ORDINE.indexOf(a.categoria)-ORDINE.indexOf(b.categoria));
+const ordinaCapi=l=>l.filter(Boolean).sort((a,b)=>ORDINE.indexOf(a.categoria)-ORDINE.indexOf(b.categoria));
+const capiDi=ids=>ordinaCapi(ids.map(id=>capi.find(c=>c.id===id)));
+const capiStorici=ids=>ordinaCapi(ids.map(id=>archiviati.get(id)||capi.find(c=>c.id===id)));
 const posto=c=>c.categoria==='Accessori'?'Acc:'+c.id:c.categoria;
 const comeOutfit=l=>Object.fromEntries(l.map(c=>[posto(c),c]));
 const senzaAcc=l=>l.filter(c=>c.categoria!=='Accessori');
@@ -2750,7 +2870,7 @@ function aggiornaGiornoDopo(g){
 function corrispondeAlPiano(piano,indossato){
   if(firma(piano)===firma(indossato))return true;
   if(indossato.length<=piano.length)return false;
-  const presenti=capiDi(indossato);
+  const presenti=capiStorici(indossato);
   return presenti.length===indossato.length&&firma(piano)===firma(senzaAcc(presenti).map(c=>c.id));
 }
 function registra(g,ids,piano=null){
@@ -2788,7 +2908,7 @@ function seguiLegame(g,vecchia,nuova){
   }
 }
 function voce(g,ids,n,mappa){
-  const piano=mappa===stato.piani, presenti=capiDi(ids);
+  const piano=mappa===stato.piani,presenti=capiStorici(ids),archivio=presenti.some(c=>c.archiviato);
   const sezione=document.createElement('article'),testa=document.createElement('div');
   sezione.className='voceCal';testa.className='statoCal'+(piano?'':' indossato');
   testa.append(elemento('strong',piano?'Pianificato':'Indossato'));
@@ -2797,20 +2917,22 @@ function voce(g,ids,n,mappa){
   const modifica=()=>componi('Modifica outfit',ids,nuovi=>{
     if(firma(nuovi)===firma(ids))return;
     if(contiene(mappa,g,nuovi)){avvisa('Questo outfit è già presente.');return}
-    if(piano){mappa[g][n]=nuovi;seguiLegame(g,firma(ids),firma(nuovi))}
-    else{togli(mappa,g,n);registra(g,nuovi)}
-    aggiorna();
-  },false,new Set(),false,ambito);
+    annullabile('Outfit modificato',()=>{
+      if(piano){mappa[g][n]=nuovi;seguiLegame(g,firma(ids),firma(nuovi))}
+      else{togli(mappa,g,n);registra(g,nuovi)}
+      aggiorna();
+    },{campi:[...campiCalendario,'valigie']});
+  },false,new Set(),false,ambito,!piano);
   const azioni=[['Modifica',modifica]];
   if(presenti.length){
-    testa.append(cuoreDi(ids,aggiorna));
+    if(!archivio)testa.append(cuoreDi(ids,aggiorna));
     azioni.push(['Condividi',()=>condividi(nomeQuando(g),ids,g)]);
-    if(presenti.length>1)azioni.push(['Non abbinare due capi…',()=>escludiDa(ids)]);
+    if(!archivio&&presenti.length>1)azioni.push(['Non abbinare due capi…',()=>escludiDa(ids)]);
   }
   azioni.push(['Elimina',()=>annullabile('Outfit eliminato',()=>{
     if(piano)seguiLegame(g,firma(ids),'');
     togli(mappa,g,n);aggiorna();
-  })]);
+  },{campi:[...campiCalendario,'valigie']})]);
   const menu=bottone('',()=>apriMenu(azioni));
   menu.innerHTML=icona('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>');
   menu.setAttribute('aria-label','Altre azioni');testa.append(menu);
@@ -2820,7 +2942,13 @@ function voce(g,ids,n,mappa){
   if(presenti.length!==ids.length)sezione.append(elemento('p','Alcuni capi sono stati eliminati. Tocca l’outfit per modificarlo.'));
   if(!presenti.length)pezzi.textContent='Scegli altri capi';
   if(coppieVietate(ids).length)sezione.append(elemento('p','Hai scelto di non abbinare due di questi capi.'));
-  if(piano&&g<=oggi()&&presenti.length&&(!coppieVietate(ids).length||g<oggi())){
+  if(archivio){
+    const nomi=presenti.filter(c=>c.archiviato).map(c=>c.nome);
+    const apri=bottone(nomi.length===1?'Un capo archiviato':'Capi archiviati · '+nomi.length,apriArchivio);
+    apri.setAttribute('aria-label','Apri archivio · '+nomi.join(', '));
+    apri.insertAdjacentHTML('beforeend',icona('<path d="m9 5 7 7-7 7"/>'));sezione.append(apri);
+  }
+  if(!archivio&&piano&&g<=oggi()&&presenti.length&&(!coppieVietate(ids).length||g<oggi())){
     const conferma=bottone(g===oggi()?'Lo metto':'L’ho indossato',()=>{
       const confermaCon=look=>annullabile('Outfit registrato',()=>{
         registra(g,look,ids);aggiorna();
@@ -2852,7 +2980,7 @@ function giornoMese(g,adesso){
   if(foto)indicazioni.push(foto+' foto');
   b.setAttribute('aria-label',indicazioni.join(', '));
   b.append(elemento('span',String(+g.slice(8))));
-  const l=capiDi(diario[0]||piani[0]||[]);
+  const l=capiStorici(diario[0]||piani[0]||[]);
   const c=['Abito','Maglia','Top','Giacca','Bottom'].map(k=>l.find(x=>x.categoria===k)).find(Boolean)||l[0];
   const totale=diario.length+piani.length;
   if(c)b.append(miniatura(c));
@@ -2903,7 +3031,7 @@ async function apriFoto(g,id){const r=await leggiFoto(id);if(!r)return;fotoApert
 $('chiudiFoto').onclick=()=>$('fotoDlg').close();
 $('eliminaFoto').onclick=()=>{const {g,r}=fotoAperta;$('fotoDlg').close();
   annullabile('Foto eliminata',async()=>{await tx('readwrite',s=>s.delete(r.id),'dati');
-    stato.foto[g]=stato.foto[g].filter(x=>x!==r.id);if(!stato.foto[g].length)delete stato.foto[g];aggiorna()},null,r)};
+    stato.foto[g]=stato.foto[g].filter(x=>x!==r.id);if(!stato.foto[g].length)delete stato.foto[g];aggiorna()},{campi:['foto'],foto:r})};
 function meteoDelGiorno(){
   const luogo=luogoIn(centro),tempo=testoMeteo(luogo,centro);
   $('meteoGiorno').textContent=tempo?luogo.nome+' · '+tempo:'';
@@ -2928,9 +3056,11 @@ $('nuovaVoce').onclick=()=>{
   const g=centro,futuro=g>oggi();
   componi(futuro?'Cosa metterai?':'Cosa hai messo?',[],ids=>{
     if(contiene(futuro?stato.piani:stato.diario,g,ids)){avvisa('Questo outfit è già presente.');return}
-    if(futuro)stato.piani[g]=[...(stato.piani[g]||[]),ids];
-    else registra(g,ids);
-    aggiorna();
+    annullabile(futuro?'Outfit pianificato':'Outfit registrato',()=>{
+      if(futuro)stato.piani[g]=[...(stato.piani[g]||[]),ids];
+      else registra(g,ids);
+      aggiorna();
+    });
   });
 };
 // --- Selettore di capi (usato ovunque) ---
@@ -2975,13 +3105,15 @@ $('chiudiScegli').onclick=()=>$('scegli').close();
 $('fattoScegli').onclick=()=>{$('scegli').close();sel.fatto(sel.scelti)};
 // --- Editor di un outfit ---
 let ambitoEditor=null,selezione={},alSalvataggio=null,ammessoVuoto=false,giaInValigia=new Set(),editorOggi=false;
-function componi(titolo,ids,salva,vuoto=false,inValigia=new Set(),perOggi=false,ambito=null){
+let capiEditor=capiDi;
+function componi(titolo,ids,salva,vuoto=false,inValigia=new Set(),perOggi=false,ambito=null,storico=false){
+  capiEditor=storico?capiStorici:capiDi;
   editorOggi=perOggi;
   ambitoEditor=perOggi?new Set(disponibiliOggi().map(c=>c.id)):ambito;
-  selezione=Object.fromEntries(capiDi(ids).map(c=>[posto(c),c.id]));alSalvataggio=salva;ammessoVuoto=vuoto;giaInValigia=inValigia;
+  selezione=Object.fromEntries(capiEditor(ids).map(c=>[posto(c),c.id]));alSalvataggio=salva;ammessoVuoto=vuoto;giaInValigia=inValigia;
   $('titoloComponi').textContent=titolo;disegnaScelta();$('componi').showModal();$('componi').scrollTop=0;
 }
-const scegliAccEditor=()=>{const presi=capiDi(Object.values(selezione)).filter(c=>c.categoria==='Accessori');
+const scegliAccEditor=()=>{const presi=capiEditor(Object.values(selezione)).filter(c=>c.categoria==='Accessori'&&!c.archiviato);
   scegli({titolo:'Accessori',categorie:['Accessori'],multiplo:true,scelti:presi.map(c=>c.id),inValigia:giaInValigia,ammessi:ambitoEditor,mostraSedi:!!ambitoEditor&&!!stato.armadi.length,fatto:ids=>{
     for(const c of presi)delete selezione[posto(c)];for(const c of capiDi(ids))selezione[posto(c)]=c.id;disegnaScelta()}})};
 const cambiaPezzo=cat=>cat==='Accessori'?scegliAccEditor():scegli({titolo:NOME(cat),categorie:[cat],scelti:selezione[cat]?[selezione[cat]]:[],inValigia:giaInValigia,ammessi:ambitoEditor,mostraSedi:!!ambitoEditor&&!!stato.armadi.length,con:Object.values(selezione),fatto:id=>{selezione[cat]=id;
@@ -2990,13 +3122,13 @@ const cambiaPezzo=cat=>cat==='Accessori'?scegliAccEditor():scegli({titolo:NOME(c
 function disegnaScelta(){
   const nodi=[];
   const griglia=document.createElement('div');griglia.className='pezzi2';
-  for(const c of capiDi(Object.values(selezione))){const d=document.createElement('div');d.className='pezzo';
+  for(const c of capiEditor(Object.values(selezione))){const d=document.createElement('div');d.className='pezzo';
     const cambia=bottone('',()=>cambiaPezzo(c.categoria));cambia.className='cambia';cambia.setAttribute('aria-label','Cambia '+c.nome);cambia.append(miniatura(c),elemento('span',c.nome));
     const x=bottone('',()=>{delete selezione[posto(c)];disegnaScelta()});x.className='via';x.innerHTML=icona('<path d="M6 6l12 12M18 6L6 18"/>');x.setAttribute('aria-label','Togli '+c.nome);
     d.append(cambia,x);griglia.append(d)}
   for(const k of CATEGORIE.filter(k=>(!editorOggi||k!=='Accessori'&&k!=='Altro')&&(k==='Accessori'||!selezione[k])&&capi.some(c=>c.categoria===k&&(!ambitoEditor||ambitoEditor.has(c.id))))){const b=bottone('',()=>cambiaPezzo(k));b.className='nuovo';b.innerHTML=icona(ICONE_CAT[k]);b.append(elemento('span','+ '+NOME(k)));griglia.append(b)}
   nodi.push(griglia);
-  const preferiti=stato.preferiti.map(f=>capiDi(f.ids))
+  const preferiti=stato.preferiti.filter(f=>!f.ids.some(id=>archiviati.has(id))).map(f=>capiDi(f.ids))
     .map(l=>editorOggi?l.filter(c=>c.categoria!=='Accessori'&&c.categoria!=='Altro'):l).filter(l=>l.length&&(!ambitoEditor||l.every(c=>ambitoEditor.has(c.id))));
   if(preferiti.length){const d=document.createElement('div');d.className='scelte';
     d.append(...preferiti.map(l=>{const b=bottone('',()=>{selezione=Object.fromEntries(l.map(c=>[posto(c),c.id]));disegnaScelta()});b.append(...l.slice(0,2).map(miniatura));return b}));
@@ -3036,10 +3168,23 @@ const cima=()=>pila.filter(d=>d.open).at(-1);
 {const apriModale=HTMLDialogElement.prototype.showModal;
 HTMLDialogElement.prototype.showModal=function(){const i=pila.indexOf(this);if(i>=0)pila.splice(i,1);pila.push(this);apriModale.call(this);sincroStoria();}}
 let timerAvviso;
+const sedeAvviso=()=>cima()||(vista==='vOutfit'?$('vOutfit'):document.body);
+function mostraAvviso(t){
+  const sede=sedeAvviso();
+  if(sede===$('vOutfit'))$('outfit').before(t);
+  else sede.append(t);
+}
 function avvisa(testo){
   clearTimeout(timerAvviso);$('avviso')?.remove();
+  const annulla=$('toast');
+  if(annulla&&annulla.parentNode===sedeAvviso()){
+    annulla.querySelector('small')?.remove();
+    annulla.firstChild.append(elemento('small',String(testo)));
+    clearTimeout(timerAnnulla);timerAnnulla=setTimeout(()=>annulla.remove(),6000);
+    return;
+  }
   const t=elemento('div',String(testo));t.id='avviso';t.setAttribute('role','status');t.onclick=()=>t.remove();
-  (cima()||document.body).append(t);timerAvviso=setTimeout(()=>t.remove(),Math.min(9000,2600+String(testo).length*40));
+  mostraAvviso(t);timerAvviso=setTimeout(()=>t.remove(),Math.min(9000,2600+String(testo).length*40));
 }
 window.alert=avvisa;
 function chiedi(testo,si='Sì',no='Annulla'){
@@ -3112,10 +3257,11 @@ function scorrimento(el,{puo,fine}){
     if(!asse){if(Math.hypot(dx,dy)<10)return;asse=Math.abs(dx)>1.4*Math.abs(dy)?'x':null;if(!asse)return}
     e.preventDefault();el.style.transform='translateX('+dx*.6+'px)'},{passive:false});
   const chiudi=()=>{if(asse!=='x'){asse=null;return}asse=null;const da=el.style.transform;el.style.transform='';
-    if(Math.abs(dx)>70&&fine(dx<0?1:-1))return;el.animate([{transform:da},{transform:'none'}],{duration:180,easing:'ease-out'})};
+    if(Math.abs(dx)>70&&fine(dx<0?1:-1))return;
+    if(!movimentoRidotto.matches)el.animate([{transform:da},{transform:'none'}],{duration:180,easing:'ease-out'})};
   el.addEventListener('touchend',chiudi);el.addEventListener('touchcancel',chiudi);
 }
-const entraDa=(el,verso)=>el.animate([{transform:'translateX('+verso*60+'px)',opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
+const entraDa=(el,verso)=>!movimentoRidotto.matches&&el.animate([{transform:'translateX('+verso*60+'px)',opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});
 const SEZIONI=['vOutfit','vCalendario','vArmadio','vValigia'];
 const indice=v=>SEZIONI.indexOf(v);
 let passo=null;
@@ -3138,6 +3284,7 @@ function concludi(p,arriva){
   else{p.a.hidden=true;$('barra').style.setProperty('--i',p.i)}
 }
 function accompagna(p,arriva){
+  if(movimentoRidotto.matches){concludi(p,arriva);return}
   const da=p.dx,a=arriva?-p.verso*$('pagine').clientWidth:0,ms=arriva?260:180,t0=performance.now();
   passo=p;p.arriva=arriva;
   const giro=t=>{const k=Math.min(1,(t-t0)/ms);segui(p,da+(a-da)*(1-Math.pow(1-k,3)));if(k<1)p.giro=requestAnimationFrame(giro);else concludi(p,arriva)};
@@ -3174,7 +3321,7 @@ function sfoglia(el){
     if(e.type==='touchcancel'){el.style.transform='';if(p){concludi(p,false);p=null}return}
     if(p){const veloce=Math.abs(dx)>30&&Math.abs(dx)/Math.max(1,e.timeStamp-t0)>.4;
       accompagna(p,e.type==='touchend'&&(veloce||Math.abs(dx)>$('pagine').clientWidth*.3));p=null}
-    else{const da=el.style.transform;el.style.transform='';el.animate([{transform:da},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}};
+    else{const da=el.style.transform;el.style.transform='';if(!movimentoRidotto.matches)el.animate([{transform:da},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}};
   el.addEventListener('touchend',fine);el.addEventListener('touchcancel',fine);
 }
 for(const id of ['vOutfit','vCalendario','vArmadio','vValigia'])sfoglia($(id));
@@ -3187,6 +3334,7 @@ for(const id of ['capoDlg','scegli','acc','cambio','menu','componi','fotoDlg']){
     if(!preso){const dx=e.touches[0].clientX-x;if(Math.hypot(dx,dy)<10)return;if(dy<0||Math.abs(dx)>dy){att=false;return}preso=true}
     e.preventDefault();d.style.transform='translateY('+Math.max(0,dy)+'px)'},{passive:false});
   const fine=()=>{if(!preso)return;att=preso=false;const da=d.style.transform;d.style.transform='';
+    if(movimentoRidotto.matches){if(dy>120)d.close();return}
     if(dy>120){d.animate([{transform:da},{transform:'translateY(100%)'}],{duration:160}).onfinish=()=>d.close()}
     else d.animate([{transform:da},{transform:'none'}],{duration:180,easing:'ease-out'})};
   d.addEventListener('touchend',fine);d.addEventListener('touchcancel',fine);
@@ -3198,12 +3346,14 @@ if(navigator.standalone){let x=null,y=0;
 // ---- la foto toccata si ingrandisce fino alla scheda, e poi torna al suo posto
 let origineCapo=null;
 function volo(src,da,a,poi){
+  if(movimentoRidotto.matches){poi?.();return}
   const i=new Image();i.src=src;i.className='volo';
   const q=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
   Object.assign(i.style,q(da));(cima()||document.body).append(i);
   i.animate([q(da),q(a)],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).onfinish=()=>{i.remove();poi&&poi()};
 }
 function ingrandisci(img){
+  if(movimentoRidotto.matches)return;
   origineCapo=img;const dest=$('capoDlg').querySelector('.capo-foto img');if(!img||!dest)return;
   const da=img.getBoundingClientRect();dest.style.visibility='hidden';
   // misura la destinazione senza l'animazione di apertura
@@ -3322,7 +3472,7 @@ function componiFoto(l,titolo,sotto,seme,luogo){
 }
 let daCondividere=null,fotoPronta=null,giroFoto=0;
 async function condividi(titolo,ids,giorno=oggi(),dove=luogoIn(giorno)){
-  const l=capiDi(ids);if(!l.length)return;
+  const l=capiStorici(ids);if(!l.length)return;
   let luogo=null;
   if(dove){
     const p=previsione(dove,giorno),m=stato.meteo[kLuogo(dove)],ora=giorno===oggi()&&m?.adesso&&Date.now()-m.quando<3*36e5?m.adesso:null;
