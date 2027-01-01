@@ -84,7 +84,7 @@ async function spostaCapi(ids,dove){
 // Il numero di capi da portare non influisce sulla scelta.
 function proposteViaggio(v,stile,n,altre=[],escludi=[],prioritaPiano){
   const o=v.opzioni||v,giorno=sposta(v.inizio||oggi(),n);
-  const stagione=climaGiorno(luogoMeta(v),giorno,o.stagione||'Auto').stagione;
+  const clima=climaGiorno(luogoMeta(v),giorno,o.stagione||'Auto'),{stagione}=clima;
   const meteo=!o.stagione||o.stagione==='Auto'?previsione(luogoMeta(v),giorno):null;
   const strati=MotoreOggi.stratiPer(stagione,meteo);
   const giacca=modoGiacca(o.giacca);
@@ -104,7 +104,7 @@ function proposteViaggio(v,stile,n,altre=[],escludi=[],prioritaPiano){
     if(max[c.categoria]&&giorni&&!giorni.has(n)&&giorni.size>=max[c.categoria])return false;
     if(c.categoria==='Giacca'&&!strati.giacca&&(giacca==='no'||stagione==='Primavera/Estate'))return false;
     if(c.categoria==='Maglia'&&!strati.maglia&&stagione==='Primavera/Estate')return false;
-    return v.obbligati?.includes(c.id)||stagioneOk(c,stagione,stile);
+    return stagioneOk(c,clima,stile,v.obbligati?.includes(c.id));
   });
   const accessori=capi.filter(c=>c.categoria==='Accessori').map(c=>c.id);
   const esclusi=escludi.filter(id=>!accessori.includes(id));
