@@ -686,6 +686,7 @@ body.oggi>#toast,body.oggi>#avviso{bottom:calc(152px + env(safe-area-inset-botto
 #tipiCapo{margin-inline:-6px}
 #campiCapo #stili{grid-template-columns:1fr 1.65fr 1fr 1.2fr .9fr;gap:5px}
 #stagioniCapo{grid-template-columns:.6fr 1.25fr 1.25fr;gap:5px}
+#stagioniCapo.scarpe{grid-template-columns:repeat(3,1fr)}
 #campiCapo :is(#tipiCapo,#stagioniCapo) [aria-pressed=true],#campiCapo #stili label:has(input:checked){
   color:var(--vino);background:var(--rosaTenue);box-shadow:inset 0 0 0 1.3px var(--vino)
 }
@@ -1072,7 +1073,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.53';
+const VERSIONE='0.54';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -1264,6 +1265,13 @@ function nonAbbinare(c,dopo){
 }
 // ---- scheda del capo
 function apriCapo(c){$('capoDlg').style.animation='';disegnaCapo(c);$('capoDlg').showModal()}
+function etichettaStagione(categoria,stagione){
+  if(categoria==='Scarpe'){
+    if(stagione==='Primavera/Estate')return 'Estive';
+    if(stagione==='Autunno/Inverno')return 'Invernali';
+  }
+  return stagione;
+}
 function disegnaCapo(c){
   const testa=document.createElement('header');
   const indietro=bottone('',()=>$('capoDlg').close());
@@ -1281,7 +1289,7 @@ function disegnaCapo(c){
   const titolo=elemento('h2',c.nome);titolo.id='titoloCapo';
   const et=document.createElement('p');et.className='dati';
   if(COLORI[c.colore])et.append(pallino(c.colore));
-  et.append([c.colore,c.stagione==='Tutte'?'Tutte le stagioni':c.stagione].filter(Boolean).join(' · '));
+  et.append([c.colore,c.stagione==='Tutte'?'Tutte le stagioni':etichettaStagione(c.categoria,c.stagione)].filter(Boolean).join(' · '));
   const stili=elemento('p',c.stili.join(' · '));stili.className='dati';
   const g=stato.indossati[c.id],giorni=g?Math.round((new Date(oggi())-new Date(g))/864e5):null;
   const quanto=elemento('p',g===undefined?'Non ancora segnato come indossato.':giorni<=0?'Indossato oggi.':giorni===1?'Indossato ieri.':'Messo l’ultima volta '+giorni+' giorni fa.');quanto.className='nota';
@@ -1378,6 +1386,8 @@ function aggiornaScheda(){
     for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.valore===$(k).value);
   }
   const categoria=$('categoria').value;
+  $('stagioniCapo').classList.toggle('scarpe',categoria==='Scarpe');
+  for(const b of $('stagioniCapo').children)b.textContent=etichettaStagione(categoria,b.dataset.valore).replace('/',' / ');
   $('esempioTipo').textContent=({Top:'A contatto con la pelle',Maglia:'Sopra il top o l’abito',Giacca:'Lo strato più esterno',Altro:tipoCapo.Altro[1]})[categoria]||'';
   const colore=coloreScelto();
   $('nomeColore').textContent=colore+(coloreAuto?' · suggerito':'');
@@ -1432,7 +1442,7 @@ function preparaScheda(){
         const [nome,esempi]=tipoCapo[o.value];
         b.setAttribute('aria-label',nome);b.title=esempi;
         b.innerHTML=icona('<path d="'+disegniCapo[o.value]+'"/>');b.append(elemento('span',nome));
-      }else b.textContent=o.value.replace('/',' / ');
+      }
       $(id).append(b);
     }
   }
@@ -1747,10 +1757,10 @@ const chiave=o=>Object.values(o).map(c=>c.id).sort().join('+');
 let tuttoArmadio=false,sceltaManuale=false;
 const quando=()=>domani?sposta(oggi(),1):oggi();
 const viaggioIn=g=>stato.valigie.find(v=>!v.chiuso&&v.confermato!==false&&v.inizio&&g>=v.inizio&&g<=sposta(v.inizio,durata(v)-1));
-function adatti(cat){const st=$('fStile').value,v=!tuttoArmadio&&viaggioIn(quando());
-  if(v)return disponibiliInViaggio(v).filter(c=>c.categoria===cat&&(st==='Qualsiasi'||c.stili.includes(st)));
-  const sg=stagioneOutfit();
-  return disponibiliOggi().filter(c=>c.categoria===cat&&(st==='Qualsiasi'||c.stili.includes(st))&&stagioneOk(c,sg,st))}
+function adatti(cat){
+  const st=$('fStile').value,v=!tuttoArmadio&&viaggioIn(quando()),clima=climaOggi();
+  return disponibiliOggi().filter(c=>c.categoria===cat&&(st==='Qualsiasi'||c.stili.includes(st))&&stagioneOk(c,clima,st,v));
+}
 // i capi principali devono avere almeno uno stile in comune (gli accessori no)
 const coerente=o=>{const p=Object.values(o).filter(c=>c.categoria!=='Accessori');return STILI.some(s=>p.every(c=>c.stili.includes(s)))};
 const kCoppia=(a,b)=>[a,b].sort().join('|');
@@ -1763,7 +1773,7 @@ function disponibiliOggi(){
   if(!v)return inSede(CASA);
   return tuttoArmadio?disponibiliPer(v):disponibiliInViaggio(v);
 }
-function recuperaLook(o,manuale=false){
+function recuperaLook(o,manuale=false,scarpeFisse=blocchi.Scarpe?.id){
   if(!o)return null;
   const disponibili=disponibiliOggi(),aggiornato={};
   for(const [k,c] of Object.entries(o)){
@@ -1772,12 +1782,13 @@ function recuperaLook(o,manuale=false){
     aggiornato[k]=attuale;
   }
   if(!completoOggi(aggiornato)||!ammesso(aggiornato))return null;
+  if(!manuale&&aggiornato.Scarpe?.id!==scarpeFisse&&!stagioneOk(aggiornato.Scarpe,climaOggi()))return null;
   if(!manuale&&(stato.bocciati.includes(chiave(aggiornato))||
       !MotoreOggi.abbinamenti(stato,coloriOggi).ammesso(Object.values(aggiornato))))return null;
   return aggiornato;
 }
 function genera(){
-  const giorno=quando(),stile=$('fStile').value,stagione=stagioneOutfit();
+  const giorno=quando(),stile=$('fStile').value,clima=climaOggi(),{stagione}=clima;
   const inViaggio=!tuttoArmadio&&viaggioIn(giorno);
   const meteo=$('fStagione').value==='Auto'?previsione(luogoIn(giorno),giorno):null;
   const strati=MotoreOggi.stratiPer(stagione,meteo);
@@ -1785,7 +1796,7 @@ function genera(){
     if(blocchi[c.categoria]?.id===c.id)return true;
     if(stagione==='Primavera/Estate'&&
        ((c.categoria==='Maglia'&&!strati.maglia)||(c.categoria==='Giacca'&&!strati.giacca)))return false;
-    return inViaggio||stagioneOk(c,stagione,stile);
+    return stagioneOk(c,clima,stile,inViaggio);
   });
   coda=MotoreOggi.proponi({disponibili,archivio:capi,stili:stile==='Qualsiasi'?STILI:[stile],
     fissi:blocchi,stato,giorno,strati,recenti:outfit?[idsDi(outfit)]:[],
@@ -1821,9 +1832,9 @@ function firmaClima(g){
   if($('fStagione').value!=='Auto')return null;
   const luogo=luogoIn(g),p=previsione(luogo,g);
   if(!p)return '';
-  const stagione=climaGiorno(luogo,g,'Auto').stagione;
+  const {stagione,scarpe}=climaGiorno(luogo,g,'Auto');
   const strati=MotoreOggi.stratiPer(stagione,p);
-  return [stagione,strati.maglia,strati.giacca].join('|');
+  return [stagione,scarpe,strati.maglia,strati.giacca].join('|');
 }
 function meteoCambiato(p,g){
   if(!p||p.manuale||p.b?.length||p.clima==null)return false;
@@ -1864,7 +1875,7 @@ function riprendi(){
   const g=quando(),p=stato.proposte?.[g];if(!p||meteoCambiato(p,g))return false;
   const trova=id=>capi.find(c=>c.id===id),l=p.o.map(trova);
   if(!l.length||l.some(c=>!c))return false;
-  const o=recuperaLook(comeOutfit(l),p.manuale===true);
+  const o=recuperaLook(comeOutfit(l),p.manuale===true,p.b?.find(([k])=>k==='Scarpe')?.[1]??null);
   if(!o||Object.keys(o).length!==l.length)return false;
   sceltaManuale=p.manuale===true;
   outfit=o;blocchi=Object.fromEntries((p.b||[]).filter(([k,id])=>o[k]?.id===id).map(([k])=>[k,o[k]]));
@@ -2203,7 +2214,13 @@ const paletteCapo=['Bianco','Grigio','Nero','Beige','Marrone','Bordeaux','Rosso'
 for(const n of paletteCapo){const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='colore';i.value=n;i.setAttribute('aria-label',n);l.title=n;l.append(i,pallino(n));$('colori').append(l)}
 $('versione').textContent='v'+VERSIONE;
 // --- Valigia ---
-const stagioneOk=(c,stag,stile)=>stag==='Tutte'||c.stagione==='Tutte'||c.stagione===stag||c.categoria==='Giacca'||stile==='Sport'||(c.stili.length===1&&c.stili[0]==='Sport');
+function stagioneOk(c,clima,stile,inValigia=false){
+  if(!c.stagione||c.stagione==='Tutte')return true;
+  // Anche per Sport e in viaggio, portare le scarpe non equivale a sceglierle per quel giorno.
+  if(c.categoria==='Scarpe')return clima.scarpe==='Tutte'||c.stagione===clima.scarpe;
+  return !!inValigia||clima.stagione==='Tutte'||c.stagione===clima.stagione||c.categoria==='Giacca'||
+    stile==='Sport'||(c.stili.length===1&&c.stili[0]==='Sport');
+}
 const minis=new Map();
 // I capi in attesa di foto restano riconoscibili per tipo e colore.
 function segnaposto(c){
@@ -2578,12 +2595,17 @@ function meteoCalendario(){aggiornaMeteo(stato.casa);for(let n=0;n<8;n++)aggiorn
 // stagione dalla temperatura massima; oltre la settimana di previsioni conta il mese
 const modoGiacca=g=>g===true?'si':g===false?'auto':g||'auto';
 function climaGiorno(luogo,g,stagione){
+  if(stagione&&stagione!=='Auto')return {stagione,scarpe:stagione};
   const p=previsione(luogo,g),m=+g.slice(5,7);
-  return {stagione:stagione&&stagione!=='Auto'?stagione:p?(p.max>21?'Primavera/Estate':p.max<10?'Autunno/Inverno':'Tutte'):
-    [6,7,8].includes(m)?'Primavera/Estate':[12,1,2].includes(m)?'Autunno/Inverno':'Tutte'};
+  const estate=[6,7,8].includes(m);
+  const caldo=p?p.min>=15&&p.max>=20:estate;
+  return {
+    stagione:p?(p.max>21?'Primavera/Estate':p.max<10?'Autunno/Inverno':'Tutte'):
+      estate?'Primavera/Estate':[12,1,2].includes(m)?'Autunno/Inverno':'Tutte',
+    scarpe:caldo?'Primavera/Estate':'Autunno/Inverno'
+  };
 }
 const climaOggi=()=>climaGiorno(luogoIn(quando()),quando(),$('fStagione').value);
-const stagioneOutfit=()=>climaOggi().stagione;
 function disegnaOggi(){
   const g=quando(),l=luogoIn(g);
   meteoCalendario();

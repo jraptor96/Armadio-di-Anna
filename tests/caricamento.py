@@ -201,6 +201,22 @@ def verifica_categorie(browser, url):
     tap('#filtri [data-tipo="Tutti"]')
     tap('#aggiungi')
     assert page.input_value('#categoria') == ''
+    categoria('Scarpe')
+    stagioni = page.locator('#stagioniCapo button')
+    assert stagioni.all_text_contents() == ['Tutte', 'Estive', 'Invernali']
+    stagioni.nth(1).tap()
+    tap('#colori label[title="Beige"]')
+    tap('#stili label:first-of-type')
+    salva()
+    page.evaluate("modifica(capi.find(c=>c.categoria==='Scarpe'))")
+    assert page.input_value('#stagione') == 'Primavera/Estate'
+    assert page.inner_text('#stagioniCapo [aria-pressed=true]') == 'Estive'
+    stagioni.nth(2).tap()
+    salva()
+    assert page.evaluate("capi.find(c=>c.categoria==='Scarpe').stagione==='Autunno/Inverno'")
+    tap('#aggiungi')
+    categoria('Top')
+    assert stagioni.nth(1).inner_text() == 'Primavera / Estate'
     page.close()
 
 

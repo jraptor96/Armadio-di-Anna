@@ -131,6 +131,40 @@ def verifica(browser, url):
       verifica(!riprendi()&&chiave(prima())==='a+s','Capi a casa esclusi durante il viaggio');
       stato.vietate=['a|s'];
       verifica(!proposte().length,'Divieti anche in viaggio');
+      const sandali={...c('sandali','Scarpe'),stagione:'Primavera/Estate'};
+      const stivali={...c('stivali','Scarpe'),stagione:'Autunno/Inverno'};
+      inizia([a,sandali,stivali]);
+      stato.casa=luogo;$('fStagione').value='Auto';
+      verifica(meteo(6,13).Scarpe===stivali&&coda.length===1,'Niente sandali con il freddo');
+      verifica(meteo(14.9,25).Scarpe===stivali&&!adatti('Scarpe').includes(sandali),'Minima sotto soglia');
+      verifica(meteo(16,19.9).Scarpe===stivali,'Massima sotto soglia');
+      const freddo=firmaClima(oggi());
+      verifica(meteo(15,20).Scarpe===sandali&&coda.length===1,'Soglie inclusive');
+      verifica(freddo!==firmaClima(oggi()),'Aggiornamento meteo per le sole scarpe');
+      const estivo=coda[0];
+      meteo(8,16);
+      verifica(!recuperaLook(estivo)&&recuperaLook(estivo,true),'Si preservano solo le scelte esplicite');
+      blocchi={Scarpe:sandali};
+      verifica(prima().Scarpe===sandali,'Scelta manuale delle scarpe');
+      blocchi={};
+      $('fStagione').value='Primavera/Estate';
+      verifica(prima().Scarpe===sandali,'Stagione forzata');
+      $('fStagione').value='Tutte';
+      verifica(proposte().length===2,'Tutte le stagioni manuali');
+      $('fStagione').value='Auto';
+      verifica(!stagioneOk(sandali,climaGiorno(null,'2030-01-15','Auto'))&&
+        stagioneOk(sandali,climaGiorno(null,'2030-07-15','Auto')),'Senza meteo si usa il mese');
+      const trasferta={luogo,inizio:oggi(),giorni:[{ids:['a','stivali']}],obbligati:['sandali']};
+      stato.valigie=[trasferta];
+      const inGita=()=>proposteViaggio(trasferta,'Casual',0);
+      verifica(inGita().length===1&&inGita()[0].includes('stivali')&&
+        prima().Scarpe===stivali&&coda.length===1,'Sandali in valigia esclusi da Viaggi e Oggi');
+      verifica(meteo(15,20).Scarpe===sandali&&inGita()[0].includes('sandali'),'Soglie in viaggio');
+      const sport=c('sport','Abito','Blu','Sport'), corsa=c('corsa','Scarpe','Blu','Sport');
+      inizia([sport,corsa,{...sandali,stili:['Sport']}]);
+      stato.casa=luogo;$('fStagione').value='Auto';$('fStile').value='Sport';
+      verifica(meteo(6,13).Scarpe===corsa&&coda.length===1,'Sport rispetta la stagione delle scarpe');
+      verifica(meteo(20,29)&&coda.some(o=>o.Scarpe===corsa),'Le scarpe per tutte le stagioni restano disponibili');
       // Segnali personali ricavati solo dai salvati e dalle date del diario.
       const canotta=c('canotta','Top','Bianco'), maglietta=c('maglietta','Top','Bianco'),
             polo=c('polo','Top','Bordeaux'), jeans=c('denim','Bottom','Jeans'),
