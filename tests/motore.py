@@ -213,6 +213,8 @@ def verifica(browser, url):
         page.locator('#grigliaScegli button').tap()
     page.tap('#salvaComponi')
     page.wait_for_selector('#righe')
+    # Attendi il ritorno dalla scheda prima di avviare un'altra navigazione.
+    page.wait_for_function('!ignora && guardie===profondita()')
     page.reload()
     page.wait_for_selector('#righe')
     assert page.evaluate('sceltaManuale && chiave(outfit)==="a+s"')
