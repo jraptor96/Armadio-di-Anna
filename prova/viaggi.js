@@ -109,7 +109,7 @@ function proposteViaggio(v,stile,n,altre=[],escludi=[]){
   const accessori=capi.filter(c=>c.categoria==='Accessori').map(c=>c.id);
   const esclusi=escludi.filter(id=>!accessori.includes(id));
   const dati=esclusi.length?{...stato,bocciati:[...stato.bocciati,firma(esclusi)]}:stato;
-  const lista=MotoreOggi.proponi({disponibili,stili:[stile],fissi:{},stato:dati,giorno,
+  const lista=MotoreOggi.proponi({disponibili,archivio:capi,stili:[stile],fissi:{},stato:dati,giorno,
     colori:coloriOggi,strati,recenti,accessori,ieriInViaggio:ieri,conSoprabito:giacca==='si'});
   return lista.map(idsDi);
 }
@@ -121,7 +121,7 @@ function altraProposta(v,x,n){
 function pianoViaggio(w,prima){
   const disponibili=new Set(disponibiliPer(w).map(c=>c.id));
   const precedenti=prima&&w.mantieni&&prima.inizio?prima.giorni.map((x,i)=>({
-    ...x,n:giorniTra(w.inizio,sposta(prima.inizio,nGiorno(x,i)))-1
+    ...x,ids:[...x.ids],n:giorniTra(w.inizio,sposta(prima.inizio,nGiorno(x,i)))-1
   })).filter(x=>x.n>=0&&x.n<w.stili.length&&x.ids.length&&x.ids.every(id=>disponibili.has(id))&&!coppieVietate(x.ids).length):[];
   const giorni=precedenti.filter(x=>x.stile==='Extra'||w.stili[x.n].includes(x.stile));
   for(const [n,stili] of w.stili.entries())for(const stile of stili){
@@ -281,6 +281,40 @@ function statoMeteoViaggio(w){
 }
 function notaMeteoViaggio(w){
   const p=elemento('p',statoMeteoViaggio(w));p.id='meteoViaggio';p.className='meteoViaggio';p.setAttribute('role','status');return p;
+}
+
+function firmaModifica(w){
+  // Scorrere il calendario e aprire i dettagli non modifica il viaggio.
+  return JSON.stringify([w.nome,w.partenza,w.destinazione,w.citta,w.luogo,w.inizio,w.fine,
+    w.stili,w.stagione||'Auto',w.maxTop,w.maxBottom,w.giacca,w.mantieni,w.obbligati]);
+}
+const datiViaggioCambiati=()=>bozza?.iniziale&&firmaModifica(bozza)!==bozza.iniziale;
+const modificheInCorso=()=>propostaModificata||datiViaggioCambiati();
+async function scartaModifiche(){
+  if(!await chiedi('Scartare le modifiche? Resteranno gli outfit e la valigia del viaggio confermato.','Scarta','Continua a modificare'))return false;
+  bozza=null;propostaModificata=null;giornoViaggio=0;
+  return true;
+}
+async function indietroViaggio(){
+  if(bozza?.passo===2){bozza.passo=1;disegnaValigia();scrollTo(0,0);return}
+  const nelModulo=!!bozza;
+  if(nelModulo?datiViaggioCambiati():propostaModificata){
+    if(!await scartaModifiche())return;
+  }
+  if(nelModulo)bozza=null;
+  else{stato.aperta=null;salvaStato()}
+  disegnaValigia();scrollTo(0,0);
+}
+function avvisoModifiche(){
+  const box=document.createElement('div');box.className='avvisoModifiche';
+  const testo=elemento('p','');
+  testo.append(elemento('strong','Modifiche da confermare'),'Resta attivo il viaggio confermato.');
+  const scarta=bottone('Scarta',async()=>{
+    if(await scartaModifiche()){disegnaValigia();scrollTo(0,0)}
+  });
+  scarta.id='scartaModifiche';
+  box.append(testo,scarta);
+  return box;
 }
 
 function rigaBagaglio(c,spunta){

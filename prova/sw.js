@@ -1,4 +1,4 @@
-const CACHE='anna-prova-045-v47';
+const CACHE='anna-prova-045-v52';
 const FILE=['./','index.html','esempi.json','motore.js','viaggi.js','manifest.json','icon.png','icon-maskable.png'];
 // scarica sempre copie fresche, non quelle tenute da parte dal browser
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILE.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
