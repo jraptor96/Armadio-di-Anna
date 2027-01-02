@@ -1264,7 +1264,7 @@ const ICONE_SCELTE={
   Casual:'<path d="M8 4l4 2 4-2 5 4-2 4-2-1v9H7v-9l-2 1-2-4z"/>','Smart casual':'<path d="M8 4l4 7 4-7M8 4L4 7v13h16V7l-4-3M12 11v9"/>',
   Ufficio:'<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',Elegante:'<path d="M6 4h12l-6 8zM12 12v7M8 20h8"/>',Sport:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const BREVI={Auto:'Meteo','Primavera/Estate':'Prim./Estate','Autunno/Inverno':'Aut./Inverno'};
-const VERSIONE='0.62';
+const VERSIONE='0.63';
 const COLORI={Bianco:'#fff',Nero:'#111',Grigio:'#999',Blu:'#1f2f5c',Azzurro:'#a9c8ee',Jeans:'#4a6d96',Beige:'#d9c6a3',Marrone:'#6b4429',Verde:'#3f6b45',Rosso:'#c62828',Bordeaux:'#6d1a2c',Rosa:'#f0a6c0',Giallo:'#efd13b',Arancione:'#ec7d22',Viola:'#6f42a1',Fantasia:'linear-gradient(45deg,#c62828,#efd13b,#3f6b45,#1f2f5c)'};
 // converte i colori scritti a mano nelle versioni precedenti
 const PAROLE=[['Azzurro',/azzurr|celest/],['Jeans',/jeans|denim/],['Blu',/\bblu|navy/],['Bianco',/bianc|panna/],['Nero',/\bner[oaie]\b/],['Grigio',/grigi|antracite/],['Beige',/beige|crema|sabbia|tortora/],['Marrone',/marron|cammello|cuoio/],['Verde',/verd/],['Bordeaux',/bordeaux|bordò|vinaccia/],['Rosso',/ross/],['Rosa',/\brosa/],['Giallo',/giall|senape/],['Arancione',/aranci/],['Viola',/viola|lilla/],['Fantasia',/fantasia|multicolor/]];
@@ -3976,21 +3976,64 @@ function ritagliaBianco(i){
   out.getContext('2d').drawImage(cv,x0,y0,out.width,out.height,0,0,out.width,out.height);
   return {cv:out,foto:false};
 }
-// dove sta ogni capo nel collage: [x, y, larghezza, altezza, inclinazione, piano]
+// Spazi disgiunti nel JPEG: [x, y, larghezza, altezza, inclinazione].
 function posti(l){
-  const ha=c=>l.some(v=>v.cat===c),sopra=ha('Giacca')?'Giacca':ha('Maglia')?'Maglia':null,abito=ha('Abito'),n={};
-  return l.map(v=>{const i=n[v.cat]=(n[v.cat]||0)+1,d=(i-1)*60;
-    if(v.cat===sopra)return [40+d,40+d,600,740,-3,1];
-    if(v.cat==='Abito')return [sopra?390:230,sopra?130:40,620,1060,2,2];
-    if(v.cat==='Top'||v.cat==='Maglia')return sopra?[500-d,30+d,540,590,4,2]:abito?[40,80+d,470,560,-4,1]:[60+d,40+d,660,700,-3,2];
-    if(v.cat==='Bottom')return sopra?[470,450,500,750,3,3]:[480,330,500,860,3,3];
-    if(v.cat==='Scarpe')return [50+d,800-d*2,510,340,-8,5];
-    return [v.cat==='Accessori'?800-((i-1)%2)*240:60,v.cat==='Accessori'?900-((i-1)/2|0)*250:560-d*4,250,280,8,4]});
+  const box=[],strati=[],lunghi=[],scarpe=[],extra=[];
+  l.forEach(({cat},i)=>{
+    if(['Giacca','Maglia','Top'].includes(cat))strati.push(i);
+    else if(cat==='Abito'||cat==='Bottom')lunghi.push(i);
+    else if(cat==='Scarpe')scarpe.push(i);
+    else extra.push(i);
+  });
+  // Dividi anche lo spazio di un gruppo con più capi, centrando l'ultima fila.
+  function gruppo(ids,x,y,w,h,angolo){
+    if(!ids.length)return;
+    const colonne=Math.min(ids.length,Math.max(1,Math.round(Math.sqrt(ids.length*w/h))));
+    const a=w/colonne,b=h/Math.ceil(ids.length/colonne),m=Math.min(10,a*.06,b*.06);
+    ids.forEach((id,i)=>{
+      const r=Math.floor(i/colonne),n=Math.min(colonne,ids.length-r*colonne);
+      box[id]=[x+(i%colonne+(colonne-n)/2)*a+m,y+r*b+m,a-2*m,b-2*m,i%2?-angolo:angolo];
+    });
+  }
+  const fondo=scarpe.length?910:1246,abito=l[lunghi[0]]?.cat==='Abito';
+  if(!lunghi.length||!strati.length){
+    const capi=[...strati,...lunghi];
+    if(capi.length&&(scarpe.length||extra.length)){
+      gruppo(capi,50,260,560,986,-2);
+      const taglio=extra.length?810:260;
+      gruppo(extra,610,260,420,scarpe.length?550:986,4);
+      gruppo(scarpe,610,taglio,420,1246-taglio,-4);
+    }else gruppo(l.map((_,i)=>i),50,260,980,986,-2);
+  }else if(strati.length>=3||(strati.length===2&&abito)){
+    // Cappotto a sinistra, blazer al centro, maglia sopra i pantaloni a destra.
+    gruppo([strati[0]],50,260,370,fondo-260,-2);
+    gruppo([strati[1]],420,260,310,extra.length?410:fondo-260,1);
+    if(extra.length===1)gruppo(extra,440,670,270,fondo-670,4);
+    else gruppo(extra,420,670,310,576,4);
+    const taglio=strati.length>=3?638:260;
+    gruppo(strati.slice(2),730,260,300,taglio-260,2);
+    gruppo(lunghi,730,taglio,300,1246-taglio,1);
+    gruppo(scarpe,50,fondo,extra.length>1?370:620,1246-fondo,-4);
+  }else{
+    // Con uno o due strati rimane più spazio per l'abito o i pantaloni.
+    const doppio=strati.length===2,centro=doppio?560:610;
+    const taglio=doppio?680:260,destra=extra.length&&scarpe.length?680:centro;
+    gruppo([strati[0]],50,260,centro-50,extra.length?650:fondo-260,-2);
+    gruppo(strati.slice(1),centro,260,1030-centro,taglio-260,2);
+    gruppo(lunghi,destra,taglio,1030-destra,1246-taglio,1);
+    const fineScarpe=extra.length?420:centro;
+    gruppo(scarpe,50,fondo,fineScarpe-50,1246-fondo,-4);
+    const inizio=scarpe.length?fineScarpe:50;
+    gruppo(extra,inizio,910,destra-inizio,336,4);
+  }
+  return box;
 }
 function metti(x,v,[px,py,w,h,gradi]){
-  const k=Math.min(w/v.cv.width,h/v.cv.height),a=v.cv.width*k,b=v.cv.height*k;
-  x.save();x.translate(px+w/2,py+h/2);x.rotate(gradi*Math.PI/180);
-  x.shadowColor='rgba(60,25,35,.28)';x.shadowBlur=34;x.shadowOffsetY=18;
+  // Anche gli angoli della foto inclinata devono restare nel suo spazio.
+  const rad=gradi*Math.PI/180,c=Math.abs(Math.cos(rad)),s=Math.abs(Math.sin(rad));
+  const {width:W,height:H}=v.cv,k=Math.min(w/(W*c+H*s),h/(H*c+W*s)),a=W*k,b=H*k;
+  x.save();x.translate(px+w/2,py+h/2);x.rotate(rad);
+  x.shadowColor='rgba(60,25,35,.28)';x.shadowBlur=22;x.shadowOffsetY=12;
   if(v.foto){x.beginPath();x.roundRect(-a/2,-b/2,a,b,24);x.fillStyle='#fff';x.fill();x.shadowColor='transparent';x.clip()}
   x.drawImage(v.cv,-a/2,-b/2,a,b);x.restore();
 }
@@ -4037,7 +4080,7 @@ function componiFoto(l,titolo,sotto,seme,luogo){
   x.fillStyle='#5a1f30';x.textAlign='left';let n=120;do{serif(n)}while(x.measureText(titolo).width>spazio&&(n-=4)>30);x.fillText(titolo,60,150);x.fillRect(60,186,960,3);
   x.fillStyle='#7d656a';sans(30);x.fillText(sotto,60,234);
   const box=posti(l);
-  l.map((v,i)=>[v,box[i]]).sort((a,b)=>a[1][5]-b[1][5]).forEach(([v,[a,b,c,d,g,p]])=>metti(x,v,[a*.9+54,b*.83+260,c*.9,d*.83,g/2,p]));
+  l.forEach((v,i)=>metti(x,v,box[i]));
   x.fillStyle='#5a1f30';x.fillRect(60,1262,960,2);x.textAlign='center';let t=l.map(v=>v.nome).join('  ·  ');sans(24);
   while(x.measureText(t).width>960&&t.length>4)t=t.slice(0,-2).trimEnd()+'…';x.fillText(t,W/2,1310);
   return cv;
